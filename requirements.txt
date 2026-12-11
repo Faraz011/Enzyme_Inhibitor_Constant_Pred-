@@ -1,0 +1,27 @@
+# Core (Phase 0 / 0b - audit + synthetic recovery). CPU torch is enough here.
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.4
+numpy>=1.26
+pandas>=2.0
+scipy>=1.11
+matplotlib>=3.8
+pyarrow>=15.0
+pytest>=8.0
+
+# Phase 1 - cleaning, splits, and the CPU featurization baseline
+rdkit>=2024.3            # SMILES canonicalisation, Murcko scaffolds, Morgan FP
+
+# Phase 2 - the pLM encoder upgrade (src/encoders.py), now WIRED IN and used
+# by train.py --protein-emb. A CUDA build of torch is strongly advised; on CPU
+# the 3,732-sequence pass takes 24 min for esm2_t12_35M and ~8 h for the 650M:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu124
+transformers>=4.40       # ESM-2 (35M/150M/650M), ChemBERTa-77M
+
+# Classical baselines. KI_DATA_SURVEY section 12.6 measured a gradient-boosted
+# tree on the same features beating the neural net by 0.174 pKi, so this is a
+# benchmark the project has to clear, not an optional extra.
+scikit-learn>=1.4
+
+# Optional, for a strict cold-target split (>=30% identity clustering):
+#   mmseqs easy-cluster --min-seq-id 0.3
+# splits.py falls back to exact-sequence holdout, which is optimistic.
