@@ -1,0 +1,17 @@
+### START offU enzyme_holdout_ve 14:09:37
+### START offU enzyme_fewshot_ve 14:09:37
+### START on10U enzyme_holdout_ve 14:09:37
+### START on10U enzyme_fewshot_ve 14:09:37
+### DONE  offU enzyme_holdout_ve exit=0 14:19:39
+### START on30U enzyme_holdout_ve 14:19:40
+### DONE  offU enzyme_fewshot_ve exit=0 14:22:02
+### START on30U enzyme_fewshot_ve 14:22:02
+### DONE  on10U enzyme_fewshot_ve exit=0 14:24:52
+### START on100U enzyme_holdout_ve 14:24:52
+### DONE  on10U enzyme_holdout_ve exit=0 14:26:15
+### START on100U enzyme_fewshot_ve 14:26:16
+### DONE  on30U enzyme_holdout_ve exit=0 14:32:53
+### DONE  on30U enzyme_fewshot_ve exit=0 14:34:56
+### DONE  on100U enzyme_holdout_ve exit=0 14:35:03
+### DONE  on100U enzyme_fewshot_ve exit=0 14:38:28
+### ALL CELLS DONE exit=0 14:38:28

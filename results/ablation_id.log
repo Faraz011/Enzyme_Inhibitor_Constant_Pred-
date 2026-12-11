@@ -1,0 +1,18 @@
+  train 300,000   val 52,838   test 55,426
+  test label sd 1.7008   (Ki only, unseen protein clusters)
+  train endpoint mix: ki 113,292  ic50 154,367  kd 6,883  ec50 25,458
+  test rows whose protein has annotations: 98.2%
+  vocabulary from TRAIN fold: 5,506 GO terms, 2,015 InterPro entries
+
+  protein config 'id': 128 dims
+    morgan      id        epoch  1  val 1.5553
+    morgan      id        epoch  2  val 1.5412
+    morgan      id        epoch  3  val 1.5303
+    morgan      id        epoch  4  val 1.5754
+    morgan      id        epoch  5  val 1.5636
+    morgan      id        epoch  6  val 1.5577
+    -> morgan|id              test 1.5821  R2 +0.1347  (1.4 min)
+
+  targets with >=10 test rows and non-constant labels: 487
+
+  wrote results\ablation_id.json

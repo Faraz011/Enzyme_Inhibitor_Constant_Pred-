@@ -1,0 +1,292 @@
+{
+  "n_itc": 1198,
+  "n_merged": 10164,
+  "n_aux": 8966,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 1500,
+  "w_aux": null,
+  "runs": [
+    {
+      "split": "cold_compound",
+      "rung": "A_direct",
+      "set": "itc",
+      "seed": 0,
+      "rmse": 0.7032908201217651,
+      "r2": 0.2237575650215149,
+      "spearman": 0.5807121267454499,
+      "skill": 0.27720725536346436
+    },
+    {
+      "split": "cold_compound",
+      "rung": "A_direct",
+      "set": "itc",
+      "seed": 1,
+      "rmse": 0.661716103553772,
+      "r2": 0.312819242477417,
+      "spearman": 0.6214924762122992,
+      "skill": 0.3601364493370056
+    },
+    {
+      "split": "cold_compound",
+      "rung": "A_direct",
+      "set": "itc",
+      "seed": 2,
+      "rmse": 0.6974640488624573,
+      "r2": 0.23656660318374634,
+      "spearman": 0.5589161560798714,
+      "skill": 0.28913432359695435
+    },
+    {
+      "split": "cold_compound",
+      "rung": "A_direct",
+      "set": "merged",
+      "seed": 0,
+      "rmse": 0.9364302158355713,
+      "r2": -0.3761899471282959,
+      "spearman": 0.6332847776014097,
+      "skill": -0.281429648399353
+    },
+    {
+      "split": "cold_compound",
+      "rung": "A_direct",
+      "set": "merged",
+      "seed": 1,
+      "rmse": 0.8597610592842102,
+      "r2": -0.16006696224212646,
+      "spearman": 0.5379239321820468,
+      "skill": -0.08018815517425537
+    },
+    {
+      "split": "cold_compound",
+      "rung": "A_direct",
+      "set": "merged",
+      "seed": 2,
+      "rmse": 0.8526655435562134,
+      "r2": -0.1409982442855835,
+      "spearman": 0.6548180794426695,
+      "skill": -0.06243252754211426
+    },
+    {
+      "split": "cold_compound",
+      "rung": "D_physics_learned",
+      "set": "itc",
+      "seed": 0,
+      "rmse": 0.613674521446228,
+      "r2": 0.4089778661727905,
+      "spearman": 0.6513519102190094,
+      "skill": 0.4496738910675049
+    },
+    {
+      "split": "cold_compound",
+      "rung": "D_physics_learned",
+      "set": "itc",
+      "seed": 1,
+      "rmse": 0.7391773462295532,
+      "r2": 0.14251834154129028,
+      "spearman": 0.4847791046847875,
+      "skill": 0.20156198740005493
+    },
+    {
+      "split": "cold_compound",
+      "rung": "D_physics_learned",
+      "set": "itc",
+      "seed": 2,
+      "rmse": 0.6155682802200317,
+      "r2": 0.4053245782852173,
+      "spearman": 0.6470094748024626,
+      "skill": 0.4462721347808838
+    },
+    {
+      "split": "cold_compound",
+      "rung": "D_physics_learned",
+      "set": "merged",
+      "seed": 0,
+      "rmse": 0.9331939220428467,
+      "r2": -0.3666940927505493,
+      "spearman": 0.6223582588655361,
+      "skill": -0.2725876569747925
+    },
+    {
+      "split": "cold_compound",
+      "rung": "D_physics_learned",
+      "set": "merged",
+      "seed": 1,
+      "rmse": 0.9980633854866028,
+      "r2": -0.5633052587509155,
+      "spearman": 0.6577235265034028,
+      "skill": -0.45566070079803467
+    },
+    {
+      "split": "cold_compound",
+      "rung": "D_physics_learned",
+      "set": "merged",
+      "seed": 2,
+      "rmse": 0.879526674747467,
+      "r2": -0.2140192985534668,
+      "spearman": 0.6660587620523427,
+      "skill": -0.1304255723953247
+    },
+    {
+      "split": "T_holdout",
+      "rung": "A_direct",
+      "set": "itc",
+      "seed": 0,
+      "rmse": 0.7175604701042175,
+      "r2": 0.4035037159919739,
+      "spearman": 0.7042871220633147,
+      "skill": 0.6278136372566223
+    },
+    {
+      "split": "T_holdout",
+      "rung": "A_direct",
+      "set": "itc",
+      "seed": 1,
+      "rmse": 0.6689386367797852,
+      "r2": 0.4816020727157593,
+      "spearman": 0.7150458239690579,
+      "skill": 0.6765434145927429
+    },
+    {
+      "split": "T_holdout",
+      "rung": "A_direct",
+      "set": "itc",
+      "seed": 2,
+      "rmse": 0.6878052949905396,
+      "r2": 0.4519479274749756,
+      "spearman": 0.7043181776026141,
+      "skill": 0.6580406427383423
+    },
+    {
+      "split": "T_holdout",
+      "rung": "A_direct",
+      "set": "merged",
+      "seed": 0,
+      "rmse": 0.6310024261474609,
+      "r2": 0.5387325286865234,
+      "spearman": 0.7484088086748152,
+      "skill": 0.7121902108192444
+    },
+    {
+      "split": "T_holdout",
+      "rung": "A_direct",
+      "set": "merged",
+      "seed": 1,
+      "rmse": 0.6087496876716614,
+      "r2": 0.5706927180290222,
+      "spearman": 0.7713878829274599,
+      "skill": 0.7321319580078125
+    },
+    {
+      "split": "T_holdout",
+      "rung": "A_direct",
+      "set": "merged",
+      "seed": 2,
+      "rmse": 0.6257749795913696,
+      "r2": 0.5463434457778931,
+      "spearman": 0.7553882220957304,
+      "skill": 0.7169390916824341
+    },
+    {
+      "split": "T_holdout",
+      "rung": "D_physics_learned",
+      "set": "itc",
+      "seed": 0,
+      "rmse": 0.6346267461776733,
+      "r2": 0.5334185361862183,
+      "spearman": 0.7756902389968966,
+      "skill": 0.708874523639679
+    },
+    {
+      "split": "T_holdout",
+      "rung": "D_physics_learned",
+      "set": "itc",
+      "seed": 1,
+      "rmse": 0.6452125906944275,
+      "r2": 0.5177232027053833,
+      "spearman": 0.7619060009742796,
+      "skill": 0.699081301689148
+    },
+    {
+      "split": "T_holdout",
+      "rung": "D_physics_learned",
+      "set": "itc",
+      "seed": 2,
+      "rmse": 0.6459834575653076,
+      "r2": 0.516569972038269,
+      "spearman": 0.7512623663367651,
+      "skill": 0.6983618140220642
+    },
+    {
+      "split": "T_holdout",
+      "rung": "D_physics_learned",
+      "set": "merged",
+      "seed": 0,
+      "rmse": 0.5991929769515991,
+      "r2": 0.5840662717819214,
+      "spearman": 0.775457471757062,
+      "skill": 0.7404763698577881
+    },
+    {
+      "split": "T_holdout",
+      "rung": "D_physics_learned",
+      "set": "merged",
+      "seed": 1,
+      "rmse": 0.61207115650177,
+      "r2": 0.5659950971603394,
+      "spearman": 0.7529600544444901,
+      "skill": 0.7292008399963379
+    },
+    {
+      "split": "T_holdout",
+      "rung": "D_physics_learned",
+      "set": "merged",
+      "seed": 2,
+      "rmse": 0.6301049590110779,
+      "r2": 0.5400437116622925,
+      "spearman": 0.7674433493675349,
+      "skill": 0.7130083441734314
+    }
+  ],
+  "summary": [
+    {
+      "split": "cold_compound",
+      "rung": "A_direct",
+      "itc_rmse": 0.6874903241793314,
+      "itc_sd": 0.018379710778796934,
+      "merged_rmse": 0.8829522728919983,
+      "merged_sd": 0.03792540372862319,
+      "delta": 0.19546194871266687
+    },
+    {
+      "split": "cold_compound",
+      "rung": "D_physics_learned",
+      "itc_rmse": 0.6561400492986044,
+      "itc_sd": 0.058721325437880854,
+      "merged_rmse": 0.9369279940923055,
+      "merged_sd": 0.04846438842948705,
+      "delta": 0.28078794479370117
+    },
+    {
+      "split": "T_holdout",
+      "rung": "A_direct",
+      "itc_rmse": 0.6914348006248474,
+      "itc_sd": 0.020015005243055772,
+      "merged_rmse": 0.6218423644701639,
+      "merged_sd": 0.009500708348564823,
+      "delta": -0.06959243615468347
+    },
+    {
+      "split": "T_holdout",
+      "rung": "D_physics_learned",
+      "itc_rmse": 0.6419409314791361,
+      "itc_sd": 0.0051814759095104735,
+      "merged_rmse": 0.613789697488149,
+      "merged_sd": 0.012678135931668149,
+      "delta": -0.028151233990987068
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+==============================================================================
+THE RECOMMENDED RUN: lam_enz chosen by carved LOEO, GRID[0]
+==============================================================================
+
+regime|rung                         chose   5.7  votes    ratio spread over candidates
+fewshot|A_direct                       30   100   2/5   10:0.8299  30:0.8163  100:0.8319   FLIPPED
+fewshot|B_direct_linkage              100    30   4/5   10:0.8629  30:0.9155  100:0.8311   FLIPPED
+fewshot|E_physics_dCp                  10    30   2/5   10:0.8634  30:0.9047  100:0.8840   FLIPPED
+holdout|A_direct                       10    10   2/5   10:1.0133  30:1.0150  100:1.0148
+holdout|B_direct_linkage               30    30   2/5   10:1.1641  30:1.1042  100:1.1169
+holdout|E_physics_dCp                 100    30   3/5   10:1.0669  30:1.0500  100:0.9867   FLIPPED
+
+  6 selections, 4 differ from §5.7's carved arm
+  selection cost 90 fits
+
+==============================================================================
+WHAT IT SHIPPED, AND WHAT THE TEST ROWS WOULD HAVE PICKED
+==============================================================================
+
+split                rung                lam    rmse   skill  best    rmse   skill    cost
+enzyme_holdout_ve    A_direct             10   0.839  -1.056    10   0.685  -0.367  +0.154   <- best
+enzyme_holdout_ve    B_direct_linkage     30   0.671  -0.281    30   0.599  +0.002  +0.072   <- best
+enzyme_holdout_ve    E_physics_dCp       100   0.962  -1.577    30   0.818  -0.875  +0.144
+enzyme_fewshot_ve    A_direct             30   0.578  +0.351   100   0.590  +0.323  -0.012
+enzyme_fewshot_ve    B_direct_linkage    100   0.642  +0.197   100   0.655  +0.166  -0.013   <- best
+enzyme_fewshot_ve    E_physics_dCp        10   0.662  +0.147    30   0.693  +0.067  -0.031
+
+  the protocol picked the test-preferred penalty in 3 of 6 cells
+  mean cost +0.053 pKd, worst +0.154, and it read no test label to do it
+  (3 seeds; the 'best' column is the §5.6 reference table, which is the audit and not the selector)

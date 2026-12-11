@@ -1,0 +1,54 @@
+{
+  "config": {
+    "path": "data\\processed\\ca_ki_splits.parquet",
+    "split": "split_fewshot_iso",
+    "max_rows": "200000",
+    "epochs": "10",
+    "warmup": "4",
+    "stage2_sigma_only": "False",
+    "models": "A",
+    "enz_effect": "False",
+    "lam_enz": "30.0",
+    "warmup_enz": "3",
+    "lr": "0.002",
+    "seed": "0",
+    "out": "results\\enz_fewshot_iso_off.json"
+  },
+  "n_rows": 40720,
+  "models": {
+    "A": {
+      "n": 4384,
+      "rmse": 0.7913302248080232,
+      "mae": 0.6140355857728171,
+      "r2": 0.56372588969041,
+      "frac_within_1_log": 0.8316605839416058,
+      "nll": 1.2320402955520307,
+      "coverage_50": 0.5923813868613139,
+      "coverage_90": 0.9632755474452555,
+      "coverage_95": 0.9815237226277372,
+      "ece": 0.09234537072608524,
+      "sharpness": 1.0,
+      "spearman_sigma_error": NaN,
+      "rmse_by_confidence": [
+        {
+          "bin": 3,
+          "n": 4384,
+          "sigma_mean": 1.0,
+          "rmse": 0.7913302248080232,
+          "mae": 0.6140355857728171,
+          "r2": 0.56372588969041,
+          "r2_vs_global_var": 0.56372588969041
+        }
+      ],
+      "rmse_monotone_in_sigma": null,
+      "enz": {
+        "n_enz": 0
+      },
+      "val_loss": 0.5983102078791018,
+      "lam_enz": null,
+      "train_seconds": 23.6,
+      "censoring": "naive",
+      "heteroscedastic": false
+    }
+  }
+}

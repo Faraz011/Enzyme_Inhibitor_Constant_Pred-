@@ -1,0 +1,47 @@
+enzymes >= 5 Ki rows: 2,247  unique accessions: 2,133
+  experimental available: 1,294  AlphaFold fallback needed: 839
+  50/2,133  pdb 22  af 17  failed 11  26 MB
+  100/2,133  pdb 57  af 31  failed 12  61 MB
+  150/2,133  pdb 94  af 44  failed 12  108 MB
+  200/2,133  pdb 128  af 60  failed 12  155 MB
+  250/2,133  pdb 163  af 73  failed 14  209 MB
+  300/2,133  pdb 191  af 95  failed 14  239 MB
+  350/2,133  pdb 220  af 116  failed 14  270 MB
+  400/2,133  pdb 259  af 127  failed 14  321 MB
+  450/2,133  pdb 290  af 145  failed 15  348 MB
+Traceback (most recent call last):
+  File "C:\Program Files\Python311\Lib\http\client.py", line 573, in _get_chunk_left
+    chunk_left = self._read_next_chunk_size()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\http\client.py", line 540, in _read_next_chunk_size
+    return int(line, 16)
+           ^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 16: b''
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Program Files\Python311\Lib\http\client.py", line 590, in _read_chunked
+    chunk_left = self._get_chunk_left()
+                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\http\client.py", line 575, in _get_chunk_left
+    raise IncompleteRead(b'')
+http.client.IncompleteRead: IncompleteRead(0 bytes read)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Faraz\Enzyme_Inhibitor_Constant_Pred-\experiments\fetch_structures.py", line 195, in <module>
+    main()
+  File "C:\Users\Faraz\Enzyme_Inhibitor_Constant_Pred-\experiments\fetch_structures.py", line 166, in main
+    ok, nb, err = get(AFDB.format(idd), path)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Faraz\Enzyme_Inhibitor_Constant_Pred-\experiments\fetch_structures.py", line 47, in get
+    body = r.read(MAX_BYTES + 1)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\http\client.py", line 467, in read
+    return self._read_chunked(amt)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\http\client.py", line 605, in _read_chunked
+    raise IncompleteRead(b''.join(value)) from exc
+http.client.IncompleteRead: IncompleteRead(160880 bytes read)

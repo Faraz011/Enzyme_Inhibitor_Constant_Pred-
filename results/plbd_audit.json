@@ -1,0 +1,63 @@
+{
+  "source": "plbd.org/db/main/experiment_itc",
+  "kind": "itc",
+  "rows": 1217,
+  "has_T": 1.0,
+  "has_pH": 0.9975349219391948,
+  "has_dH": 0.9745275267050123,
+  "T": {
+    "count": 1217,
+    "min": 7.0,
+    "median": 37.0,
+    "max": 43.0,
+    "mean": 34.681183237469185,
+    "sd": 5.778981531910805,
+    "n_distinct": 9
+  },
+  "pH": {
+    "count": 1214,
+    "min": 5.5,
+    "median": 7.0,
+    "max": 11.5,
+    "mean": 7.0665568369028,
+    "sd": 0.3562215928747405,
+    "n_distinct": 16
+  },
+  "dH_kJ_per_mol": {
+    "count": 1186,
+    "min": -102.67,
+    "median": -29.09,
+    "max": 10.0,
+    "mean": -32.2204300168634,
+    "sd": 15.849177265199158,
+    "n_distinct": 961
+  },
+  "unique_compounds": 199,
+  "unique_protein_batches": 31,
+  "buffers": {
+    "B-001 Pi 6.8 NaCl (id = 1)": 830,
+    "B-002 TRIS 8.2 NaCl (id = 2)": 250,
+    "B-014 50mM HEPES 7.4 NaCl (id = 14)": 44,
+    "B-013 50 mM NaPi 7 NaCl (id = 13)": 42,
+    "B-023 Tris 7 NaCl (id = 23)": 31,
+    "B-005 HEPES 7.4 KCl (id = 5)": 5,
+    "B-003 PIPES 6.8 NaCl (id = 3)": 3,
+    "B-004 MES 6.1 NaCl (id = 4)": 3
+  },
+  "unique_buffers": 13,
+  "reliability": {
+    "90": 1198,
+    "80": 19
+  },
+  "pairs": {
+    "unique_pairs": 693,
+    "pairs_ge2_records": 239,
+    "pairs_ge2_distinct_T": 51,
+    "pairs_ge3_distinct_T": 13,
+    "pairs_ge2_distinct_pH": 29,
+    "frac_pairs_ge2_distinct_T": 0.0735930735930736,
+    "frac_pairs_ge2_distinct_pH": 0.04184704184704185,
+    "pairs_with_dH": 675,
+    "max_records_per_pair": 36
+  }
+}

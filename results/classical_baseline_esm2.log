@@ -1,0 +1,11 @@
+  featurizing 2,788 unique sequences ...
+  featurizing 87,812 unique ligands ...
+    50,000 / 87,812
+  protein embeddings (3732, 480) from embeddings\esm2_35M  model facebook/esm2_t12_35M_UR50D
+  train (95317, 1506)  test (11857, 1506)   test sd 1.5548
+  train-mean constant                RMSE 1.5584   R2 -0.0046   <=1log 45.3%   (0.0s)
+  Ridge (alpha=1)                    RMSE 1.2888   R2 +0.3130   <=1log 54.7%   (2.1s)
+  HistGradientBoosting (300 it)      RMSE 1.0233   R2 +0.5669   <=1log 68.6%   (153.3s)
+  HistGradientBoosting (1000 it)     RMSE 0.9267   R2 +0.6447   <=1log 75.4%   (647.7s)
+
+  wrote results\classical_baseline_esm2.json

@@ -1,0 +1,39 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+  3,732 unique sequences
+  device: cpu — this will be slow; a CUDA build is strongly advised
+  model: facebook/esm2_t12_35M_UR50D   torch threads 4
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   8%|8         | 16/198 [00:00<00:02, 84.32it/s]Loading weights: 100%|##########| 198/198 [00:00<00:00, 963.26it/s]
+[transformers] [1mEsmModel LOAD REPORT[0m from: facebook/esm2_t12_35M_UR50D
+Key                       | Status     | 
+--------------------------+------------+-
+lm_head.dense.bias        | UNEXPECTED | 
+lm_head.layer_norm.weight | UNEXPECTED | 
+lm_head.layer_norm.bias   | UNEXPECTED | 
+lm_head.dense.weight      | UNEXPECTED | 
+lm_head.bias              | UNEXPECTED | 
+pooler.dense.weight       | MISSING    | 
+pooler.dense.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider trai    1,608/3,732  6.1/s  eta 5.8 min
+    3,208/3,732  3.2/s  eta 2.7 min
+  -> embeddings\esm2_35M\protein.npy  (3732, 480)
+  manifest -> embeddings\esm2_35M\manifest.json
+  808/3,732  7.3/s  eta 6.7 min
+    1,008/3,732  6.5/s  eta 7.0 min
+    1,208/3,732  5.8/s  eta 7.2 min
+    1,408/3,732  5.4/s  eta 7.2 min
+    1,608/3,732  5.0/s  eta 7.0 min
+    1,808/3,732  4.7/s  eta 6.8 min
+    2,008/3,732  4.5/s  eta 6.4 min
+    2,208/3,732  4.2/s  eta 6.0 min
+    2,408/3,732  4.0/s  eta 5.5 min
+    2,608/3,732  3.8/s  eta 4.9 min
+    2,808/3,732  3.6/s  eta 4.3 min
+    3,008/3,732  3.3/s  eta 3.7 min
+    3,208/3,732  3.0/s  eta 2.9 min
+    3,408/3,732  2.8/s  eta 1.9 min
+    3,608/3,732  2.7/s  eta 0.8 min
+  -> embeddings\esm2_35M\protein.npy  (3732, 480)
+  manifest -> embeddings\esm2_35M\manifest.json

@@ -1,0 +1,8 @@
+=== OMP/MKL/OPENBLAS_NUM_THREADS=3 ===
+enzyme_holdout donor 'CA VII': train 7273 val 259 test 150
+  lam    10 A_direct           rmse 0.482 / const 0.742 skill +0.578 ep 450
+=== OMP/MKL/OPENBLAS_NUM_THREADS=4 ===
+enzyme_holdout donor 'CA VII': train 7273 val 259 test 150
+  lam    10 A_direct           rmse 0.913 / const 0.742 skill -0.515 ep 680
+=== recorded in the section 5.7 carved arm (3 threads) ===
+  rmse 0.482 / const 0.742 = 0.6497  epoch 450

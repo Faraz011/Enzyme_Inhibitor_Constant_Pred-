@@ -1,0 +1,19 @@
+{
+ "test_sd": 1.7008417844772339,
+ "n_train": 1157609,
+ "n_test": 55426,
+ "ki_only": false,
+ "pair_weight": 0.0,
+ "ligand_prior": false,
+ "prior_k": null,
+ "enzyme_level": false,
+ "arms": {
+  "morgan|blind": {
+   "val": 1.549277424812317,
+   "test": 1.6260827779769897,
+   "r2": 0.08597627826280785,
+   "minutes": 11.995981339613596
+  }
+ },
+ "targets_ge10": 487
+}

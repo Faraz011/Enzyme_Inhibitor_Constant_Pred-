@@ -1,0 +1,27 @@
+{
+  "itc_rows": 1217,
+  "tsa_rows": 9000,
+  "answer_key_values": 466,
+  "rows": 10217,
+  "rows_by_technique": {
+    "TSA": 9000,
+    "ITC": 1217
+  },
+  "compounds_by_technique": {
+    "ITC": 199,
+    "TSA": 729
+  },
+  "with_dH_obs": 1186,
+  "with_smiles": 10091,
+  "with_sequence": 10027,
+  "with_pKa_cmpd": 4636,
+  "with_dHa_cmpd": 2779,
+  "with_pKa_Zn": 9636,
+  "with_dHa_Zn": 8596,
+  "with_dHa_buf": 9839,
+  "with_answer_key": 1143,
+  "unique_compounds": 735,
+  "unique_proteins": 32,
+  "unique_isozymes": 10,
+  "complete_for_physics": 793
+}

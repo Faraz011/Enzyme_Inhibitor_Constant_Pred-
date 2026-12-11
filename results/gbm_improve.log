@@ -1,0 +1,23 @@
+  featurizing 2,788 unique sequences ...
+  featurizing 87,812 unique ligands ...
+    50,000 / 87,812
+  train 95,317  val 12,038  test 11,857   test sd 1.5548
+  target encoding (lam=10): 2,598 enzymes in train, 1.0% of val rows unseen
+  1 baseline (full protein block)            val 0.9429  test 0.9285  R2 +0.6434   [1000 iters, 1449 feat]
+  2 target encoding replaces protein         val 1.0119  test 1.0068  R2 +0.5807   [1000 iters, 1028 feat]
+  3 + slow lr (0.02, 5000 iters)             val 0.9942  test 0.9855  R2 +0.5983   [5000 iters, 1028 feat]
+  4 mf=0.4 l2=1 msl=20                       val 0.9906  test 0.9844  R2 +0.5992   [5000 iters, 1028 feat]
+  4 mf=0.4 l2=1 msl=60                       val 0.9909  test 0.9845  R2 +0.5990   [5000 iters, 1028 feat]
+  4 mf=0.4 l2=10 msl=20                      val 0.9920  test 0.9855  R2 +0.5982   [5000 iters, 1028 feat]
+  4 mf=0.4 l2=10 msl=60                      val 0.9927  test 0.9864  R2 +0.5975   [5000 iters, 1028 feat]
+  4 mf=0.4 l2=30 msl=20                      val 0.9957  test 0.9872  R2 +0.5969   [5000 iters, 1028 feat]
+  4 mf=0.4 l2=30 msl=60                      val 0.9942  test 0.9872  R2 +0.5969   [5000 iters, 1028 feat]
+  4 mf=0.7 l2=1 msl=20                       val 0.9916  test 0.9838  R2 +0.5996   [5000 iters, 1028 feat]
+  4 mf=0.7 l2=1 msl=60                       val 0.9890  test 0.9832  R2 +0.6001   [5000 iters, 1028 feat]
+  4 mf=0.7 l2=10 msl=20                      val 0.9934  test 0.9862  R2 +0.5977   [5000 iters, 1028 feat]
+  4 mf=0.7 l2=10 msl=60                      val 0.9899  test 0.9850  R2 +0.5987   [5000 iters, 1028 feat]
+  4 mf=0.7 l2=30 msl=20                      val 0.9954  test 0.9848  R2 +0.5989   [5000 iters, 1028 feat]
+  4 mf=0.7 l2=30 msl=60                      val 0.9941  test 0.9880  R2 +0.5962   [5000 iters, 1028 feat]
+
+  best on val: {'learning_rate': 0.02, 'max_iter': 5000, 'n_iter_no_change': 50, 'max_features': 0.7, 'l2_regularization': 1.0, 'min_samples_leaf': 60}
+  wrote C:\Users\Faraz\Enzyme_Inhibitor_Constant_Pred-\results\gbm_improve.json

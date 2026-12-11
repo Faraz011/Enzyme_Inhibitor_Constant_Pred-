@@ -1,0 +1,85 @@
+  rows 119,212   train 95,241  val 12,019 test 11,952   unique seqs 2,788   unique ligands 87,812
+  featurizing 2,788 unique sequences ...
+  featurizing 87,812 unique ligands ...
+    50,000 / 87,812
+  protein embeddings (3732, 480) from embeddings\esm2_35M  model facebook/esm2_t12_35M_UR50D
+  seq_tab (3732, 480)   lig_tab (87812, 1024)
+  test label sd 1.739
+
+=== arm 'full' ===
+    [full] epoch  0  train   1.7085  val   2.2856  *
+    [full] epoch  1  train   1.1303  val   2.2728  *
+    [full] epoch  2  train   0.8492  val   2.4067
+    [full] epoch  3  train   0.6840  val   2.3432
+    [full] epoch  4  train   0.5643  val   2.3157
+    [full] epoch  5  train   0.4720  val   2.4109
+    [full] epoch  6  train   0.4092  val   2.4719
+    [full] epoch  7  train   0.3487  val   2.3515
+    [full] epoch  8  train   0.3165  val   2.6024
+    [full] epoch  9  train   0.2722  val   2.5393
+    [full] epoch 10  train   0.2397  val   2.5529
+    [full] epoch 11  train   0.2170  val   2.4860
+    [full] epoch 12  train   0.1952  val   2.5464
+    [full] epoch 13  train   0.1772  val   2.5583
+    [full] epoch 14  train   0.1629  val   2.5670
+    [full] epoch 15  train   0.1518  val   2.5913
+    [full] epoch 16  train   0.1431  val   2.6054
+    [full] epoch 17  train   0.1368  val   2.6057
+    [full] epoch 18  train   0.1317  val   2.6085
+    [full] epoch 19  train   0.1302  val   2.6118
+  [full] test RMSE 1.5766   R2 +0.1784
+
+=== arm 'blind' ===
+    [blind] epoch  0  train   1.8476  val   2.3626  *
+    [blind] epoch  1  train   1.2984  val   2.1707  *
+    [blind] epoch  2  train   1.0870  val   2.2314
+    [blind] epoch  3  train   0.9336  val   2.2987
+    [blind] epoch  4  train   0.8430  val   2.3291
+    [blind] epoch  5  train   0.7900  val   2.4062
+    [blind] epoch  6  train   0.7293  val   2.3579
+    [blind] epoch  7  train   0.6698  val   2.3958
+    [blind] epoch  8  train   0.6362  val   2.5441
+    [blind] epoch  9  train   0.5959  val   2.4944
+    [blind] epoch 10  train   0.5642  val   2.5182
+    [blind] epoch 11  train   0.5396  val   2.4385
+    [blind] epoch 12  train   0.5121  val   2.5492
+    [blind] epoch 13  train   0.4938  val   2.5723
+    [blind] epoch 14  train   0.4730  val   2.5544
+    [blind] epoch 15  train   0.4562  val   2.6366
+    [blind] epoch 16  train   0.4420  val   2.6656
+    [blind] epoch 17  train   0.4312  val   2.6500
+    [blind] epoch 18  train   0.4231  val   2.6553
+    [blind] epoch 19  train   0.4190  val   2.6584
+  [blind] test RMSE 1.6109   R2 +0.1422
+
+=== arm 'shuffled' ===
+    [shuffled] epoch  0  train   1.7218  val   2.3108  *
+    [shuffled] epoch  1  train   1.0836  val   2.2833  *
+    [shuffled] epoch  2  train   0.7867  val   2.3731
+    [shuffled] epoch  3  train   0.6159  val   2.4762
+    [shuffled] epoch  4  train   0.5025  val   2.4639
+    [shuffled] epoch  5  train   0.4165  val   2.4909
+    [shuffled] epoch  6  train   0.3507  val   2.5544
+    [shuffled] epoch  7  train   0.3018  val   2.4838
+    [shuffled] epoch  8  train   0.2704  val   2.6643
+    [shuffled] epoch  9  train   0.2336  val   2.6680
+    [shuffled] epoch 10  train   0.2018  val   2.6063
+    [shuffled] epoch 11  train   0.1802  val   2.5868
+    [shuffled] epoch 12  train   0.1623  val   2.7022
+    [shuffled] epoch 13  train   0.1474  val   2.6819
+    [shuffled] epoch 14  train   0.1354  val   2.6886
+    [shuffled] epoch 15  train   0.1250  val   2.6997
+    [shuffled] epoch 16  train   0.1173  val   2.7253
+    [shuffled] epoch 17  train   0.1114  val   2.7261
+    [shuffled] epoch 18  train   0.1076  val   2.7203
+    [shuffled] epoch 19  train   0.1057  val   2.7237
+  [shuffled] test RMSE 1.6193   R2 +0.1333
+
+  --- what the protein side is worth ---
+    full 1.5766   blind 1.6109   shuffled 1.6193
+    protein side total (blind - full)        +0.0344
+    biochemical content (shuffled - full)    +0.0427
+    enzyme-ID alone  (blind - shuffled)      -0.0084
+    noise floor for reference                 0.0470
+
+  wrote results\protein_ablation_cluster_esm2.json

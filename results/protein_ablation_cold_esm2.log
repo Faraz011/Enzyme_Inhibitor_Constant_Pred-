@@ -1,0 +1,85 @@
+  rows 119,212   train 95,222  val 11,957 test 12,033   unique seqs 2,788   unique ligands 87,812
+  featurizing 2,788 unique sequences ...
+  featurizing 87,812 unique ligands ...
+    50,000 / 87,812
+  protein embeddings (3732, 480) from embeddings\esm2_35M  model facebook/esm2_t12_35M_UR50D
+  seq_tab (3732, 480)   lig_tab (87812, 1024)
+  test label sd 1.747
+
+=== arm 'full' ===
+    [full] epoch  0  train   1.7071  val   2.2628  *
+    [full] epoch  1  train   1.1563  val   2.0743  *
+    [full] epoch  2  train   0.8758  val   2.0435  *
+    [full] epoch  3  train   0.6921  val   2.1274
+    [full] epoch  4  train   0.5790  val   2.1068
+    [full] epoch  5  train   0.4826  val   2.1076
+    [full] epoch  6  train   0.4226  val   2.0902
+    [full] epoch  7  train   0.3663  val   2.1603
+    [full] epoch  8  train   0.3160  val   2.1979
+    [full] epoch  9  train   0.2745  val   2.1711
+    [full] epoch 10  train   0.2459  val   2.2177
+    [full] epoch 11  train   0.2225  val   2.2234
+    [full] epoch 12  train   0.1977  val   2.2344
+    [full] epoch 13  train   0.1802  val   2.2461
+    [full] epoch 14  train   0.1662  val   2.2209
+    [full] epoch 15  train   0.1529  val   2.2692
+    [full] epoch 16  train   0.1448  val   2.2558
+    [full] epoch 17  train   0.1381  val   2.2585
+    [full] epoch 18  train   0.1334  val   2.2663
+    [full] epoch 19  train   0.1307  val   2.2661
+  [full] test RMSE 1.5346   R2 +0.2284
+
+=== arm 'blind' ===
+    [blind] epoch  0  train   1.7558  val   2.2343  *
+    [blind] epoch  1  train   1.2601  val   2.1004  *
+    [blind] epoch  2  train   1.0488  val   2.1073
+    [blind] epoch  3  train   0.9084  val   2.3014
+    [blind] epoch  4  train   0.8422  val   2.2440
+    [blind] epoch  5  train   0.7577  val   2.2328
+    [blind] epoch  6  train   0.7148  val   2.2945
+    [blind] epoch  7  train   0.6611  val   2.3124
+    [blind] epoch  8  train   0.6237  val   2.3048
+    [blind] epoch  9  train   0.5847  val   2.3755
+    [blind] epoch 10  train   0.5527  val   2.4568
+    [blind] epoch 11  train   0.5314  val   2.4598
+    [blind] epoch 12  train   0.5060  val   2.4570
+    [blind] epoch 13  train   0.4800  val   2.5297
+    [blind] epoch 14  train   0.4643  val   2.4522
+    [blind] epoch 15  train   0.4453  val   2.4914
+    [blind] epoch 16  train   0.4329  val   2.5282
+    [blind] epoch 17  train   0.4215  val   2.5301
+    [blind] epoch 18  train   0.4142  val   2.5317
+    [blind] epoch 19  train   0.4094  val   2.5333
+  [blind] test RMSE 1.5198   R2 +0.2433
+
+=== arm 'shuffled' ===
+    [shuffled] epoch  0  train   1.7060  val   2.3172  *
+    [shuffled] epoch  1  train   1.0911  val   2.2371  *
+    [shuffled] epoch  2  train   0.7904  val   2.2478
+    [shuffled] epoch  3  train   0.6254  val   2.3207
+    [shuffled] epoch  4  train   0.5028  val   2.3943
+    [shuffled] epoch  5  train   0.4184  val   2.4322
+    [shuffled] epoch  6  train   0.3689  val   2.4462
+    [shuffled] epoch  7  train   0.3081  val   2.4550
+    [shuffled] epoch  8  train   0.2676  val   2.5128
+    [shuffled] epoch  9  train   0.2349  val   2.5411
+    [shuffled] epoch 10  train   0.2080  val   2.5564
+    [shuffled] epoch 11  train   0.1865  val   2.5811
+    [shuffled] epoch 12  train   0.1678  val   2.5901
+    [shuffled] epoch 13  train   0.1503  val   2.6209
+    [shuffled] epoch 14  train   0.1388  val   2.5908
+    [shuffled] epoch 15  train   0.1281  val   2.6054
+    [shuffled] epoch 16  train   0.1209  val   2.6259
+    [shuffled] epoch 17  train   0.1148  val   2.6179
+    [shuffled] epoch 18  train   0.1111  val   2.6151
+    [shuffled] epoch 19  train   0.1092  val   2.6198
+  [shuffled] test RMSE 1.5873   R2 +0.1745
+
+  --- what the protein side is worth ---
+    full 1.5346   blind 1.5198   shuffled 1.5873
+    protein side total (blind - full)        -0.0149
+    biochemical content (shuffled - full)    +0.0526
+    enzyme-ID alone  (blind - shuffled)      -0.0675
+    noise floor for reference                 0.0470
+
+  wrote results\protein_ablation_cold_esm2.json

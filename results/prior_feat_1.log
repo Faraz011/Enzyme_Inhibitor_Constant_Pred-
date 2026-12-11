@@ -1,0 +1,21 @@
+  train 1,157,609   val 52,838   test 55,426
+  test label sd 1.7008   (Ki only, unseen protein clusters)
+  train endpoint mix: ki 437,883  ic50 594,405  kd 26,618  ec50 98,703
+  test rows whose protein has annotations: 98.2%
+  ligand prior: k=1.0, global mean 6.9764, built from 437,883 train Ki rows; covers 40.5% of test rows
+  vocabulary from TRAIN fold: 5,690 GO terms, 2,194 InterPro entries
+
+  protein config 'blind': 1 dims
+    morgan      blind     epoch  1  val 1.4619
+    morgan      blind     epoch  2  val 1.4692
+    morgan      blind     epoch  3  val 1.4862
+    morgan      blind     epoch  4  val 1.4430
+    morgan      blind     epoch  5  val 1.4515
+    morgan      blind     epoch  6  val 1.4643
+    morgan      blind     epoch  7  val 1.4661
+    morgan      blind     epoch  8  val 1.4903
+    -> morgan|blind           test 1.5260  R2 +0.1951  (12.1 min)
+
+  targets with >=10 test rows and non-constant labels: 487
+
+  wrote results\prior_feat_1.json

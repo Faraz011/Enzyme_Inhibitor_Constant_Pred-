@@ -1,0 +1,40 @@
+  nesting check passed: alpha->inf reproduces the intercept exactly
+  featurizing 12 unique sequences ...
+  featurizing 9,415 unique ligands ...
+    epoch  0  train   1.9922  val   1.3616  *
+    epoch  1  train   0.9883  val   1.0708  *
+    epoch  2  train   0.7485  val   0.8234  *
+    epoch  3  train   0.5933  val   0.8222  *
+    epoch  4  train   0.4902  val   0.8061  *
+    epoch  5  train   0.4348  val   0.7570  *
+    epoch  6  train   0.3993  val   0.7462  *
+    epoch  7  train   0.3722  val   0.7308  *
+    epoch  8  train   0.3516  val   0.7196  *
+    epoch  9  train   0.3421  val   0.7179  *
+  pooled RMSE on CA IX test 0.9961   (label sd 1.198)
+
+=== feature space 'trunk'  d=512 ===
+    N=2     pooled 0.996   intercept 0.998   slope 1.026+-0.033   global-ctrl 1.003   oracle 0.959   slope buys -0.028   enzyme-specific -0.023   finite alpha 13/30
+    N=5     pooled 0.996   intercept 0.995   slope 0.986+-0.005   global-ctrl 0.992   oracle 0.942   slope buys +0.010   enzyme-specific +0.006   finite alpha 15/30
+    N=10    pooled 0.996   intercept 0.996   slope 0.993+-0.004   global-ctrl 1.000   oracle 0.941   slope buys +0.004   enzyme-specific +0.007   finite alpha 7/30
+    N=16    pooled 0.996   intercept 0.998   slope 0.977+-0.006   global-ctrl 0.999   oracle 0.920   slope buys +0.021   enzyme-specific +0.022   finite alpha 12/30
+    N=21    pooled 0.996   intercept 0.995   slope 0.988+-0.004   global-ctrl 0.998   oracle 0.909   slope buys +0.008   enzyme-specific +0.010   finite alpha 5/30
+    N=50    pooled 0.996   intercept 0.995   slope 0.971+-0.007   global-ctrl 1.000   oracle 0.892   slope buys +0.024   enzyme-specific +0.029   finite alpha 9/30
+    N=100   pooled 0.996   intercept 0.995   slope 0.956+-0.010   global-ctrl 0.997   oracle 0.873   slope buys +0.039   enzyme-specific +0.041   finite alpha 11/30
+    N=250   pooled 0.996   intercept 0.995   slope 0.938+-0.025   global-ctrl 1.003   oracle 0.846   slope buys +0.057   enzyme-specific +0.065   finite alpha 3/8
+    N=500   pooled 0.996   intercept 0.994   slope 0.898+-0.027   global-ctrl 1.006   oracle 0.833   slope buys +0.096   enzyme-specific +0.108   finite alpha 5/8
+    N=1000  pooled 0.996   intercept 0.993   slope 0.834+-0.021   global-ctrl 1.015   oracle 0.811   slope buys +0.159   enzyme-specific +0.181   finite alpha 7/8
+
+=== feature space 'lig'  d=1024 ===
+    N=2     pooled 0.996   intercept 0.998   slope 0.996+-0.001   global-ctrl 0.996   oracle 0.993   slope buys +0.001   enzyme-specific +0.000   finite alpha 19/30
+    N=5     pooled 0.996   intercept 0.995   slope 0.993+-0.001   global-ctrl 0.997   oracle 0.988   slope buys +0.003   enzyme-specific +0.004   finite alpha 21/30
+    N=10    pooled 0.996   intercept 0.996   slope 0.993+-0.001   global-ctrl 0.999   oracle 0.987   slope buys +0.003   enzyme-specific +0.005   finite alpha 20/30
+    N=16    pooled 0.996   intercept 0.998   slope 0.990+-0.002   global-ctrl 0.998   oracle 0.982   slope buys +0.008   enzyme-specific +0.008   finite alpha 23/30
+    N=21    pooled 0.996   intercept 0.995   slope 0.989+-0.001   global-ctrl 1.001   oracle 0.980   slope buys +0.006   enzyme-specific +0.011   finite alpha 19/30
+    N=50    pooled 0.996   intercept 0.995   slope 0.980+-0.003   global-ctrl 0.999   oracle 0.958   slope buys +0.015   enzyme-specific +0.020   finite alpha 29/30
+    N=100   pooled 0.996   intercept 0.995   slope 0.967+-0.003   global-ctrl 0.998   oracle 0.937   slope buys +0.029   enzyme-specific +0.032   finite alpha 30/30
+    N=250   pooled 0.996   intercept 0.995   slope 0.935+-0.009   global-ctrl 1.005   oracle 0.903   slope buys +0.060   enzyme-specific +0.070   finite alpha 8/8
+    N=500   pooled 0.996   intercept 0.994   slope 0.872+-0.006   global-ctrl 1.021   oracle 0.871   slope buys +0.122   enzyme-specific +0.148   finite alpha 8/8
+    N=1000  pooled 0.996   intercept 0.993   slope 0.836+-0.002   global-ctrl 1.022   oracle 0.836   slope buys +0.157   enzyme-specific +0.185   finite alpha 8/8
+
+  wrote C:\Users\Faraz\Enzyme_Inhibitor_Constant_Pred-\results\ca9_ki_slopes.json

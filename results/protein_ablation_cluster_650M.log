@@ -1,0 +1,85 @@
+  rows 119,212   train 95,241  val 12,019 test 11,952   unique seqs 2,788   unique ligands 87,812
+  featurizing 2,788 unique sequences ...
+  featurizing 87,812 unique ligands ...
+    50,000 / 87,812
+  protein embeddings (3732, 1280) from embeddings\esm2_650M  model facebook/esm2_t33_650M_UR50D
+  seq_tab (3732, 1280)   lig_tab (87812, 1024)
+  test label sd 1.739
+
+=== arm 'full' ===
+    [full] epoch  0  train   1.7173  val   2.2634  *
+    [full] epoch  1  train   1.1157  val   2.0991  *
+    [full] epoch  2  train   0.8416  val   2.3753
+    [full] epoch  3  train   0.6804  val   2.3197
+    [full] epoch  4  train   0.5473  val   2.3127
+    [full] epoch  5  train   0.4709  val   2.4238
+    [full] epoch  6  train   0.3986  val   2.4792
+    [full] epoch  7  train   0.3411  val   2.4253
+    [full] epoch  8  train   0.3076  val   2.5525
+    [full] epoch  9  train   0.2698  val   2.4897
+    [full] epoch 10  train   0.2353  val   2.4981
+    [full] epoch 11  train   0.2104  val   2.4552
+    [full] epoch 12  train   0.1898  val   2.4828
+    [full] epoch 13  train   0.1752  val   2.5203
+    [full] epoch 14  train   0.1613  val   2.5153
+    [full] epoch 15  train   0.1497  val   2.5069
+    [full] epoch 16  train   0.1411  val   2.5408
+    [full] epoch 17  train   0.1349  val   2.5239
+    [full] epoch 18  train   0.1307  val   2.5301
+    [full] epoch 19  train   0.1284  val   2.5387
+  [full] test RMSE 1.5986   R2 +0.1553
+
+=== arm 'blind' ===
+    [blind] epoch  0  train   1.7769  val   2.2702  *
+    [blind] epoch  1  train   1.2552  val   2.1714  *
+    [blind] epoch  2  train   1.0670  val   2.2865
+    [blind] epoch  3  train   0.9260  val   2.2993
+    [blind] epoch  4  train   0.8386  val   2.2683
+    [blind] epoch  5  train   0.7852  val   2.4363
+    [blind] epoch  6  train   0.7323  val   2.2949
+    [blind] epoch  7  train   0.6690  val   2.3824
+    [blind] epoch  8  train   0.6312  val   2.4683
+    [blind] epoch  9  train   0.5936  val   2.4529
+    [blind] epoch 10  train   0.5647  val   2.4355
+    [blind] epoch 11  train   0.5373  val   2.3714
+    [blind] epoch 12  train   0.5115  val   2.4696
+    [blind] epoch 13  train   0.4928  val   2.4510
+    [blind] epoch 14  train   0.4729  val   2.5178
+    [blind] epoch 15  train   0.4563  val   2.5289
+    [blind] epoch 16  train   0.4414  val   2.5913
+    [blind] epoch 17  train   0.4303  val   2.5852
+    [blind] epoch 18  train   0.4222  val   2.5874
+    [blind] epoch 19  train   0.4181  val   2.5878
+  [blind] test RMSE 1.6167   R2 +0.1360
+
+=== arm 'shuffled' ===
+    [shuffled] epoch  0  train   1.6919  val   2.3457  *
+    [shuffled] epoch  1  train   1.0682  val   2.3373  *
+    [shuffled] epoch  2  train   0.7873  val   2.3252  *
+    [shuffled] epoch  3  train   0.6119  val   2.3190  *
+    [shuffled] epoch  4  train   0.4959  val   2.3711
+    [shuffled] epoch  5  train   0.4174  val   2.4539
+    [shuffled] epoch  6  train   0.3510  val   2.4654
+    [shuffled] epoch  7  train   0.3047  val   2.4705
+    [shuffled] epoch  8  train   0.2658  val   2.6001
+    [shuffled] epoch  9  train   0.2300  val   2.5444
+    [shuffled] epoch 10  train   0.2042  val   2.5421
+    [shuffled] epoch 11  train   0.1808  val   2.5335
+    [shuffled] epoch 12  train   0.1611  val   2.6204
+    [shuffled] epoch 13  train   0.1451  val   2.5980
+    [shuffled] epoch 14  train   0.1341  val   2.6073
+    [shuffled] epoch 15  train   0.1239  val   2.6391
+    [shuffled] epoch 16  train   0.1166  val   2.6570
+    [shuffled] epoch 17  train   0.1107  val   2.6424
+    [shuffled] epoch 18  train   0.1072  val   2.6549
+    [shuffled] epoch 19  train   0.1052  val   2.6554
+  [shuffled] test RMSE 1.6412   R2 +0.1096
+
+  --- what the protein side is worth ---
+    full 1.5986   blind 1.6167   shuffled 1.6412
+    protein side total (blind - full)        +0.0181
+    biochemical content (shuffled - full)    +0.0426
+    enzyme-ID alone  (blind - shuffled)      -0.0246
+    noise floor for reference                 0.0470
+
+  wrote results\protein_ablation_cluster_650M.json

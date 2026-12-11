@@ -1,0 +1,42 @@
+sequences to embed: 2,247 (>= 5 Ki rows, in the split)
+length: median 420, max 1019, 0 over the 1022 limit
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   8%|8         | 16/198 [00:00<00:01, 111.86it/s]Loading weights: 100%|##########| 198/198 [00:00<00:00, 1229.25it/s]
+[transformers] [1mEsmModel LOAD REPORT[0m from: facebook/esm2_t12_35M_UR50D
+Key                       | Status     | 
+--------------------------+------------+-
+lm_head.bias              | UNEXPECTED | 
+lm_head.layer_norm.bias   | UNEXPECTED | 
+lm_head.dense.bias        | UNEXPECTED | 
+lm_head.layer_norm.weight | UNEXPECTED | 
+lm_head.dense.weight      | UNEXPECTED | 
+pooler.dense.weight       | MISSING    | 
+pooler.dense.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+facebook/esm2_t12_35M_UR50D  hidden 480  -> 6 stats x 480 = 2880 features
+  100/2,247
+  200/2,247
+  300/2,247
+  400/2,247
+  500/2,247
+  600/2,247
+  700/2,247
+  800/2,247
+  900/2,247
+  1,000/2,247
+  1,100/2,247
+  1,200/2,247
+  1,300/2,247
+  1,400/2,247
+  1,500/2,247
+  1,600/2,247
+  1,700/2,247
+  1,800/2,247
+  1,900/2,247
+  2,000/2,247
+  2,100/2,247
+  2,200/2,247
+  2,247/2,247
+wrote C:\Users\Faraz\Enzyme_Inhibitor_Constant_Pred-\embeddings\esm2_35M_pooled\protein_pooled.npy  (2247, 6, 480)

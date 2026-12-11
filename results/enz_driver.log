@@ -1,0 +1,9 @@
+=== split_cold_iso : baseline, no enzyme effect
+=== split_cold_iso : enzyme effect, lam_enz=10
+=== split_cold_iso : enzyme effect, lam_enz=30
+=== split_cold_iso : enzyme effect, lam_enz=100
+=== split_fewshot_iso : baseline, no enzyme effect
+=== split_fewshot_iso : enzyme effect, lam_enz=10
+=== split_fewshot_iso : enzyme effect, lam_enz=30
+=== split_fewshot_iso : enzyme effect, lam_enz=100
+all done

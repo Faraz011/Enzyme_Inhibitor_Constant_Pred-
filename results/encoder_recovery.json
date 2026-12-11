@@ -1,0 +1,255 @@
+{
+  "config": {
+    "n_pairs": 3000,
+    "epochs": 300,
+    "seeds": 3,
+    "out": "C:\\Users\\Faraz\\Enzyme_Inhibitor_Constant_Pred-\\results"
+  },
+  "per_seed": [
+    {
+      "seed": 0,
+      "cells": {
+        "in_distribution": {
+          "B": {
+            "rmse_vs_obs": 0.42318570613861084,
+            "rmse_vs_true": 0.1828068196773529
+          },
+          "C": {
+            "rmse_vs_obs": 0.4015830457210541,
+            "rmse_vs_true": 0.17845186591148376
+          }
+        },
+        "T_extrapolation": {
+          "B": {
+            "rmse_vs_obs": 0.5102498531341553,
+            "rmse_vs_true": 0.26310890913009644
+          },
+          "C": {
+            "rmse_vs_obs": 0.48192402720451355,
+            "rmse_vs_true": 0.1982754021883011
+          }
+        },
+        "cold_pair": {
+          "B": {
+            "rmse_vs_obs": 0.9104138612747192,
+            "rmse_vs_true": 0.7989703416824341
+          },
+          "C": {
+            "rmse_vs_obs": 0.7200934290885925,
+            "rmse_vs_true": 0.5718031525611877
+          }
+        },
+        "cold_pair_and_T_extrap": {
+          "B": {
+            "rmse_vs_obs": 0.9161162376403809,
+            "rmse_vs_true": 0.8216210007667542
+          },
+          "C": {
+            "rmse_vs_obs": 0.7195798754692078,
+            "rmse_vs_true": 0.5780343413352966
+          }
+        }
+      },
+      "params": {
+        "dH0_r_all": 0.6817011526908882,
+        "dH0_r_test_pairs": 0.6739427983722384,
+        "dH0_median_rel_err": 0.1362883663419658,
+        "dS0_r_all": 0.7559353530782532,
+        "dCp_r_all": 0.3709349895316232,
+        "pKa1_r_all": 0.8612532440167606,
+        "pKa2_r_all": 0.8589884298876892,
+        "dG_r_all": 0.9733211948062006,
+        "dG_median_err_log": 0.13752290962950048
+      }
+    },
+    {
+      "seed": 1,
+      "cells": {
+        "in_distribution": {
+          "B": {
+            "rmse_vs_obs": 0.42721694707870483,
+            "rmse_vs_true": 0.1869116574525833
+          },
+          "C": {
+            "rmse_vs_obs": 0.4041651487350464,
+            "rmse_vs_true": 0.1771354377269745
+          }
+        },
+        "T_extrapolation": {
+          "B": {
+            "rmse_vs_obs": 0.5276970863342285,
+            "rmse_vs_true": 0.28759637475013733
+          },
+          "C": {
+            "rmse_vs_obs": 0.4876024127006531,
+            "rmse_vs_true": 0.2122151255607605
+          }
+        },
+        "cold_pair": {
+          "B": {
+            "rmse_vs_obs": 0.9278568029403687,
+            "rmse_vs_true": 0.8193050622940063
+          },
+          "C": {
+            "rmse_vs_obs": 0.7796691656112671,
+            "rmse_vs_true": 0.6476961970329285
+          }
+        },
+        "cold_pair_and_T_extrap": {
+          "B": {
+            "rmse_vs_obs": 0.9591116309165955,
+            "rmse_vs_true": 0.8546292185783386
+          },
+          "C": {
+            "rmse_vs_obs": 0.781918466091156,
+            "rmse_vs_true": 0.6452434659004211
+          }
+        }
+      },
+      "params": {
+        "dH0_r_all": 0.651499627302879,
+        "dH0_r_test_pairs": 0.6418315880484754,
+        "dH0_median_rel_err": 0.1603403589970352,
+        "dS0_r_all": 0.7583244879916121,
+        "dCp_r_all": 0.007252105112136725,
+        "pKa1_r_all": 0.8644286814437512,
+        "pKa2_r_all": 0.8453412407475204,
+        "dG_r_all": 0.9669015558012579,
+        "dG_median_err_log": 0.14084347562111227
+      }
+    },
+    {
+      "seed": 2,
+      "cells": {
+        "in_distribution": {
+          "B": {
+            "rmse_vs_obs": 0.4288826286792755,
+            "rmse_vs_true": 0.18663987517356873
+          },
+          "C": {
+            "rmse_vs_obs": 0.4045467674732208,
+            "rmse_vs_true": 0.17624391615390778
+          }
+        },
+        "T_extrapolation": {
+          "B": {
+            "rmse_vs_obs": 0.5100409984588623,
+            "rmse_vs_true": 0.26320329308509827
+          },
+          "C": {
+            "rmse_vs_obs": 0.4836744964122772,
+            "rmse_vs_true": 0.20446255803108215
+          }
+        },
+        "cold_pair": {
+          "B": {
+            "rmse_vs_obs": 0.9756654500961304,
+            "rmse_vs_true": 0.863741934299469
+          },
+          "C": {
+            "rmse_vs_obs": 0.7896343469619751,
+            "rmse_vs_true": 0.650572657585144
+          }
+        },
+        "cold_pair_and_T_extrap": {
+          "B": {
+            "rmse_vs_obs": 0.9843292236328125,
+            "rmse_vs_true": 0.8784133791923523
+          },
+          "C": {
+            "rmse_vs_obs": 0.7849724292755127,
+            "rmse_vs_true": 0.6539034247398376
+          }
+        }
+      },
+      "params": {
+        "dH0_r_all": 0.6500685527197184,
+        "dH0_r_test_pairs": 0.7002172606099578,
+        "dH0_median_rel_err": 0.14326029800229284,
+        "dS0_r_all": 0.8134533387233708,
+        "dCp_r_all": -0.056299743305802966,
+        "pKa1_r_all": 0.8583704649710456,
+        "pKa2_r_all": 0.855417810133702,
+        "dG_r_all": 0.9669455315513193,
+        "dG_median_err_log": 0.14116374723982583
+      }
+    }
+  ],
+  "summary": {
+    "in_distribution": {
+      "B_mean": 0.1854527841011683,
+      "B_sd": 0.0018742664700035227,
+      "C_mean": 0.177277073264122,
+      "C_sd": 0.0009069384404071636,
+      "C_better": true,
+      "pct_change": -4.408513399608106
+    },
+    "T_extrapolation": {
+      "B_mean": 0.27130285898844403,
+      "B_sd": 0.011521319918312366,
+      "C_mean": 0.20498436192671457,
+      "C_sd": 0.00570281692992131,
+      "C_better": true,
+      "pct_change": -24.444451971128785
+    },
+    "cold_pair": {
+      "B_mean": 0.8273391127586365,
+      "B_sd": 0.027046247770414176,
+      "C_mean": 0.62335733572642,
+      "C_sd": 0.03647322175425744,
+      "C_better": true,
+      "pct_change": -24.655159400366095
+    },
+    "cold_pair_and_T_extrap": {
+      "B_mean": 0.8515545328458151,
+      "B_sd": 0.023287104171972158,
+      "C_mean": 0.6257270773251852,
+      "C_sd": 0.03390866675277381,
+      "C_better": true,
+      "pct_change": -26.519435551113304
+    },
+    "dH0_r_all": {
+      "mean": 0.6610897775711618,
+      "sd": 0.014586148266082129
+    },
+    "dH0_r_test_pairs": {
+      "mean": 0.6719972156768906,
+      "sd": 0.023875519668096413
+    },
+    "dH0_median_rel_err": {
+      "mean": 0.14662967444709793,
+      "sd": 0.010104095238729805
+    },
+    "dS0_r_all": {
+      "mean": 0.775904393264412,
+      "sd": 0.02656902294299951
+    },
+    "dCp_r_all": {
+      "mean": 0.10729578377931898,
+      "sd": 0.18821783915915719
+    },
+    "pKa1_r_all": {
+      "mean": 0.8613507968105192,
+      "sd": 0.0024742182763070543
+    },
+    "pKa2_r_all": {
+      "mean": 0.8532491602563038,
+      "sd": 0.005778622937167626
+    },
+    "dG_r_all": {
+      "mean": 0.9690560940529259,
+      "sd": 0.0030159351002451797
+    },
+    "dG_median_err_log": {
+      "mean": 0.13984337749681286,
+      "sd": 0.0016460198094920375
+    }
+  },
+  "verdict": {
+    "C_beats_B_on_T_extrapolation": true,
+    "C_beats_B_on_cold_pair_and_T_extrap": true,
+    "B_competitive_in_distribution": false,
+    "encoder_recovers_dH0_within_20pct": true,
+    "encoder_recovers_dG_within_0p3_log": true
+  }
+}

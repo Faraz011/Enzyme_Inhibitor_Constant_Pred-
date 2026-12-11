@@ -1,0 +1,85 @@
+  rows 119,212   train 95,317  val 12,038 test 11,857   unique seqs 2,788   unique ligands 87,812
+  featurizing 2,788 unique sequences ...
+  featurizing 87,812 unique ligands ...
+    50,000 / 87,812
+  protein embeddings (3732, 480) from embeddings\esm2_35M  model facebook/esm2_t12_35M_UR50D
+  seq_tab (3732, 480)   lig_tab (87812, 1024)
+  test label sd 1.555
+
+=== arm 'full' ===
+    [full] epoch  0  train   1.8398  val   1.4570  *
+    [full] epoch  1  train   1.2264  val   1.3210  *
+    [full] epoch  2  train   0.9465  val   1.1566  *
+    [full] epoch  3  train   0.7460  val   1.1038  *
+    [full] epoch  4  train   0.6385  val   1.0561  *
+    [full] epoch  5  train   0.5279  val   1.0509  *
+    [full] epoch  6  train   0.4555  val   1.0272  *
+    [full] epoch  7  train   0.3957  val   1.0426
+    [full] epoch  8  train   0.3438  val   1.0295
+    [full] epoch  9  train   0.3011  val   1.0202  *
+    [full] epoch 10  train   0.2676  val   1.0367
+    [full] epoch 11  train   0.2384  val   1.0294
+    [full] epoch 12  train   0.2142  val   1.0216
+    [full] epoch 13  train   0.1944  val   1.0212
+    [full] epoch 14  train   0.1791  val   1.0254
+    [full] epoch 15  train   0.1660  val   1.0347
+    [full] epoch 16  train   0.1553  val   1.0239
+    [full] epoch 17  train   0.1493  val   1.0359
+    [full] epoch 18  train   0.1439  val   1.0327
+    [full] epoch 19  train   0.1408  val   1.0329
+  [full] test RMSE 1.0083   R2 +0.5794
+
+=== arm 'blind' ===
+    [blind] epoch  0  train   2.1724  val   1.7192  *
+    [blind] epoch  1  train   1.4729  val   1.4853  *
+    [blind] epoch  2  train   1.2092  val   1.4050  *
+    [blind] epoch  3  train   1.0475  val   1.3919  *
+    [blind] epoch  4  train   0.9429  val   1.3887  *
+    [blind] epoch  5  train   0.8523  val   1.4000
+    [blind] epoch  6  train   0.7782  val   1.3917
+    [blind] epoch  7  train   0.7287  val   1.4155
+    [blind] epoch  8  train   0.6716  val   1.4116
+    [blind] epoch  9  train   0.6356  val   1.4284
+    [blind] epoch 10  train   0.6033  val   1.4891
+    [blind] epoch 11  train   0.5745  val   1.5060
+    [blind] epoch 12  train   0.5438  val   1.4824
+    [blind] epoch 13  train   0.5192  val   1.5260
+    [blind] epoch 14  train   0.4973  val   1.5209
+    [blind] epoch 15  train   0.4794  val   1.5642
+    [blind] epoch 16  train   0.4659  val   1.5609
+    [blind] epoch 17  train   0.4535  val   1.5656
+    [blind] epoch 18  train   0.4453  val   1.5634
+    [blind] epoch 19  train   0.4409  val   1.5691
+  [blind] test RMSE 1.1773   R2 +0.4266
+
+=== arm 'shuffled' ===
+    [shuffled] epoch  0  train   1.8907  val   1.5125  *
+    [shuffled] epoch  1  train   1.2114  val   1.2742  *
+    [shuffled] epoch  2  train   0.8937  val   1.1877  *
+    [shuffled] epoch  3  train   0.7036  val   1.0800  *
+    [shuffled] epoch  4  train   0.5788  val   1.0488  *
+    [shuffled] epoch  5  train   0.4717  val   1.0561
+    [shuffled] epoch  6  train   0.4052  val   1.0540
+    [shuffled] epoch  7  train   0.3515  val   1.0260  *
+    [shuffled] epoch  8  train   0.2966  val   1.0327
+    [shuffled] epoch  9  train   0.2596  val   1.0284
+    [shuffled] epoch 10  train   0.2301  val   1.0374
+    [shuffled] epoch 11  train   0.2015  val   1.0433
+    [shuffled] epoch 12  train   0.1814  val   1.0437
+    [shuffled] epoch 13  train   0.1647  val   1.0374
+    [shuffled] epoch 14  train   0.1502  val   1.0427
+    [shuffled] epoch 15  train   0.1386  val   1.0562
+    [shuffled] epoch 16  train   0.1296  val   1.0491
+    [shuffled] epoch 17  train   0.1239  val   1.0509
+    [shuffled] epoch 18  train   0.1197  val   1.0537
+    [shuffled] epoch 19  train   0.1173  val   1.0534
+  [shuffled] test RMSE 1.0086   R2 +0.5792
+
+  --- what the protein side is worth ---
+    full 1.0083   blind 1.1773   shuffled 1.0086
+    protein side total (blind - full)        +0.1690
+    biochemical content (shuffled - full)    +0.0003
+    enzyme-ID alone  (blind - shuffled)      +0.1687
+    noise floor for reference                 0.0470
+
+  wrote results\protein_ablation_esm2.json

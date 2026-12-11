@@ -1,0 +1,31 @@
+  3 threads: 90 selection fits
+  4 threads: 90 selection fits
+
+90 paired fits, |3 threads - 4 threads| in units of the
+donor's own constant baseline:
+  median 0.0473   mean 0.0808   max 0.5811
+  median relative 5.5%   max relative 47.2%
+   79 of 90 differ by more than 0.01 (88%)
+   44 of 90 differ by more than 0.05 (49%)
+   23 of 90 differ by more than 0.10 (26%)
+    4 of 90 differ by more than 0.25 (4%)
+
+the ten largest disagreements:
+  holdout  A_direct           CA VII   lam10    3thr 0.6497   4thr 1.2307   -0.5811
+  holdout  B_direct_linkage   CA XIII  lam100   3thr 1.9556   4thr 1.5792   +0.3764
+  holdout  E_physics_dCp      CA II    lam10    3thr 1.1537   4thr 1.4168   -0.2631
+  holdout  A_direct           CA II    lam30    3thr 1.0970   4thr 1.3564   -0.2594
+  holdout  A_direct           CA VII   lam30    3thr 0.7885   4thr 1.0382   -0.2497
+  holdout  B_direct_linkage   CA XII   lam10    3thr 1.0037   4thr 1.2516   -0.2479
+  holdout  B_direct_linkage   CA VII   lam10    3thr 1.1418   4thr 0.8973   +0.2445
+  fewshot  B_direct_linkage   CA II    lam100   3thr 1.2363   4thr 1.0098   +0.2266
+  holdout  E_physics_dCp      CA VII   lam30    3thr 1.3153   4thr 1.5084   -0.1930
+  fewshot  E_physics_dCp      CA II    lam10    3thr 0.9431   4thr 0.7535   +0.1896
+
+  fewshot  A_direct           3thr picks lam100   4thr picks lam30      FLIPPED
+  fewshot  B_direct_linkage   3thr picks lam30    4thr picks lam100     FLIPPED
+  fewshot  E_physics_dCp      3thr picks lam30    4thr picks lam10      FLIPPED
+  holdout  A_direct           3thr picks lam10    4thr picks lam10   
+  holdout  B_direct_linkage   3thr picks lam30    4thr picks lam30   
+  holdout  E_physics_dCp      3thr picks lam30    4thr picks lam100     FLIPPED
+  4 of 6 penalties flip on thread count alone

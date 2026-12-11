@@ -1,0 +1,86 @@
+Read the tuned enzyme-split arms and ask whether the component is tunable.
+
+Every number in sections 5.2, 5.3 and 5.4 came from `--no-tune`, i.e. GRID[0].
+That was deliberate -- it keeps arms comparable -- but it means none of them
+says what the component is worth once the configuration is chosen properly.
+This reads the three tuned arms:
+
+    offT    effect off,   6 candidates (GRID)
+    on30T   effect on,    6 candidates (GRID), lam_enz pinned at 30
+    onLT    effect on,   18 candidates (GRID x lam_enz in {10, 30, 100})
+
+`on30T` exists because `onLT` has three times the selection budget, and a
+wider search can win by fitting validation noise. Comparing the off arm with
+`on30T` keeps the budget matched; `onLT` answers a different question.
+
+That question is the sharp one. Section 5.4 picked lam_enz=30 by reading a
+table of TEST scores, which is selection on the test set and not a result
+anybody should rely on. `onLT` instead lets validation loss choose lam_enz --
+and the validation rows of these splits contain almost none of the held-out
+enzyme (0 of 176 on `enzyme_holdout`, 3 of 178 on `enzyme_fewshot`). So the
+last column below reports what validation chose against what the test grid
+says was best. Where they disagree, the component is not tunable by the
+protocol we have, however good its best cell looks.
+
+====================================================================================
+enzyme_holdout
+
+  A_direct    carried-over constant 0.605
+    arm                      pKd RMSE   skill   vs off tuned   chosen
+    off  untuned       0.656 +/-0.045  -0.177 -0.059 +/-0.042    hidden=64 dropout=0.2 wd=0.0001 lr=0.003
+    off  tuned         0.715 +/-0.027  -0.397    (reference)   hidden=64 dropout=0.4 wd=0.001 lr=0.003
+    on   untuned l30   0.673 +/-0.053  -0.240 -0.042 +/-0.046    hidden=64 dropout=0.2 wd=0.0001 lr=0.003
+    on   tuned l30     0.673 +/-0.053  -0.240 -0.042 +/-0.046    hidden=64 dropout=0.2 wd=0.0001 lr=0.003
+    on   tuned l*      0.782 +/-0.030  -0.671 +0.067 +/-0.013*   hidden=64 dropout=0.2 wd=0.0001 lr=0.003 lam_enz=100
+    lam_enz: validation chose 100 -> DISAGREES (test liked 30)
+
+  B_direct_linkage    carried-over constant 0.605
+    arm                      pKd RMSE   skill   vs off tuned   chosen
+    off  untuned       0.728 +/-0.062  -0.452 -0.047 +/-0.013*   hidden=64 dropout=0.2 wd=0.0001 lr=0.003
+    off  tuned         0.775 +/-0.064  -0.646    (reference)   hidden=64 dropout=0.4 wd=0.001 lr=0.003
+    on   untuned l30   0.697 +/-0.051  -0.330 -0.078 +/-0.023*   hidden=64 dropout=0.2 wd=0.0001 lr=0.003
+    on   tuned l30     0.690 +/-0.035  -0.300 -0.085 +/-0.039*   hidden=64 dropout=0.4 wd=0.001 lr=0.003
+    on   tuned l*      0.676 +/-0.047  -0.251 -0.099 +/-0.064    hidden=64 dropout=0.4 wd=0.001 lr=0.003 lam_enz=100
+    lam_enz: validation chose 100 -> DISAGREES (test liked 30)
+
+  E_physics_dCp    carried-over constant 0.605
+    arm                      pKd RMSE   skill   vs off tuned   chosen
+    off  untuned       0.969 +/-0.031  -1.565 -0.039 +/-0.020    hidden=64 dropout=0.2 wd=0.0001 lr=0.003
+    off  tuned         1.009 +/-0.035  -1.778    (reference)   hidden=64 dropout=0.4 wd=0.001 lr=0.003
+    on   untuned l30   0.913 +/-0.100  -1.291 -0.096 +/-0.072    hidden=64 dropout=0.2 wd=0.0001 lr=0.003
+    on   tuned l30     0.913 +/-0.100  -1.291 -0.096 +/-0.072    hidden=64 dropout=0.2 wd=0.0001 lr=0.003
+    on   tuned l*      0.913 +/-0.100  -1.291 -0.096 +/-0.072    hidden=64 dropout=0.2 wd=0.0001 lr=0.003 lam_enz=30
+    lam_enz: validation chose 30 -> DISAGREES (test liked 10)
+
+====================================================================================
+enzyme_fewshot
+
+  A_direct    carried-over constant 0.711
+    arm                      pKd RMSE   skill   vs off tuned   chosen
+    off  untuned       0.664 +/-0.061  +0.122 +0.010 +/-0.061    hidden=64 dropout=0.2 wd=0.0001 lr=0.003
+    off  tuned         0.655 +/-0.052  +0.149    (reference)   hidden=64 dropout=0.4 wd=0.001 lr=0.003
+    on   untuned l30   0.652 +/-0.039  +0.158 -0.003 +/-0.052    hidden=64 dropout=0.2 wd=0.0001 lr=0.003
+    on   tuned l30     0.624 +/-0.004  +0.231 -0.031 +/-0.032    hidden=64 dropout=0.4 wd=0.001 lr=0.003
+    on   tuned l*      0.689 +/-0.032  +0.060 +0.034 +/-0.017*   hidden=32 dropout=0.3 wd=0.001 lr=0.01 lam_enz=10
+    lam_enz: validation chose 10 -> DISAGREES (test liked 100)
+
+  B_direct_linkage    carried-over constant 0.711
+    arm                      pKd RMSE   skill   vs off tuned   chosen
+    off  untuned       0.607 +/-0.037  +0.269 +0.001 +/-0.022    hidden=64 dropout=0.2 wd=0.0001 lr=0.003
+    off  tuned         0.606 +/-0.014  +0.272    (reference)   hidden=128 dropout=0.3 wd=0.001 lr=0.001
+    on   untuned l30   0.622 +/-0.027  +0.233 +0.016 +/-0.022    hidden=64 dropout=0.2 wd=0.0001 lr=0.003
+    on   tuned l30     0.622 +/-0.027  +0.233 +0.016 +/-0.022    hidden=64 dropout=0.2 wd=0.0001 lr=0.003
+    on   tuned l*      0.607 +/-0.093  +0.259 +0.001 +/-0.056    hidden=64 dropout=0.2 wd=0.0001 lr=0.003 lam_enz=100
+    lam_enz: validation chose 100 -> agrees
+
+  E_physics_dCp    carried-over constant 0.711
+    arm                      pKd RMSE   skill   vs off tuned   chosen
+    off  untuned       0.814 +/-0.142  -0.338 -0.013 +/-0.100    hidden=64 dropout=0.2 wd=0.0001 lr=0.003
+    off  tuned         0.827 +/-0.054  -0.358    (reference)   hidden=64 dropout=0.4 wd=0.001 lr=0.003
+    on   untuned l30   0.667 +/-0.034  +0.118 -0.160 +/-0.038*   hidden=64 dropout=0.2 wd=0.0001 lr=0.003
+    on   tuned l30     0.697 +/-0.060  +0.034 -0.130 +/-0.021*   hidden=32 dropout=0.1 wd=0.0001 lr=0.003
+    on   tuned l*      0.697 +/-0.033  +0.037 -0.130 +/-0.048*   hidden=32 dropout=0.1 wd=0.0001 lr=0.003 lam_enz=10
+    lam_enz: validation chose 10 -> DISAGREES (test liked 30)
+
+* marks a seed-paired delta larger than twice its SE over three seeds.
+skill is against the carried-over constant; positive beats doing nothing.

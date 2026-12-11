@@ -1,0 +1,46 @@
+  train 300,000   val 52,838   test 55,426
+  test label sd 1.7008   (Ki only, unseen protein clusters)
+  train endpoint mix: ki 113,292  ic50 154,367  kd 6,883  ec50 25,458
+  test rows whose protein has annotations: 98.2%
+  vocabulary from TRAIN fold: 5,506 GO terms, 2,015 InterPro entries
+
+  protein config 'blind': 1 dims
+    morgan      blind     epoch  1  val 1.6204
+    morgan      blind     epoch  2  val 1.5337
+    morgan      blind     epoch  3  val 1.5465
+    morgan      blind     epoch  4  val 1.5147
+    morgan      blind     epoch  5  val 1.5636
+    morgan      blind     epoch  6  val 1.5584
+    -> morgan|blind           test 1.6124  R2 +0.1013  (1.4 min)
+
+  protein config 'go': 5506 dims
+    morgan      go        epoch  1  val 1.5310
+    morgan      go        epoch  2  val 1.5826
+    morgan      go        epoch  3  val 1.5476
+    morgan      go        epoch  4  val 1.5565
+    morgan      go        epoch  5  val 1.5802
+    morgan      go        epoch  6  val 1.6147
+    -> morgan|go              test 1.6017  R2 +0.1132  (3.0 min)
+
+  protein config 'interpro': 2015 dims
+    morgan      interpro  epoch  1  val 1.5392
+    morgan      interpro  epoch  2  val 1.5721
+    morgan      interpro  epoch  3  val 1.5403
+    morgan      interpro  epoch  4  val 1.5598
+    morgan      interpro  epoch  5  val 1.5345
+    morgan      interpro  epoch  6  val 1.5286
+    -> morgan|interpro        test 1.6132  R2 +0.1005  (1.9 min)
+
+  protein config 'all': 7649 dims
+    morgan      all       epoch  1  val 1.5395
+    morgan      all       epoch  2  val 1.5631
+    morgan      all       epoch  3  val 1.5186
+    morgan      all       epoch  4  val 1.5377
+    morgan      all       epoch  5  val 1.5414
+    morgan      all       epoch  6  val 1.5365
+    -> morgan|all             test 1.5564  R2 +0.1626  (3.6 min)
+
+  targets with >=10 test rows and non-constant labels: 487
+  ensemble, ALL arms                 test 1.5283   R2 +0.1926   rho +0.194
+
+  wrote results\ablation_protein.json

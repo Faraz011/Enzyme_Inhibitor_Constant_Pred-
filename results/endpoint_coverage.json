@@ -1,0 +1,46 @@
+{
+  "Ki (nM)": {
+    "rows": 622787,
+    "unique_pairs": 492253,
+    "frac_with_T": 0.0532461339109519,
+    "frac_with_pH": 0.05967850966702901,
+    "pairs_with_any_T": 29551,
+    "pairs_ge2_distinct_T": 283,
+    "pairs_ge3_distinct_T": 12,
+    "sequences_in_multiT_pairs": 38,
+    "records_in_multiT_pairs": 945
+  },
+  "Kd (nM)": {
+    "rows": 132114,
+    "unique_pairs": 92936,
+    "frac_with_T": 0.018370498206094737,
+    "frac_with_pH": 0.030488820261289493,
+    "pairs_with_any_T": 2019,
+    "pairs_ge2_distinct_T": 18,
+    "pairs_ge3_distinct_T": 3,
+    "sequences_in_multiT_pairs": 14,
+    "records_in_multiT_pairs": 57
+  },
+  "IC50 (nM)": {
+    "rows": 2223280,
+    "unique_pairs": 1745307,
+    "frac_with_T": 0.06716697851822533,
+    "frac_with_pH": 0.07347612536432659,
+    "pairs_with_any_T": 136238,
+    "pairs_ge2_distinct_T": 1352,
+    "pairs_ge3_distinct_T": 20,
+    "sequences_in_multiT_pairs": 105,
+    "records_in_multiT_pairs": 3017
+  },
+  "EC50 (nM)": {
+    "rows": 270791,
+    "unique_pairs": 213072,
+    "frac_with_T": 0.05441835216089161,
+    "frac_with_pH": 0.02766340092543696,
+    "pairs_with_any_T": 13248,
+    "pairs_ge2_distinct_T": 307,
+    "pairs_ge3_distinct_T": 0,
+    "sequences_in_multiT_pairs": 11,
+    "records_in_multiT_pairs": 645
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "rows": 563731,
+  "literature": {
+    "sigma": 0.44,
+    "frac_gt_0p3": 0.65,
+    "frac_gt_1p0": 0.27
+  },
+  "propagation_tolerance": 0.01,
+  "publications": {
+    "pairs_ge2_publications": 21209,
+    "propagated_pairs": 11536,
+    "propagated_frac": 0.5439200339478524,
+    "exact_duplicate_frac": 0.46055919656749494,
+    "genuine_replicate_pairs": 9673
+  },
+  "genuine_range": {
+    "n": 9673,
+    "mean": 0.8709573791419918,
+    "median": 0.5396137029240258,
+    "sd": 1.0179920985891595,
+    "p90": 2.2087855636336413,
+    "max": 8.259593878885948,
+    "frac_gt_0p3": 0.6540887005065646,
+    "frac_gt_1p0": 0.292153416726972
+  },
+  "genuine_sd": {
+    "n": 9673,
+    "mean": 0.48685554575006607,
+    "median": 0.313647005940536,
+    "sd": 0.5835100498899528,
+    "p90": 1.1381988183598564,
+    "max": 5.840414841607154,
+    "frac_gt_0p3": 0.513387780419725,
+    "frac_gt_1p0": 0.12436679416933732
+  },
+  "pooled_sigma_genuine": 0.7599423009348604,
+  "pooled_sigma_all_multipub": 0.5132176965591371,
+  "split_half_r2_all": 0.8347902255326056,
+  "split_half_r2_genuine": 0.6554899622440802,
+  "predictable_at_inference": {
+    "target_sequence": {
+      "eta_squared": 0.2711233307765736,
+      "omega_squared": 0.24195771676815098,
+      "null_eta2": 0.03844837421563035,
+      "n_groups": 338,
+      "n": 8766,
+      "group_mean_sd": 0.368175362813632
+    },
+    "ligand": {
+      "eta_squared": 0.3132478878172332,
+      "omega_squared": 0.22109870331530604,
+      "null_eta2": 0.11822660098522167,
+      "n_groups": 289,
+      "n": 2437,
+      "group_mean_sd": 0.25254385626541515
+    },
+    "affinity_bin": {
+      "eta_squared": 0.019742394606078163,
+      "omega_squared": 0.01923343197600245,
+      "null_eta2": 0.0005169561621174524,
+      "n_groups": 6,
+      "n": 9673,
+      "group_mean_sd": 0.11113012562506586
+    }
+  },
+  "metadata_only": {
+    "n_publications": {
+      "eta_squared": 0.0009108466699764212,
+      "omega_squared": 0.0004974360787154764,
+      "null_eta2": 0.00041356492969396195,
+      "n_groups": 5,
+      "n": 9673,
+      "group_mean_sd": 0.026478099649928942
+    },
+    "curation_source": {
+      "eta_squared": 0.00018462881138112683,
+      "omega_squared": -2.2155944619208677e-05,
+      "null_eta2": 0.00020678246484698098,
+      "n_groups": 3,
+      "n": 9673,
+      "group_mean_sd": 0.014114693197619106
+    },
+    "censored_flag": {
+      "eta_squared": 0.009110087095365082,
+      "omega_squared": 0.009006704346384627,
+      "null_eta2": 0.00010339123242349049,
+      "n_groups": 2,
+      "n": 9673,
+      "group_mean_sd": 0.1325799157256121
+    }
+  },
+  "verdict": {
+    "genuine_replicates_sufficient": true,
+    "target_component_learnable": true,
+    "ligand_component_learnable": true,
+    "affinity_is_not_predictive": true,
+    "metadata_effects_negligible": true
+  }
+}

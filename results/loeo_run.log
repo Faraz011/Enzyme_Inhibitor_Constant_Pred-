@@ -1,0 +1,21 @@
+### START enzyme_holdout.CA_II 15:43:44
+### START enzyme_holdout.CA_XIII 15:43:44
+### START enzyme_holdout.CA_XII 15:43:44
+### START enzyme_holdout.CA_VII 15:43:44
+### DONE  enzyme_holdout.CA_XIII exit=0 15:49:18
+### START enzyme_holdout.CA_I 15:49:18
+### DONE  enzyme_holdout.CA_XII exit=0 15:49:46
+### START enzyme_fewshot.CA_II 15:49:47
+### DONE  enzyme_holdout.CA_VII exit=0 15:51:02
+### START enzyme_fewshot.CA_XIII 15:51:03
+### DONE  enzyme_holdout.CA_II exit=0 15:51:42
+### START enzyme_fewshot.CA_XII 15:51:43
+### DONE  enzyme_holdout.CA_I exit=0 15:55:17
+### START enzyme_fewshot.CA_VII 15:55:17
+### DONE  enzyme_fewshot.CA_II exit=0 15:55:37
+### START enzyme_fewshot.CA_I 15:55:37
+### DONE  enzyme_fewshot.CA_XIII exit=0 15:57:48
+### DONE  enzyme_fewshot.CA_XII exit=0 15:57:53
+### DONE  enzyme_fewshot.CA_VII exit=0 16:01:17
+### DONE  enzyme_fewshot.CA_I exit=0 16:01:32
+### ALL DONE 16:01:32

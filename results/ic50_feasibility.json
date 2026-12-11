@@ -1,0 +1,19 @@
+{
+ "total_rows": 3247008,
+ "ki_values": 622822,
+ "ic50_values": 2223450,
+ "ki_usable": 622751,
+ "ic50_usable": 2223449,
+ "ki_proteins": 3815,
+ "ic50_proteins": 7702,
+ "proteins_shared": 2583,
+ "ic50_proteins_new": 5119,
+ "shared_pairs": 36714,
+ "offset_mean": 0.4919395342764132,
+ "offset_median": 0.36681465341763797,
+ "offset_sd": 1.0708773023591855,
+ "offset_iqr": [
+  0.0,
+  0.9344984512435681
+ ]
+}

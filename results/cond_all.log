@@ -1,0 +1,11 @@
+  reading 'BindingDB_All.tsv' from BindingDB_All_202611_tsv.zip
+  resolved: {'ki': 'Ki (nM)', 'kd': 'Kd (nM)', 'ic50': 'IC50 (nM)', 'ec50': 'EC50 (nM)', 'ph': 'pH', 'temp': 'Temp (C)', 'smiles': 'Ligand SMILES', 'sequence': 'BindingDB Target Chain Sequence 1', 'target': 'Target Name', 'organism': 'Target Source Organism According to Curator or DataSource'}
+    chunk 0: 500,000 rows, 152,485 T-bearing pairs, 153,840 pH-bearing pairs
+    chunk 1: 1,000,000 rows, 176,224 T-bearing pairs, 182,598 pH-bearing pairs
+    chunk 2: 1,500,000 rows, 176,224 T-bearing pairs, 182,598 pH-bearing pairs
+    chunk 3: 2,000,000 rows, 176,479 T-bearing pairs, 184,611 pH-bearing pairs
+    chunk 4: 2,500,000 rows, 176,653 T-bearing pairs, 186,178 pH-bearing pairs
+    chunk 5: 3,000,000 rows, 176,735 T-bearing pairs, 186,543 pH-bearing pairs
+    chunk 6: 3,247,008 rows, 176,735 T-bearing pairs, 186,543 pH-bearing pairs
+  wrote results\cond_all.ca.parquet  (58,014 CA rows)
+  wrote results\cond_all.json

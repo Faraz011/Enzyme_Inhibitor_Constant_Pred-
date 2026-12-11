@@ -1,0 +1,43 @@
+  rows 45,745 after collapsing 2,739 propagated duplicates
+  featurizing 12 unique sequences ...
+  featurizing 9,415 unique ligands ...
+  protein table (12, 423)   ligand table (9415, 1024) (10 MB)
+  train 28,069  val 5,510  test 7,141
+  censored in train: 9.86%   pH observed: 4.42%
+
+=== model A  {'use_conditions': False, 'heteroscedastic': False, 'use_pH_layer': False, 'censoring': 'naive'}  (1,160,449 params) ===
+    epoch  0         train   2.0714  val   1.8858  *
+    epoch  1         train   0.9961  val   1.9549
+    epoch  2         train   0.6951  val   1.9443
+    epoch  3         train   0.5627  val   1.6130  *
+    epoch  4         train   0.4746  val   1.7941
+    epoch  5         train   0.4203  val   1.8312
+    epoch  6         train   0.3826  val   1.6566
+    epoch  7         train   0.3587  val   1.8389
+    epoch  8         train   0.3455  val   1.7069
+    epoch  9         train   0.3365  val   1.7179
+  n                          7,141
+  RMSE (pKi)                1.1281
+  MAE                       0.9137
+  R^2                       0.1181
+  within 1 log unit          63.4%
+  NLL                       1.5553
+  coverage @50%              44.8%   (target 50.0%)
+  coverage @90%              85.7%   (target 90.0%)
+  coverage @95%              91.7%   (target 95.0%)
+  ECE                       0.0522
+  sharpness (mean sd)       1.0000
+  spearman(sd, |err|)          nan
+  RMSE by predicted-sigma quartile (most confident first):
+    q4  n=  7,141  sd=1.000  rmse=1.1281  r2=0.1181
+  RMSE monotone in sigma: None
+
+============================================================================================
+LADDER on split_cold_iso   (noise floor sigma ~ 0.44-0.51 pKi)
+============================================================================================
+model      RMSE     R^2   <1log      NLL   cov90     ECE   sharp  sp(sd,err)   mono
+--------------------------------------------------------------------------------------------
+A        1.1281  0.1181   63.4%   1.5553   85.7%  0.0522  1.0000         nan   None
+--------------------------------------------------------------------------------------------
+
+  report -> results\enz_cold_iso_off.json

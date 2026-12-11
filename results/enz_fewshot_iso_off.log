@@ -1,0 +1,43 @@
+  rows 45,745 after collapsing 2,739 propagated duplicates
+  featurizing 12 unique sequences ...
+  featurizing 9,415 unique ligands ...
+  protein table (12, 423)   ligand table (9415, 1024) (10 MB)
+  train 32,880  val 3,456  test 4,384
+  censored in train: 9.23%   pH observed: 3.85%
+
+=== model A  {'use_conditions': False, 'heteroscedastic': False, 'use_pH_layer': False, 'censoring': 'naive'}  (1,160,449 params) ===
+    epoch  0         train   1.7908  val   2.0042  *
+    epoch  1         train   1.1238  val   0.8797  *
+    epoch  2         train   0.7460  val   0.7903  *
+    epoch  3         train   0.6158  val   0.7606  *
+    epoch  4         train   0.5302  val   0.6780  *
+    epoch  5         train   0.4709  val   0.6287  *
+    epoch  6         train   0.4267  val   0.6693
+    epoch  7         train   0.4017  val   0.5983  *
+    epoch  8         train   0.3733  val   0.6268
+    epoch  9         train   0.3615  val   0.6003
+  n                          4,384
+  RMSE (pKi)                0.7913
+  MAE                       0.6140
+  R^2                       0.5637
+  within 1 log unit          83.2%
+  NLL                       1.2320
+  coverage @50%              59.2%   (target 50.0%)
+  coverage @90%              96.3%   (target 90.0%)
+  coverage @95%              98.2%   (target 95.0%)
+  ECE                       0.0923
+  sharpness (mean sd)       1.0000
+  spearman(sd, |err|)          nan
+  RMSE by predicted-sigma quartile (most confident first):
+    q4  n=  4,384  sd=1.000  rmse=0.7913  r2=0.5637
+  RMSE monotone in sigma: None
+
+============================================================================================
+LADDER on split_fewshot_iso   (noise floor sigma ~ 0.44-0.51 pKi)
+============================================================================================
+model      RMSE     R^2   <1log      NLL   cov90     ECE   sharp  sp(sd,err)   mono
+--------------------------------------------------------------------------------------------
+A        0.7913  0.5637   83.2%   1.2320   96.3%  0.0923  1.0000         nan   None
+--------------------------------------------------------------------------------------------
+
+  report -> results\enz_fewshot_iso_off.json

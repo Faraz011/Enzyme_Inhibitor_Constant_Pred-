@@ -1,0 +1,47 @@
+{
+ "test_label_sd": {
+  "random pair-disjoint": 1.5548,
+  "identity-clustered": 1.7393
+ },
+ "WITHIN one publication": {
+  "groups_ge2": 233,
+  "identical_excluded": 75,
+  "groups_used": 158,
+  "rows_in_used": 343,
+  "sigma": 0.9256085541171969,
+  "median_sd": 0.506121580728667,
+  "frac_gt_1p0": 0.3987341772151899
+ },
+ "WITHIN one curation source": {
+  "groups_ge2": 46925,
+  "identical_excluded": 24945,
+  "groups_used": 21980,
+  "rows_in_used": 72961,
+  "sigma": 0.7183101318518813,
+  "median_sd": 0.28390430329021454,
+  "frac_gt_1p0": 0.27288444040036397
+ },
+ "ACROSS publications": {
+  "groups_ge2": 21209,
+  "identical_excluded": 9768,
+  "groups_used": 11441,
+  "rows_in_used": 42144,
+  "sigma": 0.6987627194885142,
+  "median_sd": 0.23116789296074694,
+  "frac_gt_1p0": 0.24700638056113977
+ },
+ "ceilings": {
+  "within one publication": {
+   "random pair-disjoint": 0.6455902547988324,
+   "identity-clustered": 0.716791864281427
+  },
+  "within one curation source": {
+   "random pair-disjoint": 0.7865604382126254,
+   "identity-clustered": 0.8294408627277431
+  },
+  "across publications": {
+   "random pair-disjoint": 0.7980190600955875,
+   "identity-clustered": 0.83859742511159
+  }
+ }
+}

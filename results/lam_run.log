@@ -1,0 +1,21 @@
+### START lam=3 enzyme_fewshot 16:15:41
+### START lam=3 enzyme_holdout 16:15:41
+### START lam=30 enzyme_fewshot 16:15:41
+### START lam=30 enzyme_holdout 16:15:42
+### DONE  lam=30 enzyme_fewshot exit=0 16:19:33
+### START lam=100 enzyme_fewshot 16:19:33
+### DONE  lam=3 enzyme_fewshot exit=0 16:20:48
+### START lam=100 enzyme_holdout 16:20:48
+### DONE  lam=3 enzyme_holdout exit=0 16:20:50
+### START lam=300 enzyme_fewshot 16:20:50
+### DONE  lam=30 enzyme_holdout exit=0 16:22:13
+### START lam=300 enzyme_holdout 16:22:13
+### DONE  lam=100 enzyme_fewshot exit=0 16:26:12
+### START lam=1000 enzyme_fewshot 16:26:12
+### DONE  lam=100 enzyme_holdout exit=0 16:26:29
+### START lam=1000 enzyme_holdout 16:26:29
+### DONE  lam=300 enzyme_fewshot exit=0 16:27:51
+### DONE  lam=300 enzyme_holdout exit=0 16:29:05
+### DONE  lam=1000 enzyme_fewshot exit=0 16:31:27
+### DONE  lam=1000 enzyme_holdout exit=0 16:32:31
+### ALL CELLS DONE exit=0 16:32:31

@@ -1,0 +1,37 @@
+### START w0_zero_lam10 enzyme_fewshot 17:54:56
+### START w300_table_lam10 enzyme_fewshot 17:54:56
+### START w300_zero_lam10 enzyme_fewshot 17:54:56
+### START w0_zero_lam10 enzyme_holdout 17:54:56
+### DONE  w0_zero_lam10 enzyme_holdout exit=0 18:00:49
+### START w300_table_lam10 enzyme_holdout 18:00:49
+### DONE  w0_zero_lam10 enzyme_fewshot exit=0 18:01:36
+### START w300_zero_lam10 enzyme_holdout 18:01:36
+### DONE  w300_zero_lam10 enzyme_fewshot exit=0 18:03:23
+### START w0_zero_lam30 enzyme_fewshot 18:03:23
+### DONE  w300_table_lam10 enzyme_fewshot exit=0 18:04:04
+### START w300_table_lam30 enzyme_fewshot 18:04:04
+### DONE  w300_table_lam10 enzyme_holdout exit=0 18:07:58
+### START w300_zero_lam30 enzyme_fewshot 18:07:58
+### DONE  w300_zero_lam10 enzyme_holdout exit=0 18:08:19
+### START w0_zero_lam30 enzyme_holdout 18:08:19
+### DONE  w0_zero_lam30 enzyme_fewshot exit=0 18:09:25
+### START w300_table_lam30 enzyme_holdout 18:09:25
+### DONE  w300_table_lam30 enzyme_fewshot exit=0 18:10:47
+### START w300_zero_lam30 enzyme_holdout 18:10:47
+### DONE  w300_zero_lam30 enzyme_fewshot exit=0 18:14:15
+### START w0_zero_lam100 enzyme_fewshot 18:14:15
+### DONE  w0_zero_lam30 enzyme_holdout exit=0 18:15:39
+### START w300_table_lam100 enzyme_fewshot 18:15:39
+### DONE  w300_table_lam30 enzyme_holdout exit=0 18:17:05
+### START w300_zero_lam100 enzyme_fewshot 18:17:06
+### DONE  w300_zero_lam30 enzyme_holdout exit=0 18:20:24
+### START w0_zero_lam100 enzyme_holdout 18:20:24
+### DONE  w0_zero_lam100 enzyme_fewshot exit=0 18:23:28
+### START w300_table_lam100 enzyme_holdout 18:23:28
+### DONE  w300_table_lam100 enzyme_fewshot exit=0 18:25:21
+### START w300_zero_lam100 enzyme_holdout 18:25:22
+### DONE  w300_zero_lam100 enzyme_fewshot exit=0 18:27:17
+### DONE  w0_zero_lam100 enzyme_holdout exit=0 18:27:59
+### DONE  w300_table_lam100 enzyme_holdout exit=0 18:30:35
+### DONE  w300_zero_lam100 enzyme_holdout exit=0 18:30:48
+### ALL CELLS DONE exit=0 18:30:48

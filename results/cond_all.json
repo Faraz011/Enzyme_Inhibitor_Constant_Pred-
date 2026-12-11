@@ -1,0 +1,136 @@
+{
+ "table": "data\\raw\\BindingDB_All_202611_tsv.zip",
+ "rows_read": 3247008,
+ "counts": {
+  "ca_rows_any_endpoint": 58232,
+  "ec50_ca_rows": 2,
+  "ec50_ca_with_both": 0,
+  "ec50_rows": 270785,
+  "ec50_with_T": 14735,
+  "ec50_with_both": 5717,
+  "ec50_with_pH": 7490,
+  "ic50_ca_rows": 2867,
+  "ic50_ca_with_both": 180,
+  "ic50_rows": 2223279,
+  "ic50_with_T": 149331,
+  "ic50_with_both": 98001,
+  "ic50_with_pH": 163358,
+  "kd_ca_rows": 5773,
+  "kd_ca_with_both": 45,
+  "kd_rows": 132114,
+  "kd_with_T": 2427,
+  "kd_with_both": 2243,
+  "kd_with_pH": 4028,
+  "ki_ca_rows": 49372,
+  "ki_ca_with_both": 1466,
+  "ki_rows": 622716,
+  "ki_with_T": 33161,
+  "ki_with_both": 23758,
+  "ki_with_pH": 37167,
+  "rows_read": 3247008
+ },
+ "temperature": {
+  "ki": {
+   "pairs_bearing": 29551,
+   "pairs_ge2": 283,
+   "pairs_ge3": 12,
+   "frac_of_bearing_ge2": 0.009576664072281818
+  },
+  "kd": {
+   "pairs_bearing": 2019,
+   "pairs_ge2": 18,
+   "pairs_ge3": 3,
+   "frac_of_bearing_ge2": 0.008915304606240713
+  },
+  "ic50": {
+   "pairs_bearing": 136238,
+   "pairs_ge2": 1352,
+   "pairs_ge3": 20,
+   "frac_of_bearing_ge2": 0.00992380980343223
+  },
+  "ec50": {
+   "pairs_bearing": 13247,
+   "pairs_ge2": 307,
+   "pairs_ge3": 0,
+   "frac_of_bearing_ge2": 0.023175058503812185
+  },
+  "_pooled": {
+   "pairs_bearing": 176735,
+   "pairs_ge2": 2294,
+   "pairs_ge3": 242,
+   "frac_of_bearing_ge2": 0.012979885138767081
+  }
+ },
+ "pH": {
+  "ki": {
+   "pairs_bearing": 33882,
+   "pairs_ge2": 308,
+   "pairs_ge3": 19,
+   "frac_of_bearing_ge2": 0.009090372469157665
+  },
+  "kd": {
+   "pairs_bearing": 3360,
+   "pairs_ge2": 77,
+   "pairs_ge3": 15,
+   "frac_of_bearing_ge2": 0.022916666666666665
+  },
+  "ic50": {
+   "pairs_bearing": 147140,
+   "pairs_ge2": 2156,
+   "pairs_ge3": 30,
+   "frac_of_bearing_ge2": 0.014652711703139866
+  },
+  "ec50": {
+   "pairs_bearing": 6833,
+   "pairs_ge2": 15,
+   "pairs_ge3": 0,
+   "frac_of_bearing_ge2": 0.0021952290355627103
+  },
+  "_pooled": {
+   "pairs_bearing": 186543,
+   "pairs_ge2": 2925,
+   "pairs_ge3": 77,
+   "frac_of_bearing_ge2": 0.015680030877599265
+  }
+ },
+ "carbonic_anhydrase": {
+  "rows": 58014,
+  "by_endpoint": {
+   "ki": 49372,
+   "kd": 5773,
+   "ic50": 2867,
+   "ec50": 2
+  },
+  "unique_sequences": 56,
+  "unique_ligands": 10978,
+  "unique_pairs": 42758,
+  "rows_with_T": 1842,
+  "rows_with_pH": 3019,
+  "rows_with_both": 1691,
+  "pairs_ge2_distinct_T": 54,
+  "pairs_ge2_distinct_pH": 158,
+  "pairs_ge2_endpoints": 631,
+  "T_values": [
+   4.0,
+   20.0,
+   22.0,
+   23.0,
+   25.0,
+   30.0,
+   37.0
+  ],
+  "pH_values": [
+   6.0,
+   7.0,
+   7.2,
+   7.4,
+   7.5,
+   7.6,
+   7.8,
+   8.0,
+   8.3,
+   8.4,
+   10.0
+  ]
+ }
+}

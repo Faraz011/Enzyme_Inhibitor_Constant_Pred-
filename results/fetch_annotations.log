@@ -1,0 +1,38 @@
+  8,434 well-formed accessions to look up
+    300/8,434 queried, 225 held
+    600/8,434 queried, 491 held
+    900/8,434 queried, 789 held
+    1,200/8,434 queried, 1,083 held
+    1,500/8,434 queried, 1,382 held
+    1,800/8,434 queried, 1,682 held
+    2,100/8,434 queried, 1,982 held
+    2,400/8,434 queried, 2,282 held
+    2,700/8,434 queried, 2,582 held
+    3,000/8,434 queried, 2,882 held
+    3,300/8,434 queried, 3,182 held
+    3,600/8,434 queried, 3,482 held
+    3,900/8,434 queried, 3,782 held
+    4,200/8,434 queried, 4,082 held
+    4,500/8,434 queried, 4,382 held
+    4,800/8,434 queried, 4,680 held
+    5,100/8,434 queried, 4,972 held
+    5,400/8,434 queried, 5,272 held
+    5,700/8,434 queried, 5,554 held
+    6,000/8,434 queried, 5,844 held
+    6,300/8,434 queried, 6,126 held
+    6,600/8,434 queried, 6,413 held
+    6,900/8,434 queried, 6,709 held
+    7,200/8,434 queried, 7,005 held
+    7,500/8,434 queried, 7,301 held
+    7,800/8,434 queried, 7,597 held
+    8,100/8,434 queried, 7,895 held
+    8,400/8,434 queried, 8,187 held
+
+  accessions resolved      8,213 / 8,434 (97.4%)
+  with >=1 GO term         8,191 (99.7%)
+  with >=1 InterPro entry  8,197 (99.8%)
+  distinct GO terms        14,701
+  distinct InterPro        9,774
+  median GO per protein    13
+
+  wrote C:\Users\Faraz\Enzyme_Inhibitor_Constant_Pred-\data\processed\annotations.parquet

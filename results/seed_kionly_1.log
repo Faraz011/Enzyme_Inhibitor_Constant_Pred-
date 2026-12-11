@@ -1,0 +1,28 @@
+  train 437,883   val 52,838   test 55,426
+  test label sd 1.7008   (Ki only, unseen protein clusters)
+  train endpoint mix: ki 437,883
+  test rows whose protein has annotations: 98.2%
+  vocabulary from TRAIN fold: 5,691 GO terms, 2,194 InterPro entries
+
+  protein config 'blind': 1 dims
+    morgan      blind     epoch  1  val 1.5306
+    morgan      blind     epoch  2  val 1.4861
+    morgan      blind     epoch  3  val 1.5003
+    morgan      blind     epoch  4  val 1.5193
+    morgan      blind     epoch  5  val 1.5233
+    morgan      blind     epoch  6  val 1.5235
+    -> morgan|blind           test 1.5755  R2 +0.1420  (1.1 min)
+
+  protein config 'all': 8013 dims
+    morgan      all       epoch  1  val 1.5130
+    morgan      all       epoch  2  val 1.5594
+    morgan      all       epoch  3  val 1.4874
+    morgan      all       epoch  4  val 1.5027
+    morgan      all       epoch  5  val 1.5069
+    morgan      all       epoch  6  val 1.4950
+    -> morgan|all             test 1.6005  R2 +0.1145  (3.1 min)
+
+  targets with >=10 test rows and non-constant labels: 487
+  ensemble, ALL arms                 test 1.5527   R2 +0.1666   rho +0.205
+
+  wrote results\seed_kionly_1.json

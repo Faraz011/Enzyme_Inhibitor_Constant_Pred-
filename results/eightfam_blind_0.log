@@ -1,0 +1,14 @@
+  train 1,157,609   val 52,838   test 55,426
+  test label sd 1.7008   (Ki only, unseen protein clusters)
+  train endpoint mix: ki 437,883  ic50 594,405  kd 26,618  ec50 98,703
+  test rows whose protein has annotations: 98.2%
+  vocabulary from TRAIN fold: 5,690 GO terms, 2,194 InterPro entries
+
+  protein config 'blind': 1 dims
+    morgan      blind     epoch  1  val 1.5874
+    morgan      blind     epoch  2  val 1.5526
+    morgan      blind     epoch  3  val 1.5234
+    morgan      blind     epoch  4  val 1.5138
+    morgan      blind     epoch  5  val 1.5247
+    morgan      blind     epoch  6  val 1.5191
+    -> morgan|blind           test 1.5812  R2 +0.1358  (10.9 min)

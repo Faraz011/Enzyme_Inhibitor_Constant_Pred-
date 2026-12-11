@@ -1,0 +1,37 @@
+  reading 'BindingDB_All.tsv' from BindingDB_All_202611_tsv.zip
+  resolved columns: {
+"ki": "Ki (nM)",
+"ic50": "IC50 (nM)",
+"kd": "Kd (nM)",
+"ec50": "EC50 (nM)",
+"ph": "pH",
+"temp": "Temp (C)",
+"smiles": "Ligand SMILES",
+"doi": "Article DOI",
+"pmid": "PMID",
+"source": "Curation/DataSource",
+"reactant": "BindingDB Reactant_set_id",
+"koff": "koff (s-1)",
+"kon": "kon (M-1-s-1)",
+"pubdate": "Date of publication",
+"target": "Target Name",
+"organism": "Target Source Organism According 
+  Cheng-Prusoff inputs present?  Km: ABSENT   substrate conc: ABSENT
+  streaming 4 columns ...
+    520,000 rows  ki 102,952  ic50 356,289
+    1,000,000 rows  ki 157,542  ic50 732,450
+    1,520,000 rows  ki 208,224  ic50 1,148,564
+    2,000,000 rows  ki 336,844  ic50 1,448,250
+    2,520,000 rows  ki 481,172  ic50 1,740,472
+    3,000,000 rows  ki 587,953  ic50 2,047,423
+
+  total rows            3,247,008
+  Ki   values           622,822   usable (seq+smiles) 622,751
+  IC50 values           2,223,450   usable (seq+smiles) 2,223,449
+  proteins: Ki 3,815   IC50 7,702   shared 2,583   IC50-only 5,119
+
+  36,714 (protein, ligand) pairs measured BOTH ways
+  pKi - pIC50:  mean +0.492   median +0.367   sd 1.071   IQR [+0.000, +0.934]
+  |offset| <= 0.5: 47.3%   <= 1.0: 72.6%
+
+  wrote C:\Users\Faraz\Enzyme_Inhibitor_Constant_Pred-\results\ic50_feasibility.json

@@ -1,0 +1,167 @@
+  rows 550,846 after collapsing 12,885 propagated duplicates
+  featurizing 828 unique sequences ...
+  featurizing 22,880 unique ligands ...
+  protein table (828, 423)   ligand table (22880, 1024) (23 MB)
+  train 25,855  val 9,958  test 9,958
+  censored in train: 6.54%   pH observed: 100.00%
+
+=== model A  {'use_conditions': False, 'heteroscedastic': False, 'use_pH_layer': False, 'censoring': 'naive'}  (1,160,449 params) ===
+    epoch  0         train   2.2761  val   2.3444  *
+    epoch  1         train   1.0577  val   2.3638
+    epoch  2         train   0.8080  val   2.2683  *
+    epoch  3         train   0.6439  val   2.3422
+    epoch  4         train   0.5417  val   2.3537
+    epoch  5         train   0.4765  val   2.2219  *
+    epoch  6         train   0.4261  val   2.3156
+    epoch  7         train   0.3911  val   2.2145  *
+    epoch  8         train   0.3716  val   2.2483
+    epoch  9         train   0.3618  val   2.2662
+  n                          9,958
+  RMSE (pKi)                1.4881
+  MAE                       1.2057
+  R^2                       0.2019
+  within 1 log unit          47.5%
+  NLL                       2.0262
+  coverage @50%              33.1%   (target 50.0%)
+  coverage @90%              72.8%   (target 90.0%)
+  coverage @95%              81.8%   (target 95.0%)
+  ECE                       0.1435
+  sharpness (mean sd)       1.0000
+  spearman(sd, |err|)          nan
+  RMSE by predicted-sigma quartile (most confident first):
+    q4  n=  9,958  sd=1.000  rmse=1.4881  r2=0.2019
+  RMSE monotone in sigma: None
+
+=== model B  {'use_conditions': True, 'heteroscedastic': False, 'use_pH_layer': False, 'censoring': 'naive'}  (1,161,473 params) ===
+    epoch  0         train   2.4319  val   2.4928  *
+    epoch  1         train   1.2612  val   2.1361  *
+    epoch  2         train   0.8558  val   2.2705
+    epoch  3         train   0.6757  val   2.3405
+    epoch  4         train   0.5622  val   2.4666
+    epoch  5         train   0.4889  val   2.5652
+    epoch  6         train   0.4418  val   2.3752
+    epoch  7         train   0.4044  val   2.4353
+    epoch  8         train   0.3834  val   2.3978
+    epoch  9         train   0.3726  val   2.3882
+  n                          9,958
+  RMSE (pKi)                1.4616
+  MAE                       1.1696
+  R^2                       0.2302
+  within 1 log unit          49.5%
+  NLL                       1.9870
+  coverage @50%              33.9%   (target 50.0%)
+  coverage @90%              75.0%   (target 90.0%)
+  coverage @95%              83.3%   (target 95.0%)
+  ECE                       0.1297
+  sharpness (mean sd)       1.0000
+  spearman(sd, |err|)          nan
+  RMSE by predicted-sigma quartile (most confident first):
+    q4  n=  9,958  sd=1.000  rmse=1.4616  r2=0.2302
+  RMSE monotone in sigma: None
+
+=== model C  {'use_conditions': True, 'heteroscedastic': True, 'use_pH_layer': False, 'censoring': 'naive'}  (1,260,546 params) ===
+    epoch  0 [warm]  train   2.4174  val   2.6561  *
+    epoch  1 [warm]  train   1.3015  val   2.1109  *
+    epoch  2 [warm]  train   0.8720  val   2.2067
+    epoch  3 [warm]  train   0.6939  val   2.3913
+    -- stage 2: full likelihood, 1,260,546 trainable parameters --
+    epoch  4         train   1.3090  val   2.4126  *
+    epoch  5         train   1.0687  val   2.7455
+    epoch  6         train   1.0023  val   2.9527
+    epoch  7         train   0.9268  val   2.9561
+    epoch  8         train   0.8742  val   3.2343
+    epoch  9         train   0.8487  val   3.1594
+  n                          9,958
+  RMSE (pKi)                1.5199
+  MAE                       1.2091
+  R^2                       0.1675
+  within 1 log unit          48.7%
+  NLL                       2.4126
+  coverage @50%              27.4%   (target 50.0%)
+  coverage @90%              63.6%   (target 90.0%)
+  coverage @95%              73.0%   (target 95.0%)
+  ECE                       0.1940
+  sharpness (mean sd)       0.8255
+  spearman(sd, |err|)       0.1157
+  RMSE by predicted-sigma quartile (most confident first):
+    q1  n=  2,489  sd=0.804  rmse=1.3752  r2=0.1236
+    q2  n=  2,490  sd=0.819  rmse=1.4350  r2=0.1009
+    q3  n=  2,489  sd=0.830  rmse=1.4618  r2=-0.0382
+    q4  n=  2,490  sd=0.849  rmse=1.7755  r2=0.1878
+  RMSE monotone in sigma: True
+
+=== model D  {'use_conditions': True, 'heteroscedastic': True, 'use_pH_layer': False, 'censoring': 'tobit'}  (1,260,546 params) ===
+    epoch  0 [warm]  train   2.4174  val   2.6561  *
+    epoch  1 [warm]  train   1.3015  val   2.1109  *
+    epoch  2 [warm]  train   0.8720  val   2.2067
+    epoch  3 [warm]  train   0.6939  val   2.3913
+    -- stage 2: full likelihood, 1,260,546 trainable parameters --
+    epoch  4         train   1.3466  val   2.2753  *
+    epoch  5         train   1.0895  val   2.6903
+    epoch  6         train   1.0098  val   2.9447
+    epoch  7         train   0.9383  val   2.7737
+    epoch  8         train   0.8901  val   3.1556
+    epoch  9         train   0.8647  val   3.1173
+  n                          9,958
+  RMSE (pKi)                1.5329
+  MAE                       1.2169
+  R^2                       0.1532
+  within 1 log unit          48.5%
+  NLL                       2.2563
+  coverage @50%              29.8%   (target 50.0%)
+  coverage @90%              68.1%   (target 90.0%)
+  coverage @95%              77.0%   (target 95.0%)
+  ECE                       0.1718
+  sharpness (mean sd)       0.8971
+  spearman(sd, |err|)       0.1300
+  RMSE by predicted-sigma quartile (most confident first):
+    q1  n=  2,490  sd=0.869  rmse=1.3777  r2=0.1434
+    q2  n=  2,489  sd=0.889  rmse=1.4081  r2=0.0695
+    q3  n=  2,489  sd=0.902  rmse=1.4353  r2=-0.0057
+    q4  n=  2,490  sd=0.928  rmse=1.8595  r2=0.1423
+  RMSE monotone in sigma: True
+
+=== model E  {'use_conditions': True, 'heteroscedastic': True, 'use_pH_layer': True, 'censoring': 'tobit'}  (1,260,292 params) ===
+    epoch  0 [warm]  train   2.7110  val   2.8827  *
+    epoch  1 [warm]  train   1.5852  val   2.5496  *
+    epoch  2 [warm]  train   0.9973  val   2.5503
+    epoch  3 [warm]  train   0.7748  val   2.4217  *
+    -- stage 2: full likelihood, 1,260,292 trainable parameters --
+    epoch  4         train   1.4286  val   2.3088  *
+    epoch  5         train   1.1298  val   2.6756
+    epoch  6         train   1.0489  val   2.8204
+    epoch  7         train   0.9790  val   2.7696
+    epoch  8         train   0.9325  val   2.9070
+    epoch  9         train   0.9095  val   2.9547
+  n                          9,958
+  RMSE (pKi)                1.6223
+  MAE                       1.2854
+  R^2                       0.0515
+  within 1 log unit          46.6%
+  NLL                       2.2940
+  coverage @50%              30.4%   (target 50.0%)
+  coverage @90%              68.2%   (target 90.0%)
+  coverage @95%              77.4%   (target 95.0%)
+  ECE                       0.1660
+  sharpness (mean sd)       0.9591
+  spearman(sd, |err|)       0.1188
+  RMSE by predicted-sigma quartile (most confident first):
+    q1  n=  2,490  sd=0.917  rmse=1.5224  r2=0.0315
+    q2  n=  2,489  sd=0.950  rmse=1.4608  r2=-0.0749
+    q3  n=  2,489  sd=0.969  rmse=1.5412  r2=0.0192
+    q4  n=  2,490  sd=1.000  rmse=1.9237  r2=0.0090
+  RMSE monotone in sigma: False
+
+============================================================================================
+LADDER on split_pH   (noise floor sigma ~ 0.44-0.51 pKi)
+============================================================================================
+model      RMSE     R^2   <1log      NLL   cov90     ECE   sharp  sp(sd,err)   mono
+--------------------------------------------------------------------------------------------
+A        1.4881  0.2019   47.5%   2.0262   72.8%  0.1435  1.0000         nan   None
+B        1.4616  0.2302   49.5%   1.9870   75.0%  0.1297  1.0000         nan   None
+C        1.5199  0.1675   48.7%   2.4126   63.6%  0.1940  0.8255      0.1157   True
+D        1.5329  0.1532   48.5%   2.2563   68.1%  0.1718  0.8971      0.1300   True
+E        1.6223  0.0515   46.6%   2.2940   68.2%  0.1660  0.9591      0.1188  False
+--------------------------------------------------------------------------------------------
+
+  report -> results\ladder_pH.json

@@ -1,0 +1,22 @@
+1,196 ITC rows, 446 informative bits, 14 targets
+replicate noise floor: 0.277 pKd -- no estimator can beat this
+penalties chosen on 2 inner validation folds per outer fold; outer test rows never used for selection
+
+target      rows   local  pooled    hier    best    gain
+--------------------------------------------------------
+CA I         126   0.722   0.850   0.768   local  +0.000
+CA II        323   0.659   0.705   0.674   local  +0.000
+CA IX         29   0.560   0.611   0.547    hier  +0.013
+CA VII       150   0.540   0.603   0.505    hier  +0.035
+CA XII       173   0.639   0.748   0.642   local  +0.000
+CA XIII      226   0.539   0.641   0.528    hier  +0.011
+Heat shock protein HSP 90   106   1.078   1.377   1.336   local  +0.000
+Heat shock protein HSP 90-alpha    27   0.717   1.095   0.990   local  +0.000
+--------------------------------------------------------
+
+wins: local=5  pooled=0  hier=3  (of 8 targets)
+improvement over a local-only fit: mean 0.020, max 0.035 pKd
+best RMSE across all targets: 0.505 pKd  (noise floor 0.277)
+
+wrote results/local_vs_global.json
+lvg exit=0

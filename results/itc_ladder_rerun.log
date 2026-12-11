@@ -1,0 +1,21 @@
+23:52:09 ### QUEUE 12 jobs (2 ladders x 6 splits), 4 workers x 3 threads
+23:52:09 ### START merged random_pair
+23:52:09 ### START merged cold_compound
+23:52:09 ### START merged buffer_holdout
+23:52:09 ### START merged T_holdout
+00:02:57 ### DONE merged buffer_holdout rc=0 fits=15
+00:02:58 ### START merged T_holdout_2temp
+00:10:12 ### DONE merged T_holdout rc=0 fits=15
+00:10:12 ### START merged pH_holdout
+00:11:20 ### DONE merged random_pair rc=0 fits=15
+00:11:20 ### START struct random_pair
+00:12:18 ### DONE merged cold_compound rc=0 fits=15
+00:12:18 ### START struct cold_compound
+00:30:02 ### DONE merged T_holdout_2temp rc=0 fits=15
+00:30:02 ### START struct buffer_holdout
+00:44:53 ### DONE merged pH_holdout rc=0 fits=15
+00:44:53 ### START struct T_holdout
+00:51:48 ### DONE struct random_pair rc=0 fits=15
+00:51:48 ### START struct T_holdout_2temp
+00:55:09 ### DONE struct buffer_holdout rc=0 fits=15
+00:55:09 ### START struct pH_holdout

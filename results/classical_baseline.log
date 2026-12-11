@@ -1,0 +1,10 @@
+  featurizing 2,788 unique sequences ...
+  featurizing 87,812 unique ligands ...
+    50,000 / 87,812
+  train (95317, 1449)  test (11857, 1449)   test sd 1.5548
+  train-mean constant                RMSE 1.5584   R2 -0.0046   <=1log 45.3%   (0.0s)
+  Ridge (alpha=1)                    RMSE 1.3421   R2 +0.2549   <=1log 52.6%   (12.6s)
+  HistGradientBoosting (300 it)      RMSE 1.0256   R2 +0.5649   <=1log 68.5%   (947.1s)
+  HistGradientBoosting (1000 it)     RMSE 0.9285   R2 +0.6434   <=1log 75.5%   (2892.4s)
+
+  wrote C:\Users\Faraz\Enzyme_Inhibitor_Constant_Pred-\results\classical_baseline.json

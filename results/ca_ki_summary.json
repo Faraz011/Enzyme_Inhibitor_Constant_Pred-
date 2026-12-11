@@ -1,0 +1,53 @@
+{
+ "rows": 48484,
+ "pairs": 38105,
+ "ligands": 9475,
+ "sequences": 52,
+ "pKi_mean": 6.549592154007184,
+ "pKi_sd": 1.5119840343690636,
+ "censored_frac": 0.07276627340978467,
+ "rows_with_T": 1560,
+ "rows_with_pH": 2065,
+ "by_isozyme": {
+  "CA II": 12987,
+  "CA I": 11940,
+  "CA IX": 7413,
+  "CA XII": 5702,
+  "nan": 5478,
+  "CA IV": 1975,
+  "CA VII": 1718,
+  "CA VB": 559,
+  "CA XIII": 411,
+  "CA III": 301
+ },
+ "test_isozyme": "CA IX",
+ "val_isozyme": "CA XII",
+ "fewshot_frac": 0.4,
+ "seed": 0,
+ "split_random": {
+  "train": 38710,
+  "test": 5026,
+  "val": 4748
+ },
+ "split_random_straddling_pairs": 0,
+ "split_scaffold": {
+  "train": 40229,
+  "test": 4386,
+  "val": 3869
+ },
+ "split_scaffold_straddling_pairs": 0,
+ "split_cold_iso": {
+  "train": 29891,
+  "test": 7413,
+  "val": 5702,
+  "<NA>": 5478
+ },
+ "split_cold_iso_straddling_pairs": 0,
+ "split_fewshot_iso": {
+  "train": 34881,
+  "<NA>": 5478,
+  "test": 4530,
+  "val": 3595
+ },
+ "split_fewshot_iso_straddling_pairs": 0
+}

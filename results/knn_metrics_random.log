@@ -1,0 +1,22 @@
+  train 95,317  val 12,038  test 11,857
+  featurizing 2,788 unique sequences ...
+  featurizing 87,812 unique ligands ...
+    50,000 / 87,812
+  test label sd 1.5548
+  fitting the tree ...
+    tree: val 0.9429  test 0.9285
+  fitting the net ...
+    net:  val 1.0872  test 1.1029
+  building same-protein Tanimoto neighbours ...
+    val rows with >=1 neighbour 99.0%   test 99.1%
+    median nearest Tanimoto (test, where found): 0.701
+  test-to-train nearest ligand Tanimoto: median 0.808   >=0.9 34.7%   >=0.4 98.3%
+  targets with >=10 test rows: 244  covering 8,870 rows
+  tree                                     test 0.9285   R2 +0.6434   within-target rho +0.650 (med +0.679)
+  net                                      test 1.1029   R2 +0.4968   within-target rho +0.561 (med +0.589)
+  blend tree/net (w=0.75)                  test 0.9151   R2 +0.6536   within-target rho +0.667 (med +0.694)
+  tree + kNN (k=4, tau=0.03, lam=0.7)      test 0.8973   R2 +0.6670   within-target rho +0.676 (med +0.705)
+  net + kNN (k=8, tau=0.1, lam=0.4)        test 0.9075   R2 +0.6593   within-target rho +0.680 (med +0.706)
+  blend + kNN (k=16, tau=0.03, lam=0.7)    test 0.8836   R2 +0.6770   within-target rho +0.693 (med +0.725)
+
+  wrote results\knn_metrics_random.json

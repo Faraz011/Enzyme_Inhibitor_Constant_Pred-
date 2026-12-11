@@ -1,0 +1,63 @@
+CA IX on Ki: RMSE vs number of labelled CA IX rows
+
+  target CA IX   test rows 4,384 (fixed at every N)   label sd 1.198
+  sampling pool 2,757 rows, ligands disjoint from test
+  trunk train 30,123 rows, CA IX absent   lambda picked on 2,054/3,456 CA XII rows
+  repeats 30 per N   lambda grid [3.0, 10.0, 30.0, 100.0]
+
+  R2 below is against CA IX's own test variance. The trunk is trained
+  once per arm; only the closed-form offset changes with N, so this is
+  the no-fine-tuning case. 'gain' = pooled - sel, with sel's own se.
+
+  --- cold trunk (no enzyme effect in training)   pooled RMSE 0.996  R2 +0.309
+
+     N  lam30    sel  +-se   oracle  N-mean    sel R2    gain  verdict
+    ----------------------------------------------------------------------------
+     0  0.996  0.996 0.000   0.996    -     +0.309  +0.000  offset is exactly 0 at N=0
+     2  0.997  1.003 0.004   0.995  1.444   +0.299  -0.007  hurts
+     5  0.997  0.998 0.002   0.995  1.324   +0.306  -0.002  hurts
+    10  0.996  0.999 0.003   0.994  1.252   +0.304  -0.003  hurts
+    16  0.996  1.000 0.002   0.994  1.221   +0.304  -0.004  hurts
+    21  0.998  1.006 0.006   0.994  1.224   +0.295  -0.010  hurts
+    50  0.997  0.996 0.001   0.994  1.207   +0.308  -0.000  hurts
+   100  0.995  0.997 0.001   0.993  1.205   +0.308  -0.001  hurts
+   250  0.994  0.994 0.000   0.993  1.200   +0.312  +0.002  below the 0.047 floor
+   500  0.994  0.994 0.000   0.993  1.199   +0.312  +0.002  below the 0.047 floor
+  1000  0.993  0.994 0.000   0.993  1.200   +0.312  +0.003  below the 0.047 floor
+  2883  0.993  0.993 0.000   0.993  1.199   +0.313  +0.003  below the 0.047 floor
+
+    first N where the offset clears 2 se AND the 0.047 floor: never in this grid
+    pooled beats the N-mean baseline at N = 2..2883 (all of them)
+    lambda picked on CA XII: N=2:100, N=5:100, N=10:100, N=16:100, N=21:100, N=50:100, N=100:3, N=250:3, N=500:3, N=1000:3, N=2883:3
+    best the offset ever buys, at every row in the pool: +0.003 (below the 0.047 floor)
+    cost of not knowing lambda (sel - oracle): mean +0.004, worst +0.012
+
+  --- warm trunk (effect active on the other isozymes)   pooled RMSE 1.011  R2 +0.288
+
+     N  lam30    sel  +-se   oracle  N-mean    sel R2    gain  verdict
+    ----------------------------------------------------------------------------
+     0  1.011  1.011 0.000   1.011    -     +0.288  +0.000  offset is exactly 0 at N=0
+     2  1.011  1.043 0.018   1.008  1.444   +0.242  -0.033  hurts
+     5  1.010  1.020 0.004   1.008  1.324   +0.275  -0.010  hurts
+    10  1.008  1.024 0.006   1.006  1.252   +0.269  -0.013  hurts
+    16  1.008  1.020 0.003   1.007  1.221   +0.276  -0.009  hurts
+    21  1.010  1.022 0.008   1.006  1.224   +0.272  -0.012  hurts
+    50  1.009  1.013 0.002   1.007  1.207   +0.285  -0.002  hurts
+   100  1.007  1.009 0.001   1.005  1.205   +0.291  +0.002  within sampling noise
+   250  1.005  1.006 0.000   1.004  1.200   +0.295  +0.005  below the 0.047 floor
+   500  1.005  1.006 0.000   1.005  1.199   +0.296  +0.005  below the 0.047 floor
+  1000  1.005  1.005 0.000   1.005  1.200   +0.296  +0.005  below the 0.047 floor
+  2883  1.005  1.005 0.000   1.004  1.199   +0.297  +0.006  below the 0.047 floor
+
+    first N where the offset clears 2 se AND the 0.047 floor: never in this grid
+    pooled beats the N-mean baseline at N = 2..2883 (all of them)
+    lambda picked on CA XII: N=2:3, N=5:3, N=10:3, N=16:3, N=21:3, N=50:3, N=100:3, N=250:3, N=500:3, N=1000:3, N=2883:3
+    best the offset ever buys, at every row in the pool: +0.006 (below the 0.047 floor)
+    cost of not knowing lambda (sel - oracle): mean +0.010, worst +0.035
+
+  --- cold vs warm trunk
+    pooled: cold 0.996  warm 1.011  (-0.014 for warm)
+    N=0     cold 0.996  warm 1.011  -0.014
+    N=10    cold 0.999  warm 1.024  -0.025
+    N=100   cold 0.997  warm 1.009  -0.012
+    N=2883  cold 0.993  warm 1.005  -0.012

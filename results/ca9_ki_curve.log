@@ -1,0 +1,56 @@
+  trunk train 30,123 (no CA IX)   val 3,456 (CA XII, 60%)   CA IX pool 2,757  test 4,384   CA XII lam-pick pool 2,054
+  featurizing 12 unique sequences ...
+  featurizing 9,415 unique ligands ...
+  CA IX test label sd 1.198  (pool sd 1.206)
+
+=== cold trunk (enzyme effect during training: False) ===
+    epoch  0  train   1.9922  val   1.3616  *
+    epoch  1  train   0.9883  val   1.0708  *
+    epoch  2  train   0.7485  val   0.8234  *
+    epoch  3  train   0.5933  val   0.8222  *
+    epoch  4  train   0.4902  val   0.8061  *
+    epoch  5  train   0.4348  val   0.7570  *
+    epoch  6  train   0.3993  val   0.7462  *
+    epoch  7  train   0.3722  val   0.7308  *
+    epoch  8  train   0.3516  val   0.7196  *
+    epoch  9  train   0.3421  val   0.7179  *
+  pooled RMSE on CA IX test: 0.996   (val 0.7179)
+    N=0     pooled 0.996  lam3 0.996  lam10 0.996  lam30 0.996  lam100 0.996  sel 0.996 (lam3)  oracle 0.996  N-mean nan   bestlam 3
+    N=2     pooled 0.996  lam3 1.049  lam10 1.006  lam30 0.997  lam100 0.996  sel 1.003 (lam100)  oracle 0.995  N-mean 1.444   bestlam 100
+    N=5     pooled 0.996  lam3 1.032  lam10 1.005  lam30 0.997  lam100 0.996  sel 0.998 (lam100)  oracle 0.995  N-mean 1.324   bestlam 100
+    N=10    pooled 0.996  lam3 1.019  lam10 1.003  lam30 0.996  lam100 0.995  sel 0.999 (lam100)  oracle 0.994  N-mean 1.252   bestlam 100
+    N=16    pooled 0.996  lam3 1.012  lam10 1.002  lam30 0.996  lam100 0.995  sel 1.000 (lam100)  oracle 0.994  N-mean 1.221   bestlam 100
+    N=21    pooled 0.996  lam3 1.018  lam10 1.008  lam30 0.998  lam100 0.995  sel 1.006 (lam100)  oracle 0.994  N-mean 1.224   bestlam 100
+    N=50    pooled 0.996  lam3 1.003  lam10 1.000  lam30 0.997  lam100 0.995  sel 0.996 (lam100)  oracle 0.994  N-mean 1.207   bestlam 100
+    N=100   pooled 0.996  lam3 0.997  lam10 0.996  lam30 0.995  lam100 0.994  sel 0.997 (lam3)  oracle 0.993  N-mean 1.205   bestlam 100
+    N=250   pooled 0.996  lam3 0.994  lam10 0.994  lam30 0.994  lam100 0.993  sel 0.994 (lam3)  oracle 0.993  N-mean 1.200   bestlam 100
+    N=500   pooled 0.996  lam3 0.994  lam10 0.994  lam30 0.994  lam100 0.993  sel 0.994 (lam3)  oracle 0.993  N-mean 1.199   bestlam 100
+    N=1000  pooled 0.996  lam3 0.994  lam10 0.994  lam30 0.993  lam100 0.993  sel 0.994 (lam3)  oracle 0.993  N-mean 1.200   bestlam 100
+    N=2883  pooled 0.996  lam3 0.993  lam10 0.993  lam30 0.993  lam100 0.993  sel 0.993 (lam3)  oracle 0.993  N-mean 1.199   bestlam 100
+
+=== warm trunk (enzyme effect during training: True) ===
+    epoch  0  train   1.9922  val   1.3616
+    epoch  1  train   0.9883  val   1.0708
+    epoch  2  train   0.7485  val   0.8234
+    epoch  3  train   0.5894  val   0.8428  *
+    epoch  4  train   0.4968  val   0.8192  *
+    epoch  5  train   0.4382  val   0.7615  *
+    epoch  6  train   0.4021  val   0.7519  *
+    epoch  7  train   0.3734  val   0.7377  *
+    epoch  8  train   0.3547  val   0.7276  *
+    epoch  9  train   0.3450  val   0.7271  *
+  pooled RMSE on CA IX test: 1.011   (val 0.7271)
+    N=0     pooled 1.011  lam3 1.011  lam10 1.011  lam30 1.011  lam100 1.011  sel 1.011 (lam3)  oracle 1.011  N-mean nan   bestlam 3
+    N=2     pooled 1.011  lam3 1.062  lam10 1.019  lam30 1.011  lam100 1.011  sel 1.043 (lam3)  oracle 1.008  N-mean 1.444   bestlam 100
+    N=5     pooled 1.011  lam3 1.045  lam10 1.018  lam30 1.010  lam100 1.010  sel 1.020 (lam3)  oracle 1.008  N-mean 1.324   bestlam 100
+    N=10    pooled 1.011  lam3 1.031  lam10 1.015  lam30 1.008  lam100 1.009  sel 1.024 (lam3)  oracle 1.006  N-mean 1.252   bestlam 30
+    N=16    pooled 1.011  lam3 1.024  lam10 1.014  lam30 1.008  lam100 1.008  sel 1.020 (lam3)  oracle 1.007  N-mean 1.221   bestlam 30
+    N=21    pooled 1.011  lam3 1.030  lam10 1.019  lam30 1.010  lam100 1.008  sel 1.022 (lam3)  oracle 1.006  N-mean 1.224   bestlam 100
+    N=50    pooled 1.011  lam3 1.014  lam10 1.012  lam30 1.009  lam100 1.008  sel 1.013 (lam3)  oracle 1.007  N-mean 1.207   bestlam 100
+    N=100   pooled 1.011  lam3 1.009  lam10 1.008  lam30 1.007  lam100 1.006  sel 1.009 (lam3)  oracle 1.005  N-mean 1.205   bestlam 100
+    N=250   pooled 1.011  lam3 1.006  lam10 1.006  lam30 1.005  lam100 1.005  sel 1.006 (lam3)  oracle 1.004  N-mean 1.200   bestlam 100
+    N=500   pooled 1.011  lam3 1.006  lam10 1.005  lam30 1.005  lam100 1.005  sel 1.006 (lam3)  oracle 1.005  N-mean 1.199   bestlam 100
+    N=1000  pooled 1.011  lam3 1.005  lam10 1.005  lam30 1.005  lam100 1.005  sel 1.005 (lam3)  oracle 1.005  N-mean 1.200   bestlam 100
+    N=2883  pooled 1.011  lam3 1.005  lam10 1.005  lam30 1.005  lam100 1.004  sel 1.005 (lam3)  oracle 1.004  N-mean 1.199   bestlam 100
+
+  wrote C:\Users\Faraz\Enzyme_Inhibitor_Constant_Pred-\results\ca9_ki_curve.json

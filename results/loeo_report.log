@@ -1,0 +1,126 @@
+==============================================================================
+LEAVE-ONE-ENZYME-OUT: FIVE DONOR ENZYMES, 90 FITS PER ARM
+==============================================================================
+   plain    no validation enzyme        90 of 90 fits
+   carved   carved validation enzyme    90 of 90 fits
+
+------------------------------------------------------------------------------
+A. DOES IT BEAT THE CONSTANT ON AN UNSEEN ENZYME?  [plain: no validation enzyme]
+------------------------------------------------------------------------------
+   RMSE / the donor's own constant baseline, averaged over donors. Below 1.0 beats it.
+
+   family           rung                   lam 10     lam 30    lam 100   picks
+   enzyme_holdout   A_direct                1.013      1.038      1.059   lam=10
+   enzyme_holdout   B_direct_linkage        1.181      1.294      1.236   lam=10
+   enzyme_holdout   E_physics_dCp           1.131      1.068      1.032   lam=100
+   enzyme_fewshot   A_direct                0.909      0.903      0.878   lam=100
+   enzyme_fewshot   B_direct_linkage        0.926      0.889      0.957   lam=30
+   enzyme_fewshot   E_physics_dCp           0.940      0.916      0.919   lam=30
+
+   per-donor argmin -- does the average hide disagreement?
+   enzyme_holdout   A_direct           lam10 x1  lam30 x2  lam100 x2
+   enzyme_holdout   B_direct_linkage   lam10 x3  lam30 x0  lam100 x2
+   enzyme_holdout   E_physics_dCp      lam10 x0  lam30 x2  lam100 x3
+   enzyme_fewshot   A_direct           lam10 x1  lam30 x1  lam100 x3
+   enzyme_fewshot   B_direct_linkage   lam10 x1  lam30 x2  lam100 x2
+   enzyme_fewshot   E_physics_dCp      lam10 x2  lam30 x1  lam100 x2
+
+------------------------------------------------------------------------------
+A. DOES IT BEAT THE CONSTANT ON AN UNSEEN ENZYME?  [carved: carved validation enzyme]
+------------------------------------------------------------------------------
+   RMSE / the donor's own constant baseline, averaged over donors. Below 1.0 beats it.
+
+   family           rung                   lam 10     lam 30    lam 100   picks
+   enzyme_holdout   A_direct                0.882      0.889      1.042   lam=10
+   enzyme_holdout   B_direct_linkage        1.193      1.159      1.214   lam=30
+   enzyme_holdout   E_physics_dCp           1.047      1.031      1.076   lam=30
+   enzyme_fewshot   A_direct                0.864      0.835      0.832   lam=100
+   enzyme_fewshot   B_direct_linkage        0.921      0.899      0.935   lam=30
+   enzyme_fewshot   E_physics_dCp           0.921      0.864      0.875   lam=30
+
+   per-donor argmin -- does the average hide disagreement?
+   enzyme_holdout   A_direct           lam10 x3  lam30 x2  lam100 x0
+   enzyme_holdout   B_direct_linkage   lam10 x1  lam30 x2  lam100 x2
+   enzyme_holdout   E_physics_dCp      lam10 x3  lam30 x2  lam100 x0
+   enzyme_fewshot   A_direct           lam10 x1  lam30 x3  lam100 x1
+   enzyme_fewshot   B_direct_linkage   lam10 x0  lam30 x2  lam100 x3
+   enzyme_fewshot   E_physics_dCp      lam10 x0  lam30 x2  lam100 x3
+
+==============================================================================
+B. CAN VALIDATION LOSS CHOOSE lam_enz?  30 donor cells per regime
+==============================================================================
+   Each cell is a held-out-enzyme problem with a known answer.
+   Chance alone scores 10 of 30.
+
+   plain    no validation enzyme       10 of 30   p = 0.5683   (holdout 5 of 15; fewshot 5 of 15)
+              holdout                     5 of 15   p = 0.5959
+              fewshot                     5 of 15   p = 0.5959
+                                       mean cost of a miss +0.0624 of baseline, worst +0.4314
+   carved   carved validation enzyme   14 of 30   p = 0.0898   (holdout 4 of 15; fewshot 10 of 15)
+              holdout                     4 of 15   p = 0.7908
+              fewshot                    10 of 15   p = 0.0085
+                                       mean cost of a miss +0.0435 of baseline, worst +0.2397
+
+==============================================================================
+C. THE REAL CA IX CELLS -- uncarved splits, GRID[0]
+==============================================================================
+   family           rung                 test     val  LOEO-p  LOEO-c  rmse@test    cost val cost LOEO-p cost LOEO-c
+   enzyme_holdout   A_direct               30     100      10      10      0.673      +0.110      +0.125      +0.125
+   enzyme_holdout   B_direct_linkage       30     100      10      30      0.697      +0.046      +0.058      +0.000
+   enzyme_holdout   E_physics_dCp          10      30     100      30      0.877      +0.036      +0.067      +0.036
+   enzyme_fewshot   A_direct              100      10     100     100      0.624      +0.027      +0.000      +0.000
+   enzyme_fewshot   B_direct_linkage      100     100      30      30      0.607      +0.000      +0.015      +0.015
+   enzyme_fewshot   E_physics_dCp          30      30      30      30      0.667      +0.000      +0.000      +0.000
+
+   val        agrees in 2 of 6 cells (p = 0.6488); mean cost +0.036 pKd, worst +0.110
+   LOEO-p     agrees in 2 of 6 cells (p = 0.6488); mean cost +0.044 pKd, worst +0.125
+   LOEO-c     agrees in 3 of 6 cells (p = 0.3196); mean cost +0.029 pKd, worst +0.125
+   (LOEO-p = no validation enzyme in the donor cells, LOEO-c = carved)
+
+   what each would have shipped (3-seed mean test RMSE / skill vs the constant):
+   enzyme_holdout   A_direct            test@30 0.673/-0.240  val@100 0.782/-0.671  LOEO-p@10 0.798/-0.738  LOEO-c@10 0.798/-0.738
+   enzyme_holdout   B_direct_linkage    test@30 0.697/-0.330  val@100 0.743/-0.505  LOEO-p@10 0.755/-0.568  LOEO-c@30 0.697/-0.330
+   enzyme_holdout   E_physics_dCp       test@10 0.877/-1.177  val@30 0.913/-1.291  LOEO-p@100 0.944/-1.439  LOEO-c@30 0.913/-1.291
+   enzyme_fewshot   A_direct            test@100 0.624/+0.227  val@10 0.651/+0.161  LOEO-p@100 0.624/+0.227  LOEO-c@100 0.624/+0.227
+   enzyme_fewshot   B_direct_linkage    test@100 0.607/+0.259  val@100 0.607/+0.259  LOEO-p@30 0.622/+0.233  LOEO-c@30 0.622/+0.233
+   enzyme_fewshot   E_physics_dCp       test@30 0.667/+0.118  val@30 0.667/+0.118  LOEO-p@30 0.667/+0.118  LOEO-c@30 0.667/+0.118
+
+==============================================================================
+C. THE REAL CA IX CELLS -- carved splits, GRID[0]
+==============================================================================
+   family           rung                 test     val  LOEO-p  LOEO-c  rmse@test    cost val cost LOEO-p cost LOEO-c
+   enzyme_holdout   A_direct               10      10      10      10      0.685      +0.000      +0.000      +0.000
+   enzyme_holdout   B_direct_linkage       30      30      10      30      0.599      +0.000      +0.048      +0.000
+   enzyme_holdout   E_physics_dCp          30      10     100      30      0.818      +0.014      +0.108      +0.000
+   enzyme_fewshot   A_direct              100     100     100     100      0.590      +0.000      +0.000      +0.000
+   enzyme_fewshot   B_direct_linkage      100      10      30      30      0.655      +0.079      +0.051      +0.051
+   enzyme_fewshot   E_physics_dCp          30      30      30      30      0.693      +0.000      +0.000      +0.000
+
+   val        agrees in 4 of 6 cells (p = 0.1001); mean cost +0.015 pKd, worst +0.079
+   LOEO-p     agrees in 3 of 6 cells (p = 0.3196); mean cost +0.035 pKd, worst +0.108
+   LOEO-c     agrees in 5 of 6 cells (p = 0.0178); mean cost +0.009 pKd, worst +0.051
+   (LOEO-p = no validation enzyme in the donor cells, LOEO-c = carved)
+
+   what each would have shipped (3-seed mean test RMSE / skill vs the constant):
+   enzyme_holdout   A_direct            test@10 0.685/-0.367  val@10 0.685/-0.367  LOEO-p@10 0.685/-0.367  LOEO-c@10 0.685/-0.367
+   enzyme_holdout   B_direct_linkage    test@30 0.599/+0.002  val@30 0.599/+0.002  LOEO-p@10 0.647/-0.170  LOEO-c@30 0.599/+0.002
+   enzyme_holdout   E_physics_dCp       test@30 0.818/-0.875  val@10 0.833/-0.947  LOEO-p@100 0.926/-1.414  LOEO-c@30 0.818/-0.875
+   enzyme_fewshot   A_direct            test@100 0.590/+0.323  val@100 0.590/+0.323  LOEO-p@100 0.590/+0.323  LOEO-c@100 0.590/+0.323
+   enzyme_fewshot   B_direct_linkage    test@100 0.655/+0.166  val@10 0.734/-0.047  LOEO-p@30 0.706/+0.030  LOEO-c@30 0.706/+0.030
+   enzyme_fewshot   E_physics_dCp       test@30 0.693/+0.067  val@30 0.693/+0.067  LOEO-p@30 0.693/+0.067  LOEO-c@30 0.693/+0.067
+
+==============================================================================
+CONTROL: the same training rows as enzyme_holdout_ve, scoring CA VII
+==============================================================================
+   train 8280 (identical to enzyme_holdout_ve), test 150 CA VII rows against CA IX's 29
+
+   rung                 lam    rmse   const   ratio    skill
+   A_direct              10   1.085   0.769   1.411   -0.990
+   A_direct              30   1.127   0.769   1.465   -1.147
+   A_direct             100   1.268   0.769   1.648   -1.715
+   B_direct_linkage      10   0.617   0.769   0.802   +0.356
+   B_direct_linkage      30   0.800   0.769   1.040   -0.082
+   B_direct_linkage     100   0.949   0.769   1.234   -0.522
+   E_physics_dCp         10   1.082   0.769   1.406   -0.977
+   E_physics_dCp         30   0.992   0.769   1.290   -0.664
+   E_physics_dCp        100   0.896   0.769   1.165   -0.357

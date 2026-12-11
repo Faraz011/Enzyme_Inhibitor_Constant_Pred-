@@ -1,0 +1,27 @@
+  reading 'BindingDB_All.tsv' from BindingDB_All_202611_tsv.zip
+  uniprot columns: swissprot='UniProt (SwissProt) Primary ID of Target Chain 1'  trembl='UniProt (TrEMBL) Primary ID of Target Chain 1'
+    400,000 rows read   322,989 endpoint rows held
+    800,000 rows read   613,069 endpoint rows held
+    1,200,000 rows read   885,551 endpoint rows held
+    1,600,000 rows read   1,153,063 endpoint rows held
+    2,000,000 rows read   1,491,801 endpoint rows held
+    2,400,000 rows read   1,809,281 endpoint rows held
+    2,800,000 rows read   2,134,080 endpoint rows held
+    3,200,000 rows read   2,440,293 endpoint rows held
+
+  raw rows read            3,247,008
+  dropped, multi-chain     160,158
+  endpoint rows kept       2,473,660
+
+    ki       546,168 rows   3,404 sequences mean p 6.903 sd 1.543
+    ic50   1,588,963 rows   6,500 sequences mean p 6.483 sd 1.501
+    kd       106,695 rows   3,670 sequences mean p 6.374 sd 1.726
+    ec50     231,834 rows   1,602 sequences mean p 6.433 sd 1.576
+
+  rows with a UniProt id   2,472,609 (100.0%)
+  distinct accessions      8,437
+  distinct sequences       9,517
+  distinct assays          1,085,951
+
+  wrote C:\Users\Faraz\Enzyme_Inhibitor_Constant_Pred-\data\processed\multiendpoint.parquet
+  wrote C:\Users\Faraz\Enzyme_Inhibitor_Constant_Pred-\data\processed\accessions.txt  (8,437 accessions)

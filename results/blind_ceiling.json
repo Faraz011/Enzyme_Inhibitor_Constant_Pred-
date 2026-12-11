@@ -1,0 +1,10 @@
+{
+ "n_test_rows": 55426,
+ "n_pairs": 46683,
+ "n_multi_target_ligands": 6040,
+ "subset_pairs": 14427,
+ "subset_sd": 1.5929802656173706,
+ "oracle_blind_rmse": 0.8005231022834778,
+ "ceiling_r2": 0.7474618770333215,
+ "median_ligand_range": 0.8697530031204224
+}

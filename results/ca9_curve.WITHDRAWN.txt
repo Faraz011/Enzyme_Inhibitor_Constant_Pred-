@@ -1,0 +1,41 @@
+CA IX: 29 ITC rows over 25 compounds, 768 TSA rows
+other enzymes: 1167 ITC rows
+CA IX pKd sd = 0.600  (the mean-baseline bar); replicate floor 0.277
+penalties fixed at lam_g=30, lam_d=3, selected on other enzymes only
+
+=== cold regime (test compound unseen everywhere)
+ N rows          mean         local        pooled          hier      hier+tsa
+-----------------------------------------------------------------------------
+      0  0.602+-0.025  0.602+-0.025  0.659+-0.024  0.627+-0.024  0.742+-0.034
+      2  0.742+-0.037  0.741+-0.040  0.659+-0.024  0.676+-0.028  0.735+-0.035
+      5  0.654+-0.025  0.665+-0.027  0.659+-0.024  0.653+-0.025  0.727+-0.035
+     10  0.649+-0.025  0.637+-0.030  0.659+-0.024  0.619+-0.029  0.703+-0.034
+     16  0.624+-0.026  0.581+-0.025  0.659+-0.024  0.565+-0.023  0.679+-0.035
+     21  0.627+-0.026  0.595+-0.026  0.659+-0.024  0.577+-0.024  0.681+-0.034
+
+  hier vs local     at N=21: +0.019 +- 0.005 pKd  (hier better if positive)
+  hier vs mean      at N=21: +0.050 +- 0.021 pKd  (hier better if positive)
+  hier vs hier+tsa  at N=21: +0.104 +- 0.042 pKd  (hier better if positive)
+
+=== warm regime (test compound seen on other enzymes)
+ N rows          mean         local        pooled          hier      hier+tsa
+-----------------------------------------------------------------------------
+      0  0.600+-0.025  0.600+-0.025  0.736+-0.029  0.627+-0.026  0.596+-0.019
+      2  0.742+-0.037  0.741+-0.040  0.736+-0.029  0.677+-0.029  0.586+-0.020
+      5  0.654+-0.025  0.665+-0.027  0.736+-0.029  0.646+-0.029  0.577+-0.020
+     10  0.649+-0.025  0.637+-0.030  0.736+-0.029  0.596+-0.033  0.553+-0.022
+     16  0.624+-0.026  0.581+-0.025  0.736+-0.029  0.529+-0.026  0.532+-0.021
+     21  0.627+-0.026  0.595+-0.026  0.736+-0.029  0.540+-0.027  0.528+-0.021
+
+  hier vs local     at N=21: +0.055 +- 0.006 pKd  (hier better if positive)
+  hier vs mean      at N=21: +0.086 +- 0.020 pKd  (hier better if positive)
+  hier vs hier+tsa  at N=21: -0.012 +- 0.037 pKd  (hier better if positive)
+
+
+
+
+--- WITHDRAWN 2026-12-07 ---
+These numbers came from an estimator with no random intercept, a warm regime
+that trained on TSA measurements of its own test pairs, and one fixed penalty
+triple for the whole curve. See docs/FRAMEWORK.md gap (f). Superseded by
+results/ca9_curve.json.

@@ -1,0 +1,49 @@
+{
+ "test_sd": 1.7393205165863037,
+ "n_test": 11952,
+ "test_rows_sharing_publication_with_train": 0.44856106956718783,
+ "split": "cold_cluster_split.json",
+ "arms": {
+  "0 global train mean": {
+   "test": 1.7614370866604518,
+   "r2": -0.02559296347217943,
+   "n_features": 0
+  },
+  "1 protein id only": {
+   "val": 1.6919004699090117,
+   "test": 1.8142079864611347,
+   "r2": -0.08796496243189122,
+   "n_features": 2
+  },
+  "2 publication id only": {
+   "val": 1.7089565586261035,
+   "test": 1.7378938697775164,
+   "r2": 0.0016397917512221971,
+   "n_features": 2
+  },
+  "3 protein + publication + curation source": {
+   "val": 1.6496744358461424,
+   "test": 1.8282524503852542,
+   "r2": -0.1048748519669711,
+   "n_features": 7
+  },
+  "4 ligand structure only": {
+   "val": 1.4573079632816108,
+   "test": 1.5683396640681146,
+   "r2": 0.1869429637256621,
+   "n_features": 1026
+  },
+  "5 ligand + protein id (no publication)": {
+   "val": 1.490490253993859,
+   "test": 1.6064544938797363,
+   "r2": 0.14694385468416382,
+   "n_features": 1028
+  },
+  "6 ligand + protein + publication": {
+   "val": 1.5055518682505127,
+   "test": 1.6606683557297752,
+   "r2": 0.08839524722123748,
+   "n_features": 1031
+  }
+ }
+}

@@ -1,0 +1,46 @@
+  train 1,157,609   val 52,838   test 55,426
+  test label sd 1.7008   (Ki only, unseen protein clusters)
+  train endpoint mix: ki 437,883  ic50 594,405  kd 26,618  ec50 98,703
+  test rows whose protein has annotations: 98.2%
+  vocabulary from TRAIN fold: 5,690 GO terms, 2,194 InterPro entries
+
+  protein config 'blind': 1 dims
+    morgan      blind     epoch  1  val 1.5451
+    morgan      blind     epoch  2  val 1.5416
+    morgan      blind     epoch  3  val 1.5374
+    morgan      blind     epoch  4  val 1.5078
+    morgan      blind     epoch  5  val 1.5116
+    morgan      blind     epoch  6  val 1.5169
+    -> morgan|blind           test 1.5624  R2 +0.1562  (3.5 min)
+
+  protein config 'go': 5690 dims
+    morgan      go        epoch  1  val 1.5126
+    morgan      go        epoch  2  val 1.5298
+    morgan      go        epoch  3  val 1.4895
+    morgan      go        epoch  4  val 1.4864
+    morgan      go        epoch  5  val 1.5454
+    morgan      go        epoch  6  val 1.5509
+    -> morgan|go              test 1.6170  R2 +0.0962  (7.7 min)
+
+  protein config 'id': 128 dims
+    morgan      id        epoch  1  val 1.5458
+    morgan      id        epoch  2  val 1.5495
+    morgan      id        epoch  3  val 1.5427
+    morgan      id        epoch  4  val 1.5391
+    morgan      id        epoch  5  val 1.5185
+    morgan      id        epoch  6  val 1.5296
+    -> morgan|id              test 1.6357  R2 +0.0752  (3.5 min)
+
+  protein config 'all': 8012 dims
+    morgan      all       epoch  1  val 1.5138
+    morgan      all       epoch  2  val 1.5274
+    morgan      all       epoch  3  val 1.4993
+    morgan      all       epoch  4  val 1.5175
+    morgan      all       epoch  5  val 1.5293
+    morgan      all       epoch  6  val 1.5131
+    -> morgan|all             test 1.5556  R2 +0.1635  (9.2 min)
+
+  targets with >=10 test rows and non-constant labels: 487
+  ensemble, ALL arms                 test 1.5358   R2 +0.1847   rho +0.208
+
+  wrote results\seed_multi_1.json

@@ -1,0 +1,84 @@
+Read the warm-up / selector run and print the 2x2x3 it measures.
+
+This is the measurement for gap (g). Section 5.3 found that the per-enzyme
+table starves the trunk: the closed form re-solves to its optimum at every
+refresh while the trunk only takes gradient steps, so at a weak penalty the
+offsets claim the per-enzyme signal and training stalls at epoch 20. Two
+switches were added to break that coupling, and this script reads the run
+that measures them separately and together:
+
+    warmup_enz   hold the table at exactly zero for N epochs, and refuse to
+                 select a stopping epoch inside that window
+    enz_select   "table" scores validation with the intercepts (the 5.2/5.3
+                 behaviour, measured in a regime the test rows are never in);
+                 "zero" scores it with the offsets switched off, selecting the
+                 trunk on its own
+
+The (warmup=0, table) corner is the already-published arm, so it is read back
+from results/parts_enz (lam 10) and results/parts_lam (lam 30, 100) rather
+than re-run; `off` likewise comes from results/parts_enz. Every cell is
+GRID[0], so the only variables across the whole table are the two switches
+and lam_enz.
+
+Deltas are seed-paired against the off arm. The SE is over three seeds, so it
+describes initialisation spread and not spread over datasets; the test sets
+are 29 and 16 pKd rows, which is the real limit on all of this.
+
+======================================================================================
+enzyme_holdout
+carried-over constant 0.605;  off arm A 0.656, B 0.728, E 0.969
+
+  A_direct
+    arm          lam=10           lam=30           lam=100        
+    w0  table  1.111 +0.456*  0.577 -0.079   0.926 +0.270*
+    w0  zero   0.897 +0.241*  0.869 +0.213*  0.892 +0.236*
+    w300 table 0.836 +0.180   0.576 -0.080   0.946 +0.290*
+    w300 zero  0.798 +0.142*  0.673 +0.017   0.782 +0.126*
+    median best epoch (lam 10/30/100)   w0  table: 20/270/770   w0  zero: 10/760/910   w300 table: 570/670/1070   w300 zero: 750/670/750
+
+  B_direct_linkage
+    arm          lam=10           lam=30           lam=100        
+    w0  table  1.189 +0.461*  0.928 +0.201   1.000 +0.272*
+    w0  zero   0.768 +0.040   0.685 -0.042   0.786 +0.058 
+    w300 table 1.176 +0.448*  0.771 +0.044   0.720 -0.008 
+    w300 zero  0.755 +0.028   0.697 -0.031*  0.743 +0.015 
+    median best epoch (lam 10/30/100)   w0  table: 20/830/30   w0  zero: 600/540/440   w300 table: 630/890/790   w300 zero: 380/360/450
+
+  E_physics_dCp
+    arm          lam=10           lam=30           lam=100        
+    w0  table  0.624 -0.345*  0.891 -0.078   1.026 +0.057 
+    w0  zero   0.932 -0.037*  0.875 -0.094   0.955 -0.014 
+    w300 table 1.013 +0.043   0.993 +0.023   0.966 -0.003 
+    w300 zero  0.877 -0.092   0.913 -0.057   0.944 -0.025 
+    median best epoch (lam 10/30/100)   w0  table: 630/560/360   w0  zero: 30/670/280   w300 table: 430/510/400   w300 zero: 470/720/400
+
+======================================================================================
+enzyme_fewshot
+carried-over constant 0.711;  off arm A 0.664, B 0.607, E 0.814
+
+  A_direct
+    arm          lam=10           lam=30           lam=100        
+    w0  table  1.003 +0.338*  1.011 +0.346*  0.653 -0.011 
+    w0  zero   0.965 +0.301*  0.639 -0.025   0.714 +0.049 
+    w300 table 0.659 -0.005   0.657 -0.007   0.684 +0.019 
+    w300 zero  0.651 -0.013   0.652 -0.013   0.624 -0.040 
+    median best epoch (lam 10/30/100)   w0  table: 20/20/400   w0  zero: 10/340/180   w300 table: 550/550/410   w300 zero: 430/400/400
+
+  B_direct_linkage
+    arm          lam=10           lam=30           lam=100        
+    w0  table  0.970 +0.363*  0.990 +0.383*  0.608 +0.001 
+    w0  zero   0.773 +0.165   0.664 +0.057*  0.601 -0.006 
+    w300 table 0.593 -0.015   0.569 -0.038   0.596 -0.011 
+    w300 zero  0.657 +0.050   0.622 +0.015   0.607 +0.000 
+    median best epoch (lam 10/30/100)   w0  table: 20/20/720   w0  zero: 560/540/690   w300 table: 1040/670/670   w300 zero: 670/580/1060
+
+  E_physics_dCp
+    arm          lam=10           lam=30           lam=100        
+    w0  table  0.857 +0.042   0.732 -0.082   0.774 -0.040 
+    w0  zero   0.856 +0.042   0.659 -0.155*  0.812 -0.002 
+    w300 table 0.662 -0.153   0.670 -0.145*  0.748 -0.066 
+    w300 zero  0.678 -0.137   0.667 -0.147*  0.726 -0.089 
+    median best epoch (lam 10/30/100)   w0  table: 610/420/300   w0  zero: 670/270/260   w300 table: 300/340/360   w300 zero: 430/300/370
+
+* marks a seed-paired delta larger than twice its SE over three seeds.
+Each cell is: test pKd RMSE, then the delta against the off arm (negative = better).

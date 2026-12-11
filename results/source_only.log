@@ -1,0 +1,17 @@
+  featurizing 2,788 unique sequences ...
+  featurizing 87,812 unique ligands ...
+    50,000 / 87,812
+  train 95,317  val 12,038  test 11,857   test sd 1.5548
+  rows with a publication id              73.1%
+  distinct publications in train          11,571
+  TEST rows whose publication is in TRAIN 96.4%   <- the leak this split allows
+
+  0 global train mean                          test 1.5584   R2 -0.0046   [0 feat]
+  1 protein id only                            test 1.3224   R2 +0.2766   [2 feat]
+  2 publication id only                        test 1.2368   R2 +0.3672   [2 feat]
+  3 protein + publication + curation source    test 1.1156   R2 +0.4852   [7 feat]
+  4 ligand structure only                      test 1.1995   R2 +0.4048   [1026 feat]
+  5 ligand + protein id (no publication)       test 1.0954   R2 +0.5036   [1028 feat]
+  6 ligand + protein + publication             test 1.0232   R2 +0.5669   [1031 feat]
+
+  wrote C:\Users\Faraz\Enzyme_Inhibitor_Constant_Pred-\results\source_only.json

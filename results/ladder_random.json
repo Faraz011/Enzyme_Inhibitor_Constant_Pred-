@@ -1,0 +1,214 @@
+{
+  "config": {
+    "path": "C:\\Users\\Faraz\\Enzyme_Inhibitor_Constant_Pred-\\data\\processed\\ki_splits.parquet",
+    "split": "split_random",
+    "max_rows": "200000",
+    "epochs": "10",
+    "models": "A,B,C,D,E",
+    "lr": "0.002",
+    "seed": "0",
+    "out": "C:\\Users\\Faraz\\Enzyme_Inhibitor_Constant_Pred-\\results\\ladder_random.json"
+  },
+  "n_rows": 200000,
+  "models": {
+    "A": {
+      "n": 20475,
+      "rmse": 1.0112272446646315,
+      "mae": 0.7606329637976939,
+      "r2": 0.5750934119229649,
+      "frac_within_1_log": 0.7225885225885226,
+      "nll": 1.4302288033806838,
+      "coverage_50": 0.56,
+      "coverage_90": 0.9005616605616605,
+      "coverage_95": 0.9404639804639805,
+      "ece": 0.03545273440010278,
+      "sharpness": 1.0,
+      "spearman_sigma_error": NaN,
+      "rmse_by_confidence": [
+        {
+          "bin": 3,
+          "n": 20475,
+          "sigma_mean": 1.0,
+          "rmse": 1.0112272446646315,
+          "mae": 0.7606329637976939,
+          "r2": 0.5750934119229649,
+          "r2_vs_global_var": 0.5750934119229649
+        }
+      ],
+      "rmse_monotone_in_sigma": null,
+      "train_seconds": 197.3,
+      "censoring": "naive",
+      "heteroscedastic": false
+    },
+    "B": {
+      "n": 20475,
+      "rmse": 1.0135763639198094,
+      "mae": 0.760935561910217,
+      "r2": 0.5731169706623227,
+      "frac_within_1_log": 0.7239072039072039,
+      "nll": 1.4326070559531234,
+      "coverage_50": 0.5553601953601953,
+      "coverage_90": 0.9015873015873016,
+      "coverage_95": 0.9406593406593406,
+      "ece": 0.03562238930659979,
+      "sharpness": 1.0,
+      "spearman_sigma_error": NaN,
+      "rmse_by_confidence": [
+        {
+          "bin": 3,
+          "n": 20475,
+          "sigma_mean": 1.0,
+          "rmse": 1.0135763639198094,
+          "mae": 0.760935561910217,
+          "r2": 0.5731169706623227,
+          "r2_vs_global_var": 0.5731169706623227
+        }
+      ],
+      "rmse_monotone_in_sigma": null,
+      "train_seconds": 190.4,
+      "censoring": "naive",
+      "heteroscedastic": false
+    },
+    "C": {
+      "n": 20475,
+      "rmse": 1.1125243973561174,
+      "mae": 0.8550753239339379,
+      "r2": 0.4857017715683445,
+      "frac_within_1_log": 0.6645665445665445,
+      "nll": 1.4772369938091947,
+      "coverage_50": 0.4521611721611722,
+      "coverage_90": 0.8632967032967033,
+      "coverage_95": 0.9217582417582417,
+      "ece": 0.03704003598740446,
+      "sharpness": 0.9569232326018213,
+      "spearman_sigma_error": 0.3259060021256779,
+      "rmse_by_confidence": [
+        {
+          "bin": 0,
+          "n": 5119,
+          "sigma_mean": 0.6033923339362861,
+          "rmse": 0.7431675586523107,
+          "mae": 0.5540384787976637,
+          "r2": 0.7209770142311263,
+          "r2_vs_global_var": 0.7705070083788034
+        },
+        {
+          "bin": 1,
+          "n": 5118,
+          "sigma_mean": 0.8389601182336685,
+          "rmse": 0.9888323494800334,
+          "mae": 0.7773953793616256,
+          "r2": 0.5289378665832264,
+          "r2_vs_global_var": 0.5937051919615387
+        },
+        {
+          "bin": 2,
+          "n": 5119,
+          "sigma_mean": 1.0237589384061467,
+          "rmse": 1.140405861675885,
+          "mae": 0.9090999433784239,
+          "r2": 0.4249324562945339,
+          "r2_vs_global_var": 0.45960064408157897
+        },
+        {
+          "bin": 3,
+          "n": 5119,
+          "sigma_mean": 1.3615584956595943,
+          "rmse": 1.4560832387378997,
+          "mae": 1.1797523193700306,
+          "r2": 0.3192025600245443,
+          "r2_vs_global_var": 0.11901534039031103
+        }
+      ],
+      "rmse_monotone_in_sigma": true,
+      "train_seconds": 195.4,
+      "censoring": "naive",
+      "heteroscedastic": true
+    },
+    "D": {
+      "n": 20475,
+      "rmse": 1.6242618235117106,
+      "mae": 1.3196702045748085,
+      "r2": -0.09624598187265376,
+      "frac_within_1_log": 0.42774114774114774,
+      "nll": 2.9430989486401664,
+      "coverage_50": 0.9987301587301587,
+      "coverage_90": 1.0,
+      "coverage_95": 1.0,
+      "ece": 0.37877642825011243,
+      "sharpness": 7.389056205749512,
+      "spearman_sigma_error": NaN,
+      "rmse_by_confidence": [
+        {
+          "bin": 3,
+          "n": 20475,
+          "sigma_mean": 7.389056205749512,
+          "rmse": 1.6242618235117106,
+          "mae": 1.3196702045748085,
+          "r2": -0.09624598187265376,
+          "r2_vs_global_var": -0.09624598187265376
+        }
+      ],
+      "rmse_monotone_in_sigma": null,
+      "train_seconds": 195.5,
+      "censoring": "tobit",
+      "heteroscedastic": true
+    },
+    "E": {
+      "n": 20475,
+      "rmse": 1.1954614663581857,
+      "mae": 0.9203784748689887,
+      "r2": 0.40616320339626266,
+      "frac_within_1_log": 0.6342857142857142,
+      "nll": 1.541009621965776,
+      "coverage_50": 0.5054945054945055,
+      "coverage_90": 0.908962148962149,
+      "coverage_95": 0.9533089133089133,
+      "ece": 0.00564231090546876,
+      "sharpness": 1.1958388595819764,
+      "spearman_sigma_error": 0.2524451200637269,
+      "rmse_by_confidence": [
+        {
+          "bin": 0,
+          "n": 5119,
+          "sigma_mean": 0.7533230903465828,
+          "rmse": 0.8441420247207557,
+          "mae": 0.6491235374682441,
+          "r2": 0.5136506607381205,
+          "r2_vs_global_var": 0.7039077881031068
+        },
+        {
+          "bin": 1,
+          "n": 5118,
+          "sigma_mean": 1.0354944258846777,
+          "rmse": 1.0638566725371834,
+          "mae": 0.8511143660536032,
+          "r2": 0.3834401211826508,
+          "r2_vs_global_var": 0.5297138546835576
+        },
+        {
+          "bin": 2,
+          "n": 5119,
+          "sigma_mean": 1.265617304445361,
+          "rmse": 1.2170541687992635,
+          "mae": 0.977690234154457,
+          "r2": 0.34925263637011583,
+          "r2_vs_global_var": 0.3845174315004277
+        },
+        {
+          "bin": 3,
+          "n": 5119,
+          "sigma_mean": 1.7288892942612282,
+          "rmse": 1.5462427874687712,
+          "mae": 1.2035722310106651,
+          "r2": 0.24170901802903133,
+          "r2_vs_global_var": 0.0065378749985421925
+        }
+      ],
+      "rmse_monotone_in_sigma": true,
+      "train_seconds": 195.7,
+      "censoring": "tobit",
+      "heteroscedastic": true
+    }
+  }
+}

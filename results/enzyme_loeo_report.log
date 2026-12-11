@@ -1,0 +1,30 @@
+==============================================================================
+THE RECOMMENDED RUN: lam_enz chosen by carved LOEO, GRID[0]
+==============================================================================
+
+regime|rung                         chose   5.7  votes    ratio spread over candidates
+fewshot|A_direct                      100   100   1/5   10:0.8638  30:0.8351  100:0.8321
+fewshot|B_direct_linkage               30    30   2/5   10:0.9213  30:0.8987  100:0.9354
+fewshot|E_physics_dCp                  30    30   2/5   10:0.9212  30:0.8644  100:0.8754
+holdout|A_direct                       10    10   3/5   10:0.8818  30:0.8893  100:1.0417
+holdout|B_direct_linkage               30    30   2/5   10:1.1932  30:1.1585  100:1.2144
+holdout|E_physics_dCp                  30    30   2/5   10:1.0470  30:1.0314  100:1.0763
+
+  6 selections, 0 differ from §5.7's carved arm
+  selection cost 90 fits
+
+==============================================================================
+WHAT IT SHIPPED, AND WHAT THE TEST ROWS WOULD HAVE PICKED
+==============================================================================
+
+split                rung                lam    rmse   skill  best    rmse   skill    cost
+enzyme_holdout_ve    A_direct             10   0.685  -0.367    10   0.685  -0.367  +0.000   <- best
+enzyme_holdout_ve    B_direct_linkage     30   0.599  +0.002    30   0.599  +0.002  +0.000   <- best
+enzyme_holdout_ve    E_physics_dCp        30   0.818  -0.875    30   0.818  -0.875  +0.000   <- best
+enzyme_fewshot_ve    A_direct            100   0.590  +0.323   100   0.590  +0.323  +0.000   <- best
+enzyme_fewshot_ve    B_direct_linkage     30   0.706  +0.030   100   0.655  +0.166  +0.051
+enzyme_fewshot_ve    E_physics_dCp        30   0.693  +0.067    30   0.693  +0.067  +0.000   <- best
+
+  the protocol picked the test-preferred penalty in 5 of 6 cells
+  mean cost +0.009 pKd, worst +0.051, and it read no test label to do it
+  (3 seeds; the 'best' column is the §5.6 reference table, which is the audit and not the selector)

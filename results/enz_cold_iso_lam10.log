@@ -1,0 +1,43 @@
+  rows 45,745 after collapsing 2,739 propagated duplicates
+  featurizing 12 unique sequences ...
+  featurizing 9,415 unique ligands ...
+  protein table (12, 423)   ligand table (9415, 1024) (10 MB)
+  train 28,069  val 5,510  test 7,141
+  censored in train: 9.86%   pH observed: 4.42%
+
+=== model A  {'use_conditions': False, 'heteroscedastic': False, 'use_pH_layer': False, 'censoring': 'naive'}  (1,160,449 params) ===
+    epoch  0         train   2.0714  val   1.8858
+    epoch  1         train   0.9961  val   1.9549
+    epoch  2         train   0.6951  val   1.9443
+    epoch  3         train   0.5527  val   1.9536  *  b_sd 0.493 seen 7/9
+    epoch  4         train   0.4745  val   2.3589  b_sd 0.453 seen 7/9
+    epoch  5         train   0.4213  val   2.3535  b_sd 0.371 seen 7/9
+    epoch  6         train   0.3873  val   2.1306  b_sd 0.345 seen 7/9
+    epoch  7         train   0.3602  val   2.1938  b_sd 0.349 seen 7/9
+    epoch  8         train   0.3455  val   2.1893  b_sd 0.364 seen 7/9
+    epoch  9         train   0.3381  val   2.1792  b_sd 0.357 seen 7/9
+  n                          7,141
+  RMSE (pKi)                1.2337
+  MAE                       1.0199
+  R^2                      -0.0547
+  within 1 log unit          55.9%
+  NLL                       1.6800
+  coverage @50%              35.5%   (target 50.0%)
+  coverage @90%              81.3%   (target 90.0%)
+  coverage @95%              88.9%   (target 95.0%)
+  ECE                       0.1005
+  sharpness (mean sd)       1.0000
+  spearman(sd, |err|)          nan
+  RMSE by predicted-sigma quartile (most confident first):
+    q4  n=  7,141  sd=1.000  rmse=1.2337  r2=-0.0547
+  RMSE monotone in sigma: None
+
+============================================================================================
+LADDER on split_cold_iso   (noise floor sigma ~ 0.44-0.51 pKi)
+============================================================================================
+model      RMSE     R^2   <1log      NLL   cov90     ECE   sharp  sp(sd,err)   mono
+--------------------------------------------------------------------------------------------
+A        1.2337 -0.0547   55.9%   1.6800   81.3%  0.1005  1.0000         nan   None
+--------------------------------------------------------------------------------------------
+
+  report -> results\enz_cold_iso_lam10.json

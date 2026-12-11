@@ -1,0 +1,28 @@
+  train 95,241  val 12,019  test 11,952
+  featurizing 2,788 unique sequences ...
+  featurizing 87,812 unique ligands ...
+    50,000 / 87,812
+  test label sd 1.7393
+  fitting the tree ...
+    tree: val 1.5150  test 1.6547
+  fitting the net ...
+    net:  val 1.4820  test 1.6126
+  building same-protein Tanimoto neighbours ...
+    val rows with >=1 neighbour 0.0%   test 0.0%
+C:\Users\Faraz\Enzyme_Inhibitor_Constant_Pred-\.venv\Lib\site-packages\numpy\_core\fromnumeric.py:3824: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,
+C:\Users\Faraz\Enzyme_Inhibitor_Constant_Pred-\.venv\Lib\site-packages\numpy\_core\_methods.py:142: RuntimeWarning: invalid value encountered in divide
+  ret = ret.dtype.type(ret / rcount)
+    median nearest Tanimoto (test, where found): nan
+  test-to-train nearest ligand Tanimoto: median 0.565   >=0.9 22.9%   >=0.4 69.4%
+  targets with >=10 test rows: 250  covering 10,417 rows
+C:\Users\Faraz\Enzyme_Inhibitor_Constant_Pred-\experiments\knn_retrieval.py:255: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rs = [spearmanr(pred[v], y[te][v]).statistic for v in big]
+  tree                                     test 1.6547   R2 +0.0949   within-target rho +0.154 (med +0.176)
+  net                                      test 1.6126   R2 +0.1404   within-target rho +0.202 (med +0.210)
+  blend tree/net (w=0.40)                  test 1.5792   R2 +0.1757   within-target rho +0.212 (med +0.230)
+  tree + kNN (k=1, tau=0.001, lam=0)       test 1.6547   R2 +0.0949   within-target rho +0.154 (med +0.176)
+  net + kNN (k=1, tau=0.001, lam=0)        test 1.6126   R2 +0.1404   within-target rho +0.202 (med +0.210)
+  blend + kNN (k=1, tau=0.001, lam=0)      test 1.5792   R2 +0.1757   within-target rho +0.212 (med +0.230)
+
+  wrote results\knn_metrics_cold.json

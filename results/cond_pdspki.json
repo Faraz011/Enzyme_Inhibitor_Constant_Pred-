@@ -1,0 +1,96 @@
+{
+ "table": "data\\raw\\BindingDB_PDSPKi_202611_tsv.zip",
+ "rows_read": 27715,
+ "counts": {
+  "ca_rows_any_endpoint": 0,
+  "ec50_ca_rows": 0,
+  "ec50_ca_with_both": 0,
+  "ec50_rows": 0,
+  "ec50_with_T": 0,
+  "ec50_with_both": 0,
+  "ec50_with_pH": 0,
+  "ic50_ca_rows": 0,
+  "ic50_ca_with_both": 0,
+  "ic50_rows": 0,
+  "ic50_with_T": 0,
+  "ic50_with_both": 0,
+  "ic50_with_pH": 0,
+  "kd_ca_rows": 0,
+  "kd_ca_with_both": 0,
+  "kd_rows": 0,
+  "kd_with_T": 0,
+  "kd_with_both": 0,
+  "kd_with_pH": 0,
+  "ki_ca_rows": 0,
+  "ki_ca_with_both": 0,
+  "ki_rows": 27715,
+  "ki_with_T": 0,
+  "ki_with_both": 0,
+  "ki_with_pH": 0,
+  "rows_read": 27715
+ },
+ "temperature": {
+  "ki": {
+   "pairs_bearing": 0,
+   "pairs_ge2": 0,
+   "pairs_ge3": 0,
+   "frac_of_bearing_ge2": 0.0
+  },
+  "kd": {
+   "pairs_bearing": 0,
+   "pairs_ge2": 0,
+   "pairs_ge3": 0,
+   "frac_of_bearing_ge2": 0.0
+  },
+  "ic50": {
+   "pairs_bearing": 0,
+   "pairs_ge2": 0,
+   "pairs_ge3": 0,
+   "frac_of_bearing_ge2": 0.0
+  },
+  "ec50": {
+   "pairs_bearing": 0,
+   "pairs_ge2": 0,
+   "pairs_ge3": 0,
+   "frac_of_bearing_ge2": 0.0
+  },
+  "_pooled": {
+   "pairs_bearing": 0,
+   "pairs_ge2": 0,
+   "pairs_ge3": 0,
+   "frac_of_bearing_ge2": 0.0
+  }
+ },
+ "pH": {
+  "ki": {
+   "pairs_bearing": 0,
+   "pairs_ge2": 0,
+   "pairs_ge3": 0,
+   "frac_of_bearing_ge2": 0.0
+  },
+  "kd": {
+   "pairs_bearing": 0,
+   "pairs_ge2": 0,
+   "pairs_ge3": 0,
+   "frac_of_bearing_ge2": 0.0
+  },
+  "ic50": {
+   "pairs_bearing": 0,
+   "pairs_ge2": 0,
+   "pairs_ge3": 0,
+   "frac_of_bearing_ge2": 0.0
+  },
+  "ec50": {
+   "pairs_bearing": 0,
+   "pairs_ge2": 0,
+   "pairs_ge3": 0,
+   "frac_of_bearing_ge2": 0.0
+  },
+  "_pooled": {
+   "pairs_bearing": 0,
+   "pairs_ge2": 0,
+   "pairs_ge3": 0,
+   "frac_of_bearing_ge2": 0.0
+  }
+ }
+}

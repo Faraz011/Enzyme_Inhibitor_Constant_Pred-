@@ -1,0 +1,33 @@
+### START off random_pair 13:49:34
+### START off cold_compound 13:49:34
+### START off buffer_holdout 13:49:34
+### START off T_holdout 13:49:34
+### DONE  off buffer_holdout exit=0 13:57:56
+### START off T_holdout_2temp 13:57:56
+### DONE  off random_pair exit=0 13:58:12
+### START off pH_holdout 13:58:12
+### DONE  off T_holdout exit=0 14:00:38
+### START off enzyme_holdout 14:00:38
+### DONE  off cold_compound exit=0 14:01:01
+### START off enzyme_fewshot 14:01:01
+### DONE  off pH_holdout exit=0 14:13:46
+### START on random_pair 14:13:46
+### DONE  off T_holdout_2temp exit=0 14:18:19
+### START on cold_compound 14:18:19
+### DONE  off enzyme_fewshot exit=0 14:20:39
+### START on buffer_holdout 14:20:39
+### DONE  off enzyme_holdout exit=0 14:25:44
+### START on T_holdout 14:25:44
+### DONE  on random_pair exit=0 14:29:25
+### START on T_holdout_2temp 14:29:25
+### DONE  on buffer_holdout exit=0 14:35:58
+### START on pH_holdout 14:35:58
+### DONE  on T_holdout_2temp exit=0 14:39:58
+### START on enzyme_holdout 14:39:58
+### DONE  on cold_compound exit=0 14:42:29
+### START on enzyme_fewshot 14:42:30
+### DONE  on T_holdout exit=0 14:46:13
+### DONE  on enzyme_holdout exit=0 14:50:52
+### DONE  on pH_holdout exit=0 14:51:07
+### DONE  on enzyme_fewshot exit=0 14:51:56
+ALL CELLS DONE exit=0

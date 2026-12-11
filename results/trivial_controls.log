@@ -1,0 +1,20 @@
+  featurizing 2,788 unique sequences ...
+  featurizing 87,812 unique ligands ...
+    50,000 / 87,812
+  train 95,241  val 12,019  test 11,952   test sd 1.7393
+
+  computing descriptors for 87,812 unique ligands ...
+    unparseable: 0
+
+  0 predict the training mean              test 1.7614   R2 -0.0256   [0 feat]
+  1 molecular weight ALONE                 test 1.6642   R2 +0.0845   [1 feat]
+  2 six physicochemical descriptors        test 1.6073   R2 +0.1460   [6 feat]
+  3 descriptors + T, pH                    test 1.6175   R2 +0.1352   [8 feat]
+  4 full Morgan 1024 + T, pH               test 1.5683   R2 +0.1869   [1026 feat]
+
+  --- how much of the Morgan model is trivial? ---
+  molecular weight alone reaches 45% of the full model's R2
+  six descriptors reach          78% of the full model's R2
+  1024 Morgan bits buy, over six descriptors: +0.0390 RMSE
+
+  wrote C:\Users\Faraz\Enzyme_Inhibitor_Constant_Pred-\results\trivial_controls.json

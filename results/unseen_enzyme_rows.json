@@ -1,0 +1,72 @@
+{
+ "holdout|CA II": {
+  "ve": "CA XIII",
+  "rows_total": 1202,
+  "rows_in_train": 0,
+  "rows_scored": 323,
+  "train_total": 7031
+ },
+ "holdout|CA XIII": {
+  "ve": "CA XII",
+  "rows_total": 1037,
+  "rows_in_train": 0,
+  "rows_scored": 226,
+  "train_total": 7165
+ },
+ "holdout|CA XII": {
+  "ve": "CA VII",
+  "rows_total": 1046,
+  "rows_in_train": 0,
+  "rows_scored": 174,
+  "train_total": 7261
+ },
+ "holdout|CA VII": {
+  "ve": "CA I",
+  "rows_total": 929,
+  "rows_in_train": 0,
+  "rows_scored": 150,
+  "train_total": 7273
+ },
+ "holdout|CA I": {
+  "ve": "CA II",
+  "rows_total": 1026,
+  "rows_in_train": 0,
+  "rows_scored": 124,
+  "train_total": 7027
+ },
+ "fewshot|CA II": {
+  "ve": "CA XIII",
+  "rows_total": 1202,
+  "rows_in_train": 182,
+  "rows_scored": 214,
+  "train_total": 7444
+ },
+ "fewshot|CA XIII": {
+  "ve": "CA XII",
+  "rows_total": 1037,
+  "rows_in_train": 147,
+  "rows_scored": 147,
+  "train_total": 7516
+ },
+ "fewshot|CA XII": {
+  "ve": "CA VII",
+  "rows_total": 1046,
+  "rows_in_train": 133,
+  "rows_scored": 111,
+  "train_total": 7554
+ },
+ "fewshot|CA VII": {
+  "ve": "CA I",
+  "rows_total": 929,
+  "rows_in_train": 105,
+  "rows_scored": 94,
+  "train_total": 7538
+ },
+ "fewshot|CA I": {
+  "ve": "CA II",
+  "rows_total": 1026,
+  "rows_in_train": 92,
+  "rows_scored": 77,
+  "train_total": 7384
+ }
+}

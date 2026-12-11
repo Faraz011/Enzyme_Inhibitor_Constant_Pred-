@@ -1,0 +1,141 @@
+344 (file, split, rung, lam) cells from 76 files
+
+==============================================================================================================
+random_pair  --  best 4 by RMSE (of 27 cells)
+==============================================================================================================
+split                rung            RMSE      R2   skill   base     n  sd   lam  file
+random_pair          B_direct_linkage   0.654   0.353   0.361  0.818   239   3     -  itc_ladder.json
+random_pair          A_direct       0.677   0.306   0.314  0.818   239   3     -  itc_ladder.json
+random_pair          B_direct_linkage   0.685   0.446   0.454  0.926   242   3     -  itc_ladder_struct_partial.json
+random_pair          E_physics_dCp   0.703   0.416   0.424  0.926   242   3     -  itc_ladder_merged.json
+
+   best R2 is a different cell: B_direct_linkage lam=None R2=0.446 RMSE=0.685  itc_ladder_struct_partial.json
+
+==============================================================================================================
+cold_compound  --  best 4 by RMSE (of 22 cells)
+==============================================================================================================
+split                rung            RMSE      R2   skill   base     n  sd   lam  file
+cold_compound        E_physics_dCp   0.622   0.393   0.435  0.827   244   3     -  itc_ladder.json
+cold_compound        D_physics_learned   0.652   0.328   0.374  0.827   244   3     -  itc_ladder.json
+cold_compound        A_direct       0.677   0.276   0.326  0.827   244   3     -  itc_ladder.json
+cold_compound        B_direct_linkage   0.710   0.203   0.258  0.827   244   3     -  itc_ladder.json
+
+==============================================================================================================
+T_holdout  --  best 4 by RMSE (of 27 cells)
+==============================================================================================================
+split                rung            RMSE      R2   skill   base     n  sd   lam  file
+T_holdout            E_physics_dCp   0.583   0.606   0.760  1.191   231   3     -  itc_ladder_merged.json
+T_holdout            E_physics_dCp   0.606   0.574   0.734  1.176   231   3     -  itc_ladder.json
+T_holdout            E_physics_dCp   0.609   0.570   0.732  1.176   231   6     -  itc_ladder_T6seed.json
+T_holdout            D_physics_learned   0.618   0.557   0.724  1.176   231   3     -  itc_ladder.json
+
+==============================================================================================================
+T_holdout_2temp  --  best 4 by RMSE (of 27 cells)
+==============================================================================================================
+split                rung            RMSE      R2   skill   base     n  sd   lam  file
+T_holdout_2temp      B_direct_linkage   0.408   0.732   0.882  1.191    59   3     -  ladder_enz_off.json
+T_holdout_2temp      B_direct_linkage   0.408   0.732   0.882  1.191    59   3     -  parts_enz/off_T_holdout_2temp.json
+T_holdout_2temp      D_physics_learned   0.422   0.715   0.875  1.191    59   3     -  itc_ladder_merged.json
+T_holdout_2temp      C_physics_fixed   0.425   0.709   0.872  1.191    59   3     -  itc_ladder_merged.json
+
+==============================================================================================================
+pH_holdout  --  best 4 by RMSE (of 22 cells)
+==============================================================================================================
+split                rung            RMSE      R2   skill   base     n  sd   lam  file
+pH_holdout           C_physics_fixed   1.064   0.066   0.399  1.373   178   3     -  itc_ladder.json
+pH_holdout           E_physics_dCp   1.093   0.014   0.366  1.373   178   3     -  itc_ladder.json
+pH_holdout           D_physics_learned   1.097   0.007   0.361  1.373   178   3     -  itc_ladder.json
+pH_holdout           A_direct       1.127  -0.049   0.325  1.373   178   3     -  itc_ladder.json
+
+==============================================================================================================
+enzyme_fewshot  --  best 4 by RMSE (of 63 cells)
+==============================================================================================================
+split                rung            RMSE      R2   skill   base     n  sd   lam  file
+enzyme_fewshot       B_direct_linkage   0.569   0.355   0.356  0.711    16   3    30  parts_warm/w300_table_lam30_enzyme_fewshot.json
+enzyme_fewshot       B_direct_linkage   0.593   0.302   0.303  0.711    16   3    10  parts_warm/w300_table_lam10_enzyme_fewshot.json
+enzyme_fewshot       B_direct_linkage   0.596   0.295   0.295  0.711    16   3   100  parts_warm/w300_table_lam100_enzyme_fewshot.json
+enzyme_fewshot       B_direct_linkage   0.601   0.284   0.285  0.711    16   3   100  parts_warm/w0_zero_lam100_enzyme_fewshot.json
+
+==============================================================================================================
+enzyme_fewshot_ve  --  best 4 by RMSE (of 33 cells)
+==============================================================================================================
+split                rung            RMSE      R2   skill   base     n  sd   lam  file
+enzyme_fewshot_ve    A_direct       0.578   0.339   0.351  0.717    16   3     -  enzyme_loeo_t4.json
+enzyme_fewshot_ve    A_direct       0.578   0.339   0.351  0.717    16   3     -  parts_enzyme_loeo_t4/loeo_enzyme_fewshot_ve.json
+enzyme_fewshot_ve    A_direct       0.590   0.311   0.323  0.717    16   3     -  enzyme_loeo.json
+enzyme_fewshot_ve    A_direct       0.590   0.311   0.323  0.717    16   3     -  parts_enzyme_loeo/loeo_enzyme_fewshot_ve.json
+
+==============================================================================================================
+enzyme_holdout  --  best 4 by RMSE (of 63 cells)
+==============================================================================================================
+split                rung            RMSE      R2   skill   base     n  sd   lam  file
+enzyme_holdout       A_direct       0.576   0.075   0.092  0.605    29   3    30  parts_warm/w300_table_lam30_enzyme_holdout.json
+enzyme_holdout       A_direct       0.577   0.072   0.089  0.605    29   3    30  parts_lam/lam30_enzyme_holdout.json
+enzyme_holdout       E_physics_dCp   0.624  -0.089  -0.069  0.605    29   3    10  ladder_enz_on.json
+enzyme_holdout       E_physics_dCp   0.624  -0.089  -0.069  0.605    29   3    10  parts_enz/on_enzyme_holdout.json
+
+==============================================================================================================
+enzyme_holdout_ve  --  best 4 by RMSE (of 33 cells)
+==============================================================================================================
+split                rung            RMSE      R2   skill   base     n  sd   lam  file
+enzyme_holdout_ve    B_direct_linkage   0.599   0.002   0.002  0.600    29   3     -  enzyme_loeo.json
+enzyme_holdout_ve    B_direct_linkage   0.599   0.002   0.002  0.600    29   3     -  parts_enzyme_loeo/loeo_enzyme_holdout_ve.json
+enzyme_holdout_ve    B_direct_linkage   0.599   0.002   0.002  0.600    29   3    30  parts_ve_ref/on30U_enzyme_holdout_ve.json
+enzyme_holdout_ve    B_direct_linkage   0.628  -0.100  -0.100  0.600    29   3    30  parts_tuned/on30T_enzyme_holdout_ve.json
+
+==============================================================================================================
+splits seen anywhere
+==============================================================================================================
+T_holdout              cells=  27  best RMSE=0.583  R2=0.606  base=1.191  n=231
+T_holdout_2temp        cells=  27  best RMSE=0.408  R2=0.732  base=1.191  n=59
+buffer_holdout         cells=  27  best RMSE=0.663  R2=0.622  base=1.216  n=131
+cold_compound          cells=  22  best RMSE=0.622  R2=0.393  base=0.827  n=244
+enzyme_fewshot         cells=  63  best RMSE=0.569  R2=0.355  base=0.711  n=16
+enzyme_fewshot_ve      cells=  33  best RMSE=0.578  R2=0.339  base=0.717  n=16
+enzyme_holdout         cells=  63  best RMSE=0.576  R2=0.075  base=0.605  n=29
+enzyme_holdout_ve      cells=  33  best RMSE=0.599  R2=0.002  base=0.600  n=29
+pH_holdout             cells=  22  best RMSE=1.064  R2=0.066  base=1.373  n=178
+random_pair            cells=  27  best RMSE=0.654  R2=0.353  base=0.818  n=239
+==============================================================================================================
+HEADLINE: best cell per split on the current data only (n_rows = 10,164)
+==============================================================================================================
+split                rung                 RMSE      R2   skill   base    n  sd  file
+T_holdout            E_physics_dCp       0.583  +0.606  +0.760  1.191  231   3  itc_ladder_merged.json
+T_holdout_2temp      B_direct_linkage    0.408  +0.732  +0.882  1.191   59   3  ladder_enz_off.json
+buffer_holdout       B_direct_linkage    0.680  +0.602  +0.691  1.225  131   3  ladder_enz_on.json
+cold_compound        D_physics_learned   0.791  +0.018  +0.087  0.828  244   3  itc_ladder_merged.json
+enzyme_fewshot       B_direct_linkage    0.569  +0.355  +0.356  0.711   16   3  parts_warm/w300_table_lam30_enzyme_fewshot.json
+enzyme_fewshot_ve    A_direct            0.578  +0.339  +0.351  0.717   16   3  enzyme_loeo_t4.json
+enzyme_holdout       A_direct            0.576  +0.075  +0.092  0.605   29   3  parts_warm/w300_table_lam30_enzyme_holdout.json
+enzyme_holdout_ve    B_direct_linkage    0.599  +0.002  +0.002  0.600   29   3  enzyme_loeo.json
+pH_holdout           D_physics_learned   1.149  -0.111  +0.292  1.379  178   3  itc_ladder_merged.json
+                     ^ best R2 instead   1.158  -0.107  +0.294  1.379  178   3  E_physics_dCp ladder_enz_off.json
+random_pair          B_direct_linkage    0.685  +0.446  +0.454  0.926  242   3  itc_ladder_struct_partial.json
+
+==============================================================================================================
+CA IX adaptation curve (results/ca9_curve.json): RMSE +- se over 30 subsamples,
+with R2 implied against the enzyme's own label mean (sd = target_pkd_sd)
+==============================================================================================================
+-- cold start
+  N                   mean               local              pooled              hier_b                hier            hier+tsa
+  0        0.602 (R2-0.01)     0.602 (R2-0.01)     0.630 (R2-0.10)     0.630 (R2-0.10)     0.630 (R2-0.10)     0.580 (R2+0.07)
+  2        0.742 (R2-0.53)     0.742 (R2-0.53)     0.630 (R2-0.10)     0.629 (R2-0.10)     0.629 (R2-0.10)     0.579 (R2+0.07)
+  5        0.654 (R2-0.19)     0.676 (R2-0.27)     0.630 (R2-0.10)     0.627 (R2-0.09)     0.678 (R2-0.28)     0.724 (R2-0.46)
+  10       0.649 (R2-0.17)     0.636 (R2-0.12)     0.630 (R2-0.10)     0.624 (R2-0.08)     0.620 (R2-0.07)     0.574 (R2+0.08)
+  16       0.624 (R2-0.08)     0.587 (R2+0.04)     0.630 (R2-0.10)     0.620 (R2-0.07)     0.578 (R2+0.07)     0.568 (R2+0.10)
+  21       0.627 (R2-0.09)     0.593 (R2+0.02)     0.630 (R2-0.10)     0.619 (R2-0.06)     0.581 (R2+0.06)     0.569 (R2+0.10)
+-- warm start
+  N                   mean               local              pooled              hier_b                hier            hier+tsa
+  0        0.600 (R2+0.00)     0.600 (R2+0.00)     0.683 (R2-0.30)     0.683 (R2-0.30)     0.683 (R2-0.30)     0.645 (R2-0.16)
+  2        0.742 (R2-0.53)     0.742 (R2-0.53)     0.683 (R2-0.30)     0.682 (R2-0.29)     0.682 (R2-0.29)     0.644 (R2-0.15)
+  5        0.654 (R2-0.19)     0.676 (R2-0.27)     0.683 (R2-0.30)     0.680 (R2-0.28)     0.663 (R2-0.22)     0.631 (R2-0.11)
+  10       0.649 (R2-0.17)     0.636 (R2-0.12)     0.683 (R2-0.30)     0.677 (R2-0.27)     0.606 (R2-0.02)     0.492 (R2+0.33)
+  16       0.624 (R2-0.08)     0.587 (R2+0.04)     0.683 (R2-0.30)     0.672 (R2-0.26)     0.542 (R2+0.18)     0.484 (R2+0.35)
+  21       0.627 (R2-0.09)     0.593 (R2+0.02)     0.683 (R2-0.30)     0.671 (R2-0.25)     0.544 (R2+0.18)     0.484 (R2+0.35)
+
+  own-mean constant = 0.600   replicate floor = 0.277   n_itc = 29  n_tsa = 768
+
+  NOTE: R2/skill on a held-out enzyme is scored against that enzyme's own label
+  mean, which is unknown before the measurements exist. Test n is 16-29 rows, and
+  docs/FRAMEWORK.md section 5.8 shows cell RMSE moves by a median 0.047 on BLAS
+  thread count alone -- do not read the third decimal as a real difference.

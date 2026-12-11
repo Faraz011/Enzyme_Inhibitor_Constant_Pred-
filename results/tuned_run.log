@@ -1,0 +1,28 @@
+### START onLT enzyme_holdout 20:12:59
+### START onLT enzyme_fewshot 20:12:59
+### START offT enzyme_holdout 20:12:59
+### START offT enzyme_fewshot 20:12:59
+### DONE  offT enzyme_fewshot exit=0 21:03:28
+### START on30T enzyme_holdout 21:03:28
+### DONE  offT enzyme_holdout exit=0 21:08:48
+### START on30T enzyme_fewshot 21:08:49
+### DONE  on30T enzyme_fewshot exit=0 21:57:01
+### DONE  on30T enzyme_holdout exit=0 21:57:57
+### DONE  onLT enzyme_fewshot exit=0 21:59:15
+### DONE  onLT enzyme_holdout exit=0 22:05:09
+### ALL CELLS DONE exit=0 22:05:09
+### --- VE RUN ---
+### ALL VE CELLS DONE exit=123 11:57:36
+### START onLT enzyme_holdout_ve 11:58:13
+### START onLT enzyme_fewshot_ve 11:58:13
+### START offT enzyme_holdout_ve 11:58:13
+### START offT enzyme_fewshot_ve 11:58:13
+### DONE  offT enzyme_holdout_ve exit=0 12:08:53
+### START on30T enzyme_holdout_ve 12:08:54
+### DONE  offT enzyme_fewshot_ve exit=0 12:32:22
+### START on30T enzyme_fewshot_ve 12:32:23
+### DONE  on30T enzyme_holdout_ve exit=0 13:16:29
+### DONE  on30T enzyme_fewshot_ve exit=0 13:39:45
+### DONE  onLT enzyme_holdout_ve exit=0 13:49:43
+### DONE  onLT enzyme_fewshot_ve exit=0 14:04:45
+### ALL CELLS DONE exit=0 14:04:45

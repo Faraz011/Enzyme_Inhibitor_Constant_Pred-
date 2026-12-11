@@ -1,0 +1,41 @@
+{
+ "family": "enzyme_holdout",
+ "donor": "CA VII",
+ "split": "loeo|holdout|CA VII|ve=CA I",
+ "seed": 0,
+ "val_enzyme": "CA I",
+ "lams": [
+  10.0
+ ],
+ "rungs": [
+  "A_direct"
+ ],
+ "n_train": 7273,
+ "n_val": 259,
+ "n_test": 150,
+ "stats": {
+  "pkd_mean": 7.263577622298619,
+  "pkd_sd": 0.8522250328878932,
+  "dh_mean": -31.9726747311828,
+  "dh_sd": 15.116195810319494
+ },
+ "runs": [
+  {
+   "family": "enzyme_holdout",
+   "donor": "CA VII",
+   "lam": 10.0,
+   "rung": "A_direct",
+   "seed": 0,
+   "n": 150,
+   "rmse": 0.4819706678390503,
+   "rmse_const": 0.7418684959411621,
+   "skill": 0.5779272317886353,
+   "r2": 0.507228672504425,
+   "val_enzyme": "CA I",
+   "val_loss": 1.9217642545700073,
+   "best_epoch": 450,
+   "n_seen": 14
+  }
+ ],
+ "seconds": 21.2
+}

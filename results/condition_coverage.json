@@ -1,0 +1,40 @@
+{
+  "rows": 622787,
+  "pairs": 492253,
+  "temperature": {
+    "rows_with": 33161,
+    "frac_rows": 0.0532461339109519,
+    "pairs_with_any": 29551,
+    "pairs_ge2_distinct": 283,
+    "pairs_ge3_distinct": 12,
+    "frac_of_all_pairs_ge2": 0.0005749076186432586,
+    "frac_of_bearing_pairs_ge2": 0.009576664072281818,
+    "rows_in_multi_condition_pairs": 945,
+    "distinct_values": 30
+  },
+  "pH": {
+    "rows_with": 37167,
+    "frac_rows": 0.05967850966702901,
+    "pairs_with_any": 33882,
+    "pairs_ge2_distinct": 320,
+    "pairs_ge3_distinct": 19,
+    "frac_of_all_pairs_ge2": 0.0006500722189605752,
+    "frac_of_bearing_pairs_ge2": 0.009444542825098873,
+    "rows_in_multi_condition_pairs": 987,
+    "distinct_values": 63
+  },
+  "trainable_subset": {
+    "multiT_pairs": 283,
+    "records": 945,
+    "unique_sequences": 38,
+    "unique_ligands": 258
+  },
+  "replicates": {
+    "pairs_ge2_records": 71774,
+    "pairs_ge3_records": 21586,
+    "pairs_ge5_records": 5898,
+    "pairs_ge10_records": 1042,
+    "max_records_per_pair": 527,
+    "pairs_ge2_publications": 22628
+  }
+}

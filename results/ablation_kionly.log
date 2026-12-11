@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\Faraz\Enzyme_Inhibitor_Constant_Pred-\experiments\multiendpoint_ensemble.py", line 411, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "C:\Users\Faraz\Enzyme_Inhibitor_Constant_Pred-\experiments\multiendpoint_ensemble.py", line 232, in main
+    is_tr &= (df.endpoint == "ki").to_numpy()
+ValueError: output array is read-only

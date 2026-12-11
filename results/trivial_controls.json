@@ -1,0 +1,30 @@
+{
+ "test_sd": 1.7393205165863037,
+ "arms": {
+  "0 predict the training mean": {
+   "test": 1.7614370866604518,
+   "r2": -0.02559296347217943,
+   "n_features": 0
+  },
+  "1 molecular weight ALONE": {
+   "test": 1.6642103703480253,
+   "r2": 0.08450240395250086,
+   "n_features": 1
+  },
+  "2 six physicochemical descriptors": {
+   "test": 1.6072976429254788,
+   "r2": 0.1460481651666128,
+   "n_features": 6
+  },
+  "3 descriptors + T, pH": {
+   "test": 1.6175202547700496,
+   "r2": 0.13515114319229704,
+   "n_features": 8
+  },
+  "4 full Morgan 1024 + T, pH": {
+   "test": 1.5683396640681146,
+   "r2": 0.1869429637256621,
+   "n_features": 1026
+  }
+ }
+}

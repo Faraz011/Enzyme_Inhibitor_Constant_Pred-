@@ -1,0 +1,28 @@
+  rows 200,000  train 159,178 val 20,347 test 20,475   (collapse dropped 12,885)
+  featurizing 3,124 unique sequences ...
+  featurizing 130,648 unique ligands ...
+    50,000 / 130,648
+    100,000 / 130,648
+    epoch  0  train   1.7357  val   1.4547  *
+    epoch  1  train   1.2335  val   1.2996  *
+    epoch  2  train   1.0350  val   1.2100  *
+    epoch  3  train   0.8794  val   1.1738  *
+    epoch  4  train   0.7470  val   1.1635  *
+    epoch  5  train   0.6489  val   1.0718  *
+    epoch  6  train   0.5649  val   1.0645  *
+    epoch  7  train   0.4983  val   1.0465  *
+    epoch  8  train   0.4538  val   1.0354  *
+    epoch  9  train   0.4276  val   1.0372
+
+  score                                 n      RMSE     R2     MAE   <=1log
+  ----------------------------------------------------------------------
+  all rows, pKi as written            20475   1.0133 +0.5734  0.7620   72.2%
+  uncensored only                     17537   0.9926 +0.5427  0.7503   72.8%
+  censored only                        2938   1.1291 +0.3527  0.8317   69.0%
+  bound-aware (one-sided on censored)  20475   1.0044 +0.5808  0.7456   72.6%
+
+  censored rows are 14.35% of test rows and 17.82% of the squared error
+  of the '>' bounds, 19.7% already predicted below the threshold (consistent)
+  cost of scoring bounds as points: +0.0089 RMSE
+
+  wrote C:\Users\Faraz\Enzyme_Inhibitor_Constant_Pred-\results\censoring_decomposition.json

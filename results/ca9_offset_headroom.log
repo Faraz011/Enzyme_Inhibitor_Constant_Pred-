@@ -1,0 +1,20 @@
+Headroom for an enzyme-level constant shift (cold trunk, CA IX absent)
+
+  'oracle b' is fitted ON the evaluated rows' own labels, so it is
+  unattainable in practice -- it bounds component 3 from above.
+
+  CA IX (never in training): 2,757 labelled rows, 4,384 evaluated
+    mean residual on its labelled rows   +0.1303   (what any estimator can see)
+    oracle b on the evaluated rows       +0.0869
+    RMSE  b=0 0.9961   b=pool mean 0.9932   b=oracle 0.9923
+    best any constant shift can buy: +0.0038 log units
+
+  per isozyme, on rows the trunk did not train on:
+
+    isozyme        rows   oracle b   RMSE b=0   b=oracle     buys
+    ------------------------------------------------------------
+    CA IX          4384    +0.0869     0.9961     0.9923   +0.0038
+    CA XII         3456    -0.0789     0.8473     0.8436   +0.0037
+
+  Only CA IX and CA XII have meaningful held-out blocks here;
+  the trunk trained on the other isozymes' remaining rows.

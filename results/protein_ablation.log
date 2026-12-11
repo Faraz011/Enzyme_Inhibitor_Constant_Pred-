@@ -1,0 +1,84 @@
+  rows 119,212   train 95,317  val 12,038 test 11,857   unique seqs 2,788   unique ligands 87,812
+  featurizing 2,788 unique sequences ...
+  featurizing 87,812 unique ligands ...
+    50,000 / 87,812
+  seq_tab (2788, 423)   lig_tab (87812, 1024)
+  test label sd 1.555
+
+=== arm 'full' ===
+    [full] epoch  0  train   1.8754  val   1.5859  *
+    [full] epoch  1  train   1.3649  val   1.4606  *
+    [full] epoch  2  train   1.0886  val   1.3098  *
+    [full] epoch  3  train   0.9650  val   1.2896  *
+    [full] epoch  4  train   0.8575  val   1.3192
+    [full] epoch  5  train   0.7384  val   1.2618  *
+    [full] epoch  6  train   0.6862  val   1.3477
+    [full] epoch  7  train   0.6005  val   1.2554  *
+    [full] epoch  8  train   0.5299  val   1.2268  *
+    [full] epoch  9  train   0.4823  val   1.2085  *
+    [full] epoch 10  train   0.4436  val   1.1997  *
+    [full] epoch 11  train   0.3972  val   1.2025
+    [full] epoch 12  train   0.3624  val   1.1820  *
+    [full] epoch 13  train   0.3319  val   1.2208
+    [full] epoch 14  train   0.3078  val   1.1976
+    [full] epoch 15  train   0.2857  val   1.1954
+    [full] epoch 16  train   0.2712  val   1.2038
+    [full] epoch 17  train   0.2579  val   1.1993
+    [full] epoch 18  train   0.2503  val   1.2115
+    [full] epoch 19  train   0.2460  val   1.2060
+  [full] test RMSE 1.1029   R2 +0.4968
+
+=== arm 'blind' ===
+    [blind] epoch  0  train   1.8577  val   1.5861  *
+    [blind] epoch  1  train   1.3717  val   1.4654  *
+    [blind] epoch  2  train   1.1450  val   1.4129  *
+    [blind] epoch  3  train   0.9879  val   1.3782  *
+    [blind] epoch  4  train   0.9288  val   1.3941
+    [blind] epoch  5  train   0.8135  val   1.3966
+    [blind] epoch  6  train   0.7515  val   1.4281
+    [blind] epoch  7  train   0.7081  val   1.4224
+    [blind] epoch  8  train   0.6627  val   1.3960
+    [blind] epoch  9  train   0.6239  val   1.3992
+    [blind] epoch 10  train   0.5939  val   1.4899
+    [blind] epoch 11  train   0.5657  val   1.4461
+    [blind] epoch 12  train   0.5330  val   1.4519
+    [blind] epoch 13  train   0.5110  val   1.4943
+    [blind] epoch 14  train   0.4886  val   1.4913
+    [blind] epoch 15  train   0.4720  val   1.5350
+    [blind] epoch 16  train   0.4576  val   1.5265
+    [blind] epoch 17  train   0.4451  val   1.5352
+    [blind] epoch 18  train   0.4375  val   1.5389
+    [blind] epoch 19  train   0.4324  val   1.5416
+  [blind] test RMSE 1.1779   R2 +0.4261
+
+=== arm 'shuffled' ===
+    [shuffled] epoch  0  train   1.8967  val   1.6109  *
+    [shuffled] epoch  1  train   1.3760  val   1.4389  *
+    [shuffled] epoch  2  train   1.0943  val   1.3223  *
+    [shuffled] epoch  3  train   0.9328  val   1.3020  *
+    [shuffled] epoch  4  train   0.8682  val   1.2631  *
+    [shuffled] epoch  5  train   0.7316  val   1.2605  *
+    [shuffled] epoch  6  train   0.6454  val   1.3374
+    [shuffled] epoch  7  train   0.5784  val   1.2089  *
+    [shuffled] epoch  8  train   0.5080  val   1.2231
+    [shuffled] epoch  9  train   0.4587  val   1.1929  *
+    [shuffled] epoch 10  train   0.4173  val   1.2016
+    [shuffled] epoch 11  train   0.3738  val   1.2144
+    [shuffled] epoch 12  train   0.3409  val   1.1877  *
+    [shuffled] epoch 13  train   0.3122  val   1.2113
+    [shuffled] epoch 14  train   0.2868  val   1.1966
+    [shuffled] epoch 15  train   0.2682  val   1.1997
+    [shuffled] epoch 16  train   0.2537  val   1.1967
+    [shuffled] epoch 17  train   0.2413  val   1.2097
+    [shuffled] epoch 18  train   0.2341  val   1.2151
+    [shuffled] epoch 19  train   0.2298  val   1.2102
+  [shuffled] test RMSE 1.1033   R2 +0.4965
+
+  --- what the protein side is worth ---
+    full 1.1029   blind 1.1779   shuffled 1.1033
+    protein side total (blind - full)        +0.0750
+    biochemical content (shuffled - full)    +0.0004
+    enzyme-ID alone  (blind - shuffled)      +0.0746
+    noise floor for reference                 0.0470
+
+  wrote C:\Users\Faraz\Enzyme_Inhibitor_Constant_Pred-\results\protein_ablation.json

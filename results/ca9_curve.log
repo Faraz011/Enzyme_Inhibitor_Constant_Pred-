@@ -1,0 +1,50 @@
+CA IX: 29 ITC rows over 25 compounds, 768 TSA rows
+other enzymes: 1167 ITC rows
+CA IX pKd sd = 0.600  (the mean-baseline bar); replicate floor 0.277
+
+component 4: penalties selected on donor enzymes only (6 donors, 3 repeats, target excluded)
+  pooled: lam_g=100  donor rmse 0.836
+     N   lam_g   lam_d   lam_b   donor  local lam
+     0     100   1e+09   1e+09   0.836          -
+     2     100   1e+09   1e+09   0.837         30
+     5      10       3     0.3   0.805        0.3
+    10     100      30     0.3   0.795         30
+    16     100      30     0.3   0.795         30
+    21     100      30     0.3   0.786         30
+
+=== cold regime (test compound unseen everywhere)
+ N rows          mean         local        pooled        hier_b          hier      hier+tsa
+-------------------------------------------------------------------------------------------
+      0  0.602+-0.025  0.602+-0.025  0.630+-0.024  0.630+-0.024  0.630+-0.024  0.580+-0.018
+      2  0.742+-0.037  0.742+-0.038  0.630+-0.024  0.629+-0.024  0.629+-0.024  0.579+-0.018
+      5  0.654+-0.025  0.676+-0.028  0.630+-0.024  0.627+-0.024  0.678+-0.023  0.724+-0.036
+     10  0.649+-0.025  0.636+-0.028  0.630+-0.024  0.624+-0.024  0.620+-0.026  0.574+-0.021
+     16  0.624+-0.026  0.587+-0.027  0.630+-0.024  0.620+-0.024  0.578+-0.023  0.568+-0.022
+     21  0.627+-0.026  0.593+-0.027  0.630+-0.024  0.619+-0.024  0.581+-0.023  0.569+-0.021
+
+  hier vs local     at N=21: +0.012 +- 0.008 pKd  (hier better if positive)
+  hier vs mean      at N=21: +0.046 +- 0.011 pKd  (hier better if positive)
+  hier vs pooled    at N=21: +0.049 +- 0.015 pKd  (hier better if positive)
+  hier vs hier_b    at N=21: +0.038 +- 0.014 pKd  (hier better if positive)
+  hier vs hier+tsa  at N=21: -0.012 +- 0.034 pKd  (hier better if positive)
+
+=== warm regime (test compound seen on other enzymes, never on CA IX)
+ N rows          mean         local        pooled        hier_b          hier      hier+tsa
+-------------------------------------------------------------------------------------------
+      0  0.600+-0.025  0.600+-0.025  0.683+-0.029  0.683+-0.029  0.683+-0.029  0.645+-0.027
+      2  0.742+-0.037  0.742+-0.038  0.683+-0.029  0.682+-0.029  0.682+-0.029  0.644+-0.027
+      5  0.654+-0.025  0.676+-0.028  0.683+-0.029  0.680+-0.029  0.663+-0.033  0.631+-0.023
+     10  0.649+-0.025  0.636+-0.028  0.683+-0.029  0.677+-0.029  0.606+-0.032  0.492+-0.015
+     16  0.624+-0.026  0.587+-0.027  0.683+-0.029  0.672+-0.029  0.542+-0.029  0.484+-0.015
+     21  0.627+-0.026  0.593+-0.027  0.683+-0.029  0.671+-0.029  0.544+-0.030  0.484+-0.015
+
+  hier vs local     at N=21: +0.049 +- 0.010 pKd  (hier better if positive)
+  hier vs mean      at N=21: +0.082 +- 0.012 pKd  (hier better if positive)
+  hier vs pooled    at N=21: +0.139 +- 0.016 pKd  (hier better if positive)
+  hier vs hier_b    at N=21: +0.127 +- 0.015 pKd  (hier better if positive)
+  hier vs hier+tsa  at N=21: -0.060 +- 0.032 pKd  (hier better if positive)
+
+The +- figures are resampling standard errors over 30 repeats that draw 10 test compounds from the same 25, so the repeats overlap heavily. They describe the spread of this split, not uncertainty about the population, and they understate the latter.
+
+wrote results/ca9_curve.json
+ca9 exit=0

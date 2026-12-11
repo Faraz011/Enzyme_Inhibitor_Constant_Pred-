@@ -1,0 +1,104 @@
+C:\Users\Faraz\Enzyme_Inhibitor_Constant_Pred-\experiments\lam_sweep.py:117: RuntimeWarning: Mean of empty slice
+  b = np.nanmean([bs.get(s, np.nan) for s in SEEDS])
+Read the lam_enz sweep parts and print the shrinkage curve.
+
+Context. docs/FRAMEWORK.md section 5.2 measured the per-enzyme random effect
+(components 3 and 4) on and off at a single penalty, lam_enz=10, which was a
+constructor default I never swept. At that value an enzyme with 100-323
+training rows keeps 91-97 percent of its raw residual mean as a free
+intercept, and CA IX on `enzyme_fewshot` keeps 57 percent of an estimate built
+from about 13 rows. The effect helped decisively in two places and hurt
+decisively in five, and `enzyme_fewshot` -- the split closest to the stated
+objective -- got worse for all three rungs. So that table is a sensitivity
+result at one point, not a verdict on the component.
+
+This script reads the sweep over lam_enz in {3, 30, 100, 300, 1000} on the two
+enzyme splits and places it beside the two runs already on disk:
+
+    off      results/parts_enz/off_{split}.json    no table at all
+    lam=10   results/parts_enz/on_{split}.json     the section 5.2 "on" arm
+
+Every cell was trained with --no-tune, i.e. GRID[0], so across the whole table
+the only variable is lam_enz. That is what makes the curve readable; it also
+means the absolute levels are depressed relative to the tuned numbers in 5.1
+(`cold_compound` 1.075 untuned against 0.677 tuned), so read the shape and the
+deltas, not the levels.
+
+Deltas are seed-paired against the off arm -- same seed, same split, same
+rung, same configuration -- because the seed-to-seed spread is of the same
+order as the effect. The SE is over three seeds, so it is a crude estimate of
+the resampling spread and says nothing about sampling spread over datasets;
+`<<<` marks |delta| > 2 SE and is a weak flag, not a test.
+
+
+==============================================================================
+enzyme_holdout   penalties present: off, 3, 10, 30, 100, 300, 1000
+
+  A_direct    carried-over constant 0.605
+       lam        pKd RMSE    skill       dH RMSE   b_sd    delta vs off
+       off   0.656 +/-0.045   -0.177   10.45 +/-0.48    nan  
+         3   1.353 +/-0.180   -4.052   10.96 +/-0.42   1.05  +0.697 +/-0.120 <<<
+        10   1.111 +/-0.191   -2.436   11.48 +/-0.65   0.96  +0.456 +/-0.098 <<<
+        30   0.577 +/-0.046   +0.089   10.23 +/-1.16   0.72  -0.079 +/-0.052    
+       100   0.926 +/-0.043   -1.344    9.35 +/-1.10   0.45  +0.270 +/-0.002 <<<
+       300   0.959 +/-0.102   -1.526   10.25 +/-0.43   0.34  +0.303 +/-0.075 <<<
+      1000   0.778 +/-0.125   -0.678   10.25 +/-0.67   0.13  +0.122 +/-0.068    
+    best: lam=30 at 0.577   (constant 0.605)
+
+  B_direct_linkage    carried-over constant 0.605
+       lam        pKd RMSE    skill       dH RMSE   b_sd    delta vs off
+       off   0.728 +/-0.062   -0.452    9.06 +/-0.91    nan  
+         3   1.384 +/-0.486   -4.655    8.82 +/-2.28   1.05  +0.656 +/-0.248 <<<
+        10   1.189 +/-0.040   -2.859    8.96 +/-1.11   0.92  +0.461 +/-0.059 <<<
+        30   0.928 +/-0.257   -1.471   10.00 +/-0.92   0.55  +0.201 +/-0.147    
+       100   1.000 +/-0.080   -1.737    8.76 +/-1.21   0.58  +0.272 +/-0.052 <<<
+       300   0.847 +/-0.141   -0.995    9.75 +/-1.88   0.14  +0.120 +/-0.085    
+      1000   0.818 +/-0.060   -0.831    9.82 +/-1.55   0.04  +0.090 +/-0.031 <<<
+    best: lam=off at 0.728   (constant 0.605)
+
+  E_physics_dCp    carried-over constant 0.605
+       lam        pKd RMSE    skill       dH RMSE   b_sd    delta vs off
+       off   0.969 +/-0.031   -1.565    8.28 +/-0.34    nan  
+         3   1.014 +/-0.334   -2.005   11.38 +/-2.69   0.87  +0.044 +/-0.210    
+        10   0.624 +/-0.059   -0.069   10.15 +/-0.28   0.70  -0.345 +/-0.045 <<<
+        30   0.891 +/-0.133   -1.200   10.41 +/-0.52   0.52  -0.078 +/-0.060    
+       100   1.026 +/-0.092   -1.887    8.65 +/-0.26   0.44  +0.057 +/-0.054    
+       300   1.015 +/-0.067   -1.821    9.41 +/-0.51   0.28  +0.046 +/-0.032    
+      1000   0.941 +/-0.049   -1.420    8.40 +/-0.83   0.14  -0.028 +/-0.046    
+    best: lam=10 at 0.624   (constant 0.605)
+
+==============================================================================
+enzyme_fewshot   penalties present: off, 3, 10, 30, 100, 300, 1000
+
+  A_direct    carried-over constant 0.711
+       lam        pKd RMSE    skill       dH RMSE   b_sd    delta vs off
+       off   0.664 +/-0.061   +0.122   12.01 +/-0.23    nan  
+         3   0.989 +/-0.025   -0.935   10.11 +/-0.66   1.02  +0.325 +/-0.031 <<<
+        10   1.003 +/-0.022   -0.989   10.91 +/-1.18   0.96  +0.338 +/-0.025 <<<
+        30   1.011 +/-0.055   -1.025   10.42 +/-0.71   0.89  +0.346 +/-0.031 <<<
+       100   0.653 +/-0.028   +0.156   11.61 +/-0.94   0.47  -0.011 +/-0.051    
+       300   0.663 +/-0.161   +0.095   12.50 +/-1.07   0.29  -0.001 +/-0.062    
+      1000   0.703 +/-0.081   +0.015   13.10 +/-0.99   0.16  +0.038 +/-0.048    
+    best: lam=100 at 0.653   (constant 0.711)
+
+  B_direct_linkage    carried-over constant 0.711
+       lam        pKd RMSE    skill       dH RMSE   b_sd    delta vs off
+       off   0.607 +/-0.037   +0.269    9.68 +/-2.07    nan  
+         3   0.901 +/-0.096   -0.616    8.17 +/-0.35   0.96  +0.294 +/-0.051 <<<
+        10   0.970 +/-0.042   -0.864    9.30 +/-0.63   0.94  +0.363 +/-0.041 <<<
+        30   0.990 +/-0.028   -0.939    9.52 +/-0.32   0.86  +0.383 +/-0.036 <<<
+       100   0.608 +/-0.063   +0.264   11.25 +/-2.10   0.23  +0.001 +/-0.016    
+       300   0.653 +/-0.044   +0.154    9.26 +/-0.24   0.11  +0.046 +/-0.046    
+      1000   0.638 +/-0.024   +0.195   10.05 +/-0.64   0.04  +0.030 +/-0.008 <<<
+    best: lam=off at 0.607   (constant 0.711)
+
+  E_physics_dCp    carried-over constant 0.711
+       lam        pKd RMSE    skill       dH RMSE   b_sd    delta vs off
+       off   0.814 +/-0.142   -0.338    8.21 +/-0.33    nan  
+         3   0.869 +/-0.059   -0.497    9.93 +/-1.65   0.71  +0.054 +/-0.079    
+        10   0.857 +/-0.091   -0.463    9.92 +/-0.28   0.70  +0.042 +/-0.067    
+        30   0.732 +/-0.065   -0.066    9.76 +/-1.63   0.54  -0.082 +/-0.119    
+       100   0.774 +/-0.031   -0.187    8.95 +/-0.26   0.44  -0.040 +/-0.074    
+       300   0.844 +/-0.047   -0.413    8.54 +/-0.49   0.30  +0.030 +/-0.057    
+      1000   0.824 +/-0.039   -0.343    8.60 +/-0.83   0.14  +0.009 +/-0.104    
+    best: lam=30 at 0.732   (constant 0.711)

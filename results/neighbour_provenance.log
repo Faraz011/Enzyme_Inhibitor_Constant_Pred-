@@ -1,0 +1,26 @@
+  featurizing 2,788 unique sequences ...
+  featurizing 87,812 unique ligands ...
+    50,000 / 87,812
+
+  test rows with neighbours        11,753   k=8
+  mean fraction from SAME paper    28.7%
+  queries where ALL k same paper   5.8%
+  queries where NONE same paper    34.6%
+
+  mean neighbour Tanimoto          0.497
+  mean |label gap| to neighbours    1.018 pKi
+
+  same-paper neighbours:  Tanimoto 0.592   |label gap| 0.775
+  diff-paper neighbours:  Tanimoto 0.456   |label gap| 1.129
+
+  A same-paper neighbour predicts the label +0.354 pKi better.
+
+  --- within-Tanimoto-band comparison (separates chemistry from shared assay conditions) ---
+  Tanimoto band      n same   n diff   gap same   gap diff  advantage
+  [0.0, 0.3)           1,352   15,624      1.027      1.488     +0.461
+  [0.3, 0.5)           5,625   20,947      0.901      1.189     +0.289
+  [0.5, 0.7)          11,446   21,038      0.774      0.900     +0.126
+  [0.7, 0.9)           6,374    7,880      0.638      0.706     +0.068
+  [0.9, 1.0)             676      361      0.616      0.669     +0.053
+
+  wrote C:\Users\Faraz\Enzyme_Inhibitor_Constant_Pred-\results\neighbour_provenance.json

@@ -1,0 +1,39 @@
+{
+ "rows": 119212,
+ "n_train": 95317,
+ "n_test": 11857,
+ "protein": "embeddings\\esm2_35M",
+ "test_sd": 1.554821491241455,
+ "d": 1506,
+ "models": {
+  "train-mean constant": {
+   "rmse": 1.5584312677383423,
+   "r2": -0.0046487225257421105,
+   "mae": 1.2725695371627808,
+   "within1": 0.45306569958674203,
+   "secs": 0.0
+  },
+  "Ridge (alpha=1)": {
+   "rmse": 1.2887656688690186,
+   "r2": 0.3129523680424786,
+   "mae": 1.03821861743927,
+   "within1": 0.5465969469511681,
+   "secs": 2.1
+  },
+  "HistGradientBoosting (300 it)": {
+   "rmse": 1.023279578722264,
+   "r2": 0.5668607458624181,
+   "mae": 0.8002512828814462,
+   "within1": 0.6862612802563887,
+   "secs": 153.3
+  },
+  "HistGradientBoosting (1000 it)": {
+   "rmse": 0.9267191279353001,
+   "r2": 0.6447491019964937,
+   "mae": 0.7017606568091905,
+   "within1": 0.753816311039892,
+   "secs": 647.7
+  }
+ },
+ "note": "same rows/features/split as experiments/protein_ablation.py"
+}

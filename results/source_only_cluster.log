@@ -1,0 +1,17 @@
+  featurizing 2,788 unique sequences ...
+  featurizing 87,812 unique ligands ...
+    50,000 / 87,812
+  train 95,241  val 12,019  test 11,952   test sd 1.7393
+  rows with a publication id              73.1%
+  distinct publications in train          9,344
+  TEST rows whose publication is in TRAIN 44.9%   <- the leak this split allows
+
+  0 global train mean                          test 1.7614   R2 -0.0256   [0 feat]
+  1 protein id only                            test 1.8142   R2 -0.0880   [2 feat]
+  2 publication id only                        test 1.7379   R2 +0.0016   [2 feat]
+  3 protein + publication + curation source    test 1.8283   R2 -0.1049   [7 feat]
+  4 ligand structure only                      test 1.5683   R2 +0.1869   [1026 feat]
+  5 ligand + protein id (no publication)       test 1.6065   R2 +0.1469   [1028 feat]
+  6 ligand + protein + publication             test 1.6607   R2 +0.0884   [1031 feat]
+
+  wrote results\source_only_cluster.json

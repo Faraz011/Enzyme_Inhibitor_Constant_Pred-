@@ -1,0 +1,79 @@
+{
+  "n_rows": 593,
+  "max_T_gap": 6.0,
+  "target_mean": 6.86664418212479,
+  "target_sd": 12.802503840658998,
+  "theory (cmpd protonated releases H+, Zn site, buffer)": {
+    "coefficients": {
+      "n_cmpd_prot*dHa_cmpd": -0.8114954076264799,
+      "n_Zn_deprot*dHa_Zn": 0.37055762698370265,
+      "dHa_buf": 0.5489655614948244,
+      "intercept": -1.2103628373880104
+    },
+    "r2": 0.811946322443721,
+    "rmse": 5.551825792902287,
+    "n": 593
+  },
+  "cmpd + buffer only": {
+    "coefficients": {
+      "n_cmpd_prot*dHa_cmpd": -0.8088075884353777,
+      "dHa_buf": 0.5494533654307088,
+      "intercept": -4.767415770185789
+    },
+    "r2": 0.7849311051001377,
+    "rmse": 5.937227858499431,
+    "n": 593
+  },
+  "cmpd protonated only": {
+    "coefficients": {
+      "n_cmpd_prot*dHa_cmpd": -0.5576989649085102,
+      "intercept": -6.733880249528649
+    },
+    "r2": 0.13895660331468784,
+    "rmse": 11.879753656827837,
+    "n": 593
+  },
+  "buffer only": {
+    "coefficients": {
+      "dHa_buf": 0.47549904799378806,
+      "intercept": 13.867946690814444
+    },
+    "r2": 0.5048836304299076,
+    "rmse": 9.008418574993131,
+    "n": 593
+  },
+  "all terms": {
+    "coefficients": {
+      "n_cmpd_prot*dHa_cmpd": -1.0250001054470625,
+      "n_cmpd_deprot*dHa_cmpd": -0.02325569528769711,
+      "n_Zn_prot*dHa_Zn": 0.1129040475148112,
+      "n_Zn_deprot*dHa_Zn": 0.6193001847911418,
+      "dHa_buf": -0.3077897847593576,
+      "n_cmpd_prot*dHa_buf": 0.9329606808519364,
+      "intercept": -1.7016663552475435
+    },
+    "r2": 0.8526970075235307,
+    "rmse": 4.913610188577867,
+    "n": 593
+  },
+  "proton exchange, unit stoichiometry, no free parameters": {
+    "rmse": 9.821852949840444,
+    "mean_residual": -4.14717895994362,
+    "r2": 0.4114314854435738,
+    "free_parameters": 0
+  },
+  "compound deprotonation only, unit coefficient": {
+    "rmse": 35.994290576612826,
+    "mean_residual": 31.253500331095033,
+    "r2": -6.904554662336293,
+    "free_parameters": 0
+  },
+  "proton exchange + fitted Zn term": {
+    "zn_coefficient": 0.3572359989654693,
+    "intercept": -0.6478875770509902,
+    "rmse": 8.669128472744518,
+    "r2": 0.5414770809742468,
+    "free_parameters": 2
+  },
+  "best_model": "all terms"
+}

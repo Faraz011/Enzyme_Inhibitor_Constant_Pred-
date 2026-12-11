@@ -1,0 +1,33 @@
+{
+ "test_label_sd": {
+  "random pair-disjoint": 1.5548,
+  "identity-clustered": 1.7393
+ },
+ "estimates": {
+  "all multi-publication pairs (what docs quoted)": {
+   "n_pairs": 21209,
+   "r2": 0.8347902255326056,
+   "ci": [
+    0.8215286754143075,
+    0.8452900656389478
+   ]
+  },
+  "excluding EXACT duplicates only (<=1e-9)": {
+   "n_pairs": 11441,
+   "r2": 0.6990364396991106,
+   "ci": [
+    0.6825356482291017,
+    0.7163591891548383
+   ]
+  },
+  "excluding agreement <=0.01 (selects for disagreement)": {
+   "n_pairs": 9673,
+   "r2": 0.6570655899862025,
+   "ci": [
+    0.6360688194257234,
+    0.675644975970875
+   ]
+  }
+ },
+ "ceiling_r2": 0.6990364396991106
+}

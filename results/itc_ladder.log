@@ -1,0 +1,146 @@
+Loading PLBD ITC data
+  rows 1,198  pairs 651  compounds 192  proteins 20
+  features: 444 informative Morgan bits (of 512) + 23 protein = 467
+  linkage terms live: proton exchange 797 rows, Zn site 1,049 rows
+  split random_pair      train   814  val  144  test  240
+  split cold_compound    train   810  val  144  test  244
+  split buffer_holdout   train   905  val  162  test  131
+  split T_holdout        train   821  val  146  test  231
+  split pH_holdout       train   865  val  155  test  178
+
+=== random_pair (test 240 rows) ===
+    tuned A_direct           -> hidden=64 dropout=0.2 wd=0.0001 lr=0.003
+      A_direct           random_pair     seed 0  pKd RMSE 0.633  dH RMSE 16.74  (val 1.3946 @ 470)
+      A_direct           random_pair     seed 1  pKd RMSE 0.693  dH RMSE 16.76  (val 1.7558 @ 10)
+      A_direct           random_pair     seed 2  pKd RMSE 0.665  dH RMSE 16.90  (val 1.7081 @ 20)
+    -> A_direct           pKd RMSE 0.664 +/- 0.024   dH RMSE 16.80 +/- 0.07   pKd skill vs const +0.340
+    tuned B_direct_linkage   -> hidden=64 dropout=0.4 wd=0.001 lr=0.003
+      B_direct_linkage   random_pair     seed 0  pKd RMSE 0.643  dH RMSE 14.35  (val 1.4921 @ 470)
+      B_direct_linkage   random_pair     seed 1  pKd RMSE 0.661  dH RMSE 15.07  (val 1.6157 @ 350)
+      B_direct_linkage   random_pair     seed 2  pKd RMSE 0.659  dH RMSE 15.39  (val 1.5131 @ 440)
+    -> B_direct_linkage   pKd RMSE 0.654 +/- 0.008   dH RMSE 14.94 +/- 0.43   pKd skill vs const +0.359
+    tuned C_physics_fixed    -> hidden=32 dropout=0.1 wd=0.0001 lr=0.003
+      C_physics_fixed    random_pair     seed 0  pKd RMSE 0.711  dH RMSE 18.11  (val 1.7526 @ 610)
+      C_physics_fixed    random_pair     seed 1  pKd RMSE 0.705  dH RMSE 19.19  (val 1.7363 @ 970)
+      C_physics_fixed    random_pair     seed 2  pKd RMSE 0.736  dH RMSE 18.55  (val 1.5912 @ 1410)
+    -> C_physics_fixed    pKd RMSE 0.717 +/- 0.013   dH RMSE 18.62 +/- 0.44   pKd skill vs const +0.230
+    tuned D_physics_learned  -> hidden=32 dropout=0.3 wd=0.001 lr=0.01
+      D_physics_learned  random_pair     seed 0  pKd RMSE 0.677  dH RMSE 16.18  (val 1.4918 @ 1040)
+      D_physics_learned  random_pair     seed 1  pKd RMSE 0.732  dH RMSE 15.63  (val 1.4661 @ 10)
+      D_physics_learned  random_pair     seed 2  pKd RMSE 0.700  dH RMSE 15.69  (val 1.5304 @ 10)
+    -> D_physics_learned  pKd RMSE 0.703 +/- 0.023   dH RMSE 15.84 +/- 0.24   pKd skill vs const +0.259
+    tuned E_physics_dCp      -> hidden=32 dropout=0.3 wd=0.001 lr=0.01
+      E_physics_dCp      random_pair     seed 0  pKd RMSE 0.661  dH RMSE 15.85  (val 1.5296 @ 20)
+      E_physics_dCp      random_pair     seed 1  pKd RMSE 0.754  dH RMSE 15.41  (val 1.4573 @ 10)
+      E_physics_dCp      random_pair     seed 2  pKd RMSE 0.705  dH RMSE 15.38  (val 1.4866 @ 10)
+    -> E_physics_dCp      pKd RMSE 0.706 +/- 0.038   dH RMSE 15.55 +/- 0.21   pKd skill vs const +0.251
+
+=== cold_compound (test 244 rows) ===
+    tuned A_direct           -> hidden=32 dropout=0.1 wd=0.0001 lr=0.003
+      A_direct           cold_compound   seed 0  pKd RMSE 0.767  dH RMSE 15.66  (val 1.1842 @ 780)
+      A_direct           cold_compound   seed 1  pKd RMSE 0.990  dH RMSE 17.22  (val 1.3497 @ 270)
+      A_direct           cold_compound   seed 2  pKd RMSE 0.723  dH RMSE 16.11  (val 1.4075 @ 210)
+    -> A_direct           pKd RMSE 0.827 +/- 0.117   dH RMSE 16.33 +/- 0.66   pKd skill vs const -0.043
+    tuned B_direct_linkage   -> hidden=32 dropout=0.3 wd=0.001 lr=0.01
+      B_direct_linkage   cold_compound   seed 0  pKd RMSE 0.595  dH RMSE 11.93  (val 1.0436 @ 520)
+      B_direct_linkage   cold_compound   seed 1  pKd RMSE 0.675  dH RMSE 14.19  (val 0.9248 @ 570)
+      B_direct_linkage   cold_compound   seed 2  pKd RMSE 0.657  dH RMSE 14.46  (val 1.0221 @ 310)
+    -> B_direct_linkage   pKd RMSE 0.643 +/- 0.034   dH RMSE 13.53 +/- 1.13   pKd skill vs const +0.380
+    tuned C_physics_fixed    -> hidden=128 dropout=0.3 wd=0.001 lr=0.001
+      C_physics_fixed    cold_compound   seed 0  pKd RMSE 0.874  dH RMSE 15.67  (val 1.5356 @ 490)
+      C_physics_fixed    cold_compound   seed 1  pKd RMSE 0.834  dH RMSE 18.95  (val 1.5318 @ 680)
+      C_physics_fixed    cold_compound   seed 2  pKd RMSE 0.847  dH RMSE 17.21  (val 1.5835 @ 420)
+    -> C_physics_fixed    pKd RMSE 0.852 +/- 0.016   dH RMSE 17.28 +/- 1.34   pKd skill vs const -0.086
+    tuned D_physics_learned  -> hidden=32 dropout=0.1 wd=0.0001 lr=0.003
+      D_physics_learned  cold_compound   seed 0  pKd RMSE 0.846  dH RMSE 18.02  (val 1.1931 @ 500)
+      D_physics_learned  cold_compound   seed 1  pKd RMSE 0.616  dH RMSE 13.41  (val 1.2890 @ 150)
+      D_physics_learned  cold_compound   seed 2  pKd RMSE 0.648  dH RMSE 13.44  (val 1.3071 @ 160)
+    -> D_physics_learned  pKd RMSE 0.703 +/- 0.102   dH RMSE 14.96 +/- 2.17   pKd skill vs const +0.245
+    tuned E_physics_dCp      -> hidden=128 dropout=0.3 wd=0.001 lr=0.001
+      E_physics_dCp      cold_compound   seed 0  pKd RMSE 0.577  dH RMSE 11.78  (val 1.1779 @ 460)
+      E_physics_dCp      cold_compound   seed 1  pKd RMSE 0.676  dH RMSE 17.14  (val 1.2059 @ 1220)
+      E_physics_dCp      cold_compound   seed 2  pKd RMSE 0.650  dH RMSE 14.78  (val 1.1288 @ 790)
+    -> E_physics_dCp      pKd RMSE 0.634 +/- 0.042   dH RMSE 14.57 +/- 2.19   pKd skill vs const +0.395
+
+=== buffer_holdout (test 131 rows) ===
+    tuned A_direct           -> hidden=64 dropout=0.2 wd=0.0001 lr=0.003
+      A_direct           buffer_holdout  seed 0  pKd RMSE 0.650  dH RMSE 19.13  (val 1.1119 @ 710)
+      A_direct           buffer_holdout  seed 1  pKd RMSE 0.819  dH RMSE 18.40  (val 1.3364 @ 10)
+      A_direct           buffer_holdout  seed 2  pKd RMSE 0.764  dH RMSE 18.82  (val 1.2879 @ 10)
+    -> A_direct           pKd RMSE 0.744 +/- 0.070   dH RMSE 18.78 +/- 0.30   pKd skill vs const +0.606
+    tuned B_direct_linkage   -> hidden=32 dropout=0.1 wd=0.0001 lr=0.003
+      B_direct_linkage   buffer_holdout  seed 0  pKd RMSE 0.646  dH RMSE 16.41  (val 1.2005 @ 40)
+      B_direct_linkage   buffer_holdout  seed 1  pKd RMSE 0.586  dH RMSE 15.59  (val 1.2210 @ 120)
+      B_direct_linkage   buffer_holdout  seed 2  pKd RMSE 0.670  dH RMSE 17.30  (val 1.2340 @ 30)
+    -> B_direct_linkage   pKd RMSE 0.634 +/- 0.035   dH RMSE 16.43 +/- 0.70   pKd skill vs const +0.716
+    tuned C_physics_fixed    -> hidden=128 dropout=0.3 wd=0.001 lr=0.001
+      C_physics_fixed    buffer_holdout  seed 0  pKd RMSE 1.152  dH RMSE 17.32  (val 1.1231 @ 690)
+      C_physics_fixed    buffer_holdout  seed 1  pKd RMSE 1.406  dH RMSE 17.14  (val 1.1898 @ 700)
+      C_physics_fixed    buffer_holdout  seed 2  pKd RMSE 1.258  dH RMSE 16.52  (val 1.2079 @ 780)
+    -> C_physics_fixed    pKd RMSE 1.272 +/- 0.104   dH RMSE 16.99 +/- 0.34   pKd skill vs const -0.148
+    tuned D_physics_learned  -> hidden=128 dropout=0.5 wd=0.01 lr=0.001
+      D_physics_learned  buffer_holdout  seed 0  pKd RMSE 0.692  dH RMSE 17.36  (val 0.9756 @ 1300)
+      D_physics_learned  buffer_holdout  seed 1  pKd RMSE 0.689  dH RMSE 17.58  (val 1.0050 @ 1170)
+      D_physics_learned  buffer_holdout  seed 2  pKd RMSE 0.685  dH RMSE 16.79  (val 1.0066 @ 1280)
+    -> D_physics_learned  pKd RMSE 0.689 +/- 0.003   dH RMSE 17.24 +/- 0.33   pKd skill vs const +0.666
+    tuned E_physics_dCp      -> hidden=64 dropout=0.4 wd=0.001 lr=0.003
+      E_physics_dCp      buffer_holdout  seed 0  pKd RMSE 0.676  dH RMSE 16.82  (val 0.9297 @ 920)
+      E_physics_dCp      buffer_holdout  seed 1  pKd RMSE 0.667  dH RMSE 16.76  (val 0.9691 @ 510)
+      E_physics_dCp      buffer_holdout  seed 2  pKd RMSE 0.677  dH RMSE 17.54  (val 0.9599 @ 730)
+    -> E_physics_dCp      pKd RMSE 0.673 +/- 0.004   dH RMSE 17.04 +/- 0.36   pKd skill vs const +0.681
+
+=== T_holdout (test 231 rows) ===
+    tuned A_direct           -> hidden=32 dropout=0.3 wd=0.001 lr=0.01
+      A_direct           T_holdout       seed 0  pKd RMSE 0.693  dH RMSE 13.50  (val 0.9851 @ 400)
+      A_direct           T_holdout       seed 1  pKd RMSE 0.680  dH RMSE 13.08  (val 1.0073 @ 570)
+      A_direct           T_holdout       seed 2  pKd RMSE 0.682  dH RMSE 13.32  (val 0.9698 @ 630)
+    -> A_direct           pKd RMSE 0.685 +/- 0.006   dH RMSE 13.30 +/- 0.17   pKd skill vs const +0.612
+    tuned B_direct_linkage   -> hidden=64 dropout=0.4 wd=0.001 lr=0.003
+      B_direct_linkage   T_holdout       seed 0  pKd RMSE 0.739  dH RMSE 13.95  (val 0.9777 @ 60)
+      B_direct_linkage   T_holdout       seed 1  pKd RMSE 0.758  dH RMSE 14.13  (val 1.0103 @ 60)
+      B_direct_linkage   T_holdout       seed 2  pKd RMSE 0.705  dH RMSE 14.44  (val 1.0490 @ 70)
+    -> B_direct_linkage   pKd RMSE 0.734 +/- 0.022   dH RMSE 14.17 +/- 0.20   pKd skill vs const +0.554
+    tuned C_physics_fixed    -> hidden=64 dropout=0.4 wd=0.001 lr=0.003
+      C_physics_fixed    T_holdout       seed 0  pKd RMSE 0.625  dH RMSE 14.81  (val 1.0639 @ 1100)
+      C_physics_fixed    T_holdout       seed 1  pKd RMSE 0.646  dH RMSE 15.24  (val 1.1477 @ 600)
+      C_physics_fixed    T_holdout       seed 2  pKd RMSE 0.643  dH RMSE 15.01  (val 1.1027 @ 950)
+    -> C_physics_fixed    pKd RMSE 0.638 +/- 0.009   dH RMSE 15.02 +/- 0.18   pKd skill vs const +0.664
+    tuned D_physics_learned  -> hidden=32 dropout=0.1 wd=0.0001 lr=0.003
+      D_physics_learned  T_holdout       seed 0  pKd RMSE 0.632  dH RMSE 13.46  (val 0.8893 @ 320)
+      D_physics_learned  T_holdout       seed 1  pKd RMSE 0.621  dH RMSE 13.79  (val 0.8847 @ 700)
+      D_physics_learned  T_holdout       seed 2  pKd RMSE 0.620  dH RMSE 13.27  (val 0.9362 @ 250)
+    -> D_physics_learned  pKd RMSE 0.624 +/- 0.006   dH RMSE 13.51 +/- 0.21   pKd skill vs const +0.678
+    tuned E_physics_dCp      -> hidden=128 dropout=0.5 wd=0.01 lr=0.001
+      E_physics_dCp      T_holdout       seed 0  pKd RMSE 0.614  dH RMSE 11.57  (val 0.8702 @ 810)
+      E_physics_dCp      T_holdout       seed 1  pKd RMSE 0.615  dH RMSE 11.95  (val 0.8616 @ 870)
+      E_physics_dCp      T_holdout       seed 2  pKd RMSE 0.614  dH RMSE 11.72  (val 0.9591 @ 660)
+    -> E_physics_dCp      pKd RMSE 0.614 +/- 0.001   dH RMSE 11.75 +/- 0.16   pKd skill vs const +0.688
+
+=== pH_holdout (test 178 rows) ===
+    tuned A_direct           -> hidden=32 dropout=0.1 wd=0.0001 lr=0.003
+      A_direct           pH_holdout      seed 0  pKd RMSE 1.134  dH RMSE 14.77  (val 1.0061 @ 290)
+      A_direct           pH_holdout      seed 1  pKd RMSE 1.155  dH RMSE 15.94  (val 1.0916 @ 350)
+      A_direct           pH_holdout      seed 2  pKd RMSE 1.108  dH RMSE 14.44  (val 1.0265 @ 210)
+    -> A_direct           pKd RMSE 1.133 +/- 0.019   dH RMSE 15.05 +/- 0.64   pKd skill vs const +0.251
+    tuned B_direct_linkage   -> hidden=128 dropout=0.3 wd=0.001 lr=0.001
+      B_direct_linkage   pH_holdout      seed 0  pKd RMSE 1.144  dH RMSE 13.75  (val 0.9088 @ 60)
+      B_direct_linkage   pH_holdout      seed 1  pKd RMSE 1.068  dH RMSE 14.34  (val 0.9753 @ 60)
+      B_direct_linkage   pH_holdout      seed 2  pKd RMSE 1.083  dH RMSE 13.86  (val 0.9287 @ 60)
+    -> B_direct_linkage   pKd RMSE 1.099 +/- 0.033   dH RMSE 13.98 +/- 0.25   pKd skill vs const +0.295
+    tuned C_physics_fixed    -> hidden=64 dropout=0.4 wd=0.001 lr=0.003
+      C_physics_fixed    pH_holdout      seed 0  pKd RMSE 1.132  dH RMSE 17.00  (val 1.0647 @ 860)
+      C_physics_fixed    pH_holdout      seed 1  pKd RMSE 1.066  dH RMSE 16.61  (val 1.0918 @ 890)
+      C_physics_fixed    pH_holdout      seed 2  pKd RMSE 1.055  dH RMSE 16.89  (val 1.0260 @ 800)
+    -> C_physics_fixed    pKd RMSE 1.084 +/- 0.034   dH RMSE 16.83 +/- 0.17   pKd skill vs const +0.314
+    tuned D_physics_learned  -> hidden=64 dropout=0.4 wd=0.001 lr=0.003
+      D_physics_learned  pH_holdout      seed 0  pKd RMSE 1.117  dH RMSE 14.36  (val 0.8734 @ 440)
+      D_physics_learned  pH_holdout      seed 1  pKd RMSE 1.086  dH RMSE 14.36  (val 0.9071 @ 400)
+      D_physics_learned  pH_holdout      seed 2  pKd RMSE 1.096  dH RMSE 14.76  (val 0.8792 @ 470)
+    -> D_physics_learned  pKd RMSE 1.100 +/- 0.013   dH RMSE 14.49 +/- 0.19   pKd skill vs const +0.294
+    tuned E_physics_dCp      -> hidden=64 dropout=0.4 wd=0.001 lr=0.003
+      E_physics_dCp      pH_holdout      seed 0  pKd RMSE 1.108  dH RMSE 14.57  (val 0.8359 @ 550)
+      E_physics_dCp      pH_holdout      seed 1  pKd RMSE 1.079  dH RMSE 14.55  (val 0.8175 @ 590)
+      E_physics_dCp      pH_holdout      seed 2  pKd RMSE 1.062  dH RMSE 14.26  (val 0.8514 @ 530)
+    -> E_physics_dCp      pKd RMSE 1.083 +/- 0.019   dH RMSE 14.46 +/- 0.14   pKd skill vs const +0.315
+
+wrote C:\Users\Faraz\Enzyme_Inhibitor_Constant_Pred-\results\itc_ladder.json  (2119.5s)

@@ -1,0 +1,119 @@
+Did carving a validation enzyme fix selection? Gap (h), measured.
+
+Section 5.5 found two things wrong with selection on the enzyme splits:
+tuning the effect-OFF arm made every `enzyme_holdout` rung worse, and
+validation picked the test-preferred `lam_enz` in 1 of 6 cells. Both traced to
+the same cause -- the validation rows were all enzymes the offset table had
+seen, while the test enzyme's intercept is zero or near it.
+
+The `_ve` splits carve a second enzyme (CA VII) out of training and into
+validation, mirroring the test enzyme's regime. This script reads four groups:
+
+    results/parts_enz/off_*          GRID[0], effect off, uncarved
+    results/parts_warm/w300_zero_*   GRID[0], effect on, uncarved, per lam
+    results/parts_ve_ref/            GRID[0], carved, effect off and per lam
+    results/parts_tuned/             tuned, both carved and uncarved
+
+and answers three questions, in the order their answers depend on each other:
+
+  1. How much did removing CA VII cost on its own? GRID[0] on both sides, so
+     no selection is involved beyond the stopping epoch.
+  2. Does tuning still hurt? GRID[0] against tuned, within each split family.
+  3. Does validation now pick the test-preferred lam_enz? The `onLT` arm's
+     choice against the argmin over the untuned lam reference.
+
+Question 1 has to come first: the carved splits train on 8,280 rows instead of
+9,187, so any raw comparison across the two families confounds selection with
+10% of the training data.
+
+==============================================================================
+1. What removing CA VII cost, GRID[0] both sides
+   rung   uncarved   carved    delta   (effect off, no tuning)
+   enzyme_holdout
+   A         0.656    0.864   +0.208 +/-0.091
+   B         0.728    0.674   -0.054 +/-0.041
+   E         0.969    0.986   +0.016 +/-0.018
+   enzyme_fewshot
+   A         0.664    0.911   +0.246 +/-0.030
+   B         0.607    0.682   +0.075 +/-0.027
+   E         0.814    0.971   +0.156 +/-0.106
+
+==============================================================================
+2. Does tuning still hurt? GRID[0] -> tuned, within each family
+   split                arm    rung   GRID[0]   tuned    delta
+   enzyme_holdout       off    A        0.656   0.715   +0.059
+   enzyme_holdout       off    B        0.728   0.775   +0.047 <<
+   enzyme_holdout       off    E        0.969   1.009   +0.039
+   enzyme_holdout       on30   A        0.673   0.673   +0.000
+   enzyme_holdout       on30   B        0.697   0.690   -0.007
+   enzyme_holdout       on30   E        0.913   0.913   +0.000
+   enzyme_holdout_ve    off    A        0.864   0.894   +0.030
+   enzyme_holdout_ve    off    B        0.674   0.775   +0.101 <<
+   enzyme_holdout_ve    off    E        0.986   1.008   +0.022
+   enzyme_holdout_ve    on30   A        0.774   0.811   +0.037
+   enzyme_holdout_ve    on30   B        0.599   0.628   +0.029
+   enzyme_holdout_ve    on30   E        0.818   0.834   +0.016
+   enzyme_fewshot       off    A        0.664   0.655   -0.010
+   enzyme_fewshot       off    B        0.607   0.606   -0.001
+   enzyme_fewshot       off    E        0.814   0.827   +0.013
+   enzyme_fewshot       on30   A        0.652   0.624   -0.028
+   enzyme_fewshot       on30   B        0.622   0.622   +0.000
+   enzyme_fewshot       on30   E        0.667   0.697   +0.030
+   enzyme_fewshot_ve    off    A        0.911   0.808   -0.102  >
+   enzyme_fewshot_ve    off    B        0.682   0.605   -0.078
+   enzyme_fewshot_ve    off    E        0.971   0.908   -0.063
+   enzyme_fewshot_ve    on30   A        0.638   0.621   -0.017
+   enzyme_fewshot_ve    on30   B        0.706   0.717   +0.011
+   enzyme_fewshot_ve    on30   E        0.693   0.667   -0.026  >
+
+==============================================================================
+3. Does validation pick the test-preferred lam_enz?
+   split                rung   chose  test best    cost   verdict
+   enzyme_holdout       A        100         30  +0.110   disagrees
+   enzyme_holdout       B        100         30  +0.046   disagrees
+   enzyme_holdout       E         30         10  +0.036   disagrees
+   enzyme_fewshot       A         10        100  +0.027   disagrees
+   enzyme_fewshot       B        100        100  +0.000   agrees
+   enzyme_fewshot       E         10         30  +0.011   disagrees
+   enzyme_holdout_ve    A        100         10  +0.160   disagrees
+   enzyme_holdout_ve    B         30         30  +0.000   agrees
+   enzyme_holdout_ve    E         10         30  +0.014   disagrees
+   enzyme_fewshot_ve    A         30        100  +0.048   disagrees
+   enzyme_fewshot_ve    B        100        100  +0.000   agrees
+   enzyme_fewshot_ve    E        100         30  +0.022   disagrees
+
+   uncarved : validation agreed with the test grid in 1 of 6 cells
+   carved   : validation agreed with the test grid in 2 of 6 cells
+
+==============================================================================
+4. Best configuration per split, and skill
+   enzyme_holdout       constant 0.605   best three:
+       0.656  skill -0.177   off GRID[0] A
+       0.673  skill -0.240   on tuned l30 A
+       0.673  skill -0.240   on30 GRID[0] A
+   enzyme_holdout_ve    constant 0.600   best three:
+       0.599  skill +0.002   on30 GRID[0] B
+       0.628  skill -0.100   on tuned l* B
+       0.628  skill -0.100   on tuned l30 B
+   enzyme_fewshot       constant 0.711   best three:
+       0.606  skill +0.272   off tuned B
+       0.607  skill +0.269   off GRID[0] B
+       0.607  skill +0.259   on tuned l* B
+   enzyme_fewshot_ve    constant 0.717   best three:
+       0.605  skill +0.286   off tuned B
+       0.621  skill +0.250   on tuned l* A
+       0.621  skill +0.250   on tuned l30 A
+
+==========================================================================
+BUDGET-MATCHED: does the random effect help, rung by rung?
+==========================================================================
+   on30T minus offT, 3-seed mean test pKd RMSE; negative means it helps
+
+   enzyme_holdout_ve    A_direct           off 0.894  on30 0.811  -0.083
+   enzyme_holdout_ve    B_direct_linkage   off 0.775  on30 0.628  -0.147
+   enzyme_holdout_ve    E_physics_dCp      off 1.008  on30 0.834  -0.173
+   enzyme_fewshot_ve    A_direct           off 0.808  on30 0.621  -0.187
+   enzyme_fewshot_ve    B_direct_linkage   off 0.605  on30 0.717  +0.112
+   enzyme_fewshot_ve    E_physics_dCp      off 0.908  on30 0.667  -0.241
+
+   helps in 5 of 6 cells, margins -0.241 to -0.083
