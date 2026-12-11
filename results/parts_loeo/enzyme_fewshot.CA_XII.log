@@ -1,0 +1,11 @@
+enzyme_fewshot donor 'CA XII': train 8349 val 161 test 111
+  lam    10 A_direct           rmse 0.731 / const 0.823 skill +0.211 ep 380
+  lam    10 B_direct_linkage   rmse 0.737 / const 0.823 skill +0.198 ep 410
+  lam    10 E_physics_dCp      rmse 0.815 / const 0.823 skill +0.018 ep 530
+  lam    30 A_direct           rmse 0.742 / const 0.823 skill +0.187 ep 520
+  lam    30 B_direct_linkage   rmse 0.716 / const 0.823 skill +0.242 ep 350
+  lam    30 E_physics_dCp      rmse 0.740 / const 0.823 skill +0.192 ep 690
+  lam   100 A_direct           rmse 0.674 / const 0.823 skill +0.330 ep 550
+  lam   100 B_direct_linkage   rmse 0.674 / const 0.823 skill +0.329 ep 690
+  lam   100 E_physics_dCp      rmse 0.691 / const 0.823 skill +0.294 ep 410
+wrote C:\Users\Faraz\Enzyme_Inhibitor_Constant_Pred-\results\parts_loeo\enzyme_fewshot.CA_XII.json in 362s

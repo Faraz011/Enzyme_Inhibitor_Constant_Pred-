@@ -1,0 +1,48 @@
+Loading PLBD ITC data
+  table plbd_merged_struct.parquet
+  rows 10,164  pairs 6,841  compounds 733  proteins 32
+  features: 504 informative Morgan bits (of 512) + 23 protein = 527
+  structural block: 16 columns (buried_sasa, buried_frac, buried_apolar, buried_polar, n_charged_within_12a, mask_desolv, n_water_bridging, mask_water, his64_ne2_zn_dist, his64_lig_dist, mask_his64, resolution, n_structures_for_pair, mask_ctrl, his64_present, his64_conf_in)
+    rows with any structure 397 of 10,164 (3.9%)
+    mask_desolv  live on 397 rows
+    mask_water   live on 397 rows
+    mask_his64   live on 253 rows
+    mask_ctrl    live on 375 rows
+  pair_x with structure: 543 (+16)
+  linkage terms live: proton exchange 2,701 rows, Zn site 8,556 rows
+  split random_pair      train  9572 ( 8774 aux)  val  158  test  242
+  split cold_compound    train  9211 ( 8413 aux)  val  156  test  244
+  split buffer_holdout   train  7794 ( 6888 aux)  val  161  test  131
+  split T_holdout        train  9168 ( 8347 aux)  val  146  test  231
+  split T_holdout_2temp  train  9927 ( 8966 aux)  val  178  test   59
+  split pH_holdout       train  8874 ( 8007 aux)  val  153  test  178
+  reusing 30 configurations from results\itc_ladder.json (built on 1198 rows, with_struct=False)
+
+=== buffer_holdout (test 131 rows) ===
+    reused A_direct           -> hidden=64 dropout=0.2 wd=0.0001 lr=0.003
+      A_direct           buffer_holdout  seed 0  pKd RMSE 0.875  dH RMSE 19.95  (val 0.6958 @ 590)
+      A_direct           buffer_holdout  seed 1  pKd RMSE 0.777  dH RMSE 19.74  (val 0.6740 @ 500)
+      A_direct           buffer_holdout  seed 2  pKd RMSE 0.706  dH RMSE 19.29  (val 0.6652 @ 900)
+    -> A_direct           pKd RMSE 0.786 +/- 0.069   dH RMSE 19.66 +/- 0.28   pKd skill vs const +0.585
+    reused B_direct_linkage   -> hidden=32 dropout=0.1 wd=0.0001 lr=0.003
+      B_direct_linkage   buffer_holdout  seed 0  pKd RMSE 0.676  dH RMSE 14.82  (val 0.6501 @ 710)
+      B_direct_linkage   buffer_holdout  seed 1  pKd RMSE 0.701  dH RMSE 17.51  (val 0.6824 @ 720)
+      B_direct_linkage   buffer_holdout  seed 2  pKd RMSE 1.304  dH RMSE 17.33  (val 0.5584 @ 650)
+    -> B_direct_linkage   pKd RMSE 0.894 +/- 0.290   dH RMSE 16.55 +/- 1.23   pKd skill vs const +0.412
+    reused C_physics_fixed    -> hidden=64 dropout=0.4 wd=0.001 lr=0.003
+      C_physics_fixed    buffer_holdout  seed 0  pKd RMSE 1.521  dH RMSE 16.37  (val 1.0463 @ 1100)
+      C_physics_fixed    buffer_holdout  seed 1  pKd RMSE 1.264  dH RMSE 15.36  (val 1.0999 @ 710)
+      C_physics_fixed    buffer_holdout  seed 2  pKd RMSE 1.300  dH RMSE 16.30  (val 1.1351 @ 830)
+    -> C_physics_fixed    pKd RMSE 1.362 +/- 0.114   dH RMSE 16.01 +/- 0.46   pKd skill vs const -0.243
+    reused D_physics_learned  -> hidden=64 dropout=0.4 wd=0.001 lr=0.003
+      D_physics_learned  buffer_holdout  seed 0  pKd RMSE 0.908  dH RMSE 17.47  (val 0.6369 @ 1430)
+      D_physics_learned  buffer_holdout  seed 1  pKd RMSE 0.731  dH RMSE 17.62  (val 0.6250 @ 1110)
+      D_physics_learned  buffer_holdout  seed 2  pKd RMSE 0.682  dH RMSE 17.93  (val 0.7067 @ 660)
+    -> D_physics_learned  pKd RMSE 0.774 +/- 0.097   dH RMSE 17.67 +/- 0.19   pKd skill vs const +0.595
+    reused E_physics_dCp      -> hidden=64 dropout=0.4 wd=0.001 lr=0.003
+      E_physics_dCp      buffer_holdout  seed 0  pKd RMSE 0.695  dH RMSE 14.78  (val 0.7329 @ 360)
+      E_physics_dCp      buffer_holdout  seed 1  pKd RMSE 0.698  dH RMSE 15.10  (val 0.6635 @ 680)
+      E_physics_dCp      buffer_holdout  seed 2  pKd RMSE 0.759  dH RMSE 14.87  (val 0.6186 @ 1310)
+    -> E_physics_dCp      pKd RMSE 0.717 +/- 0.029   dH RMSE 14.92 +/- 0.13   pKd skill vs const +0.657
+
+wrote results\parts\struct__buffer_holdout.json  (1476.2s)

@@ -1,0 +1,12 @@
+validation enzyme carved in: 'CA II'
+enzyme_fewshot donor 'CA I': train 7384 val 319 test 77
+  lam    10 A_direct           rmse 0.722 / const 1.036 skill +0.515 ep 300
+  lam    10 B_direct_linkage   rmse 0.898 / const 1.036 skill +0.248 ep 510
+  lam    10 E_physics_dCp      rmse 0.797 / const 1.036 skill +0.408 ep 320
+  lam    30 A_direct           rmse 0.719 / const 1.036 skill +0.519 ep 520
+  lam    30 B_direct_linkage   rmse 0.769 / const 1.036 skill +0.449 ep 830
+  lam    30 E_physics_dCp      rmse 0.749 / const 1.036 skill +0.477 ep 900
+  lam   100 A_direct           rmse 0.740 / const 1.036 skill +0.490 ep 520
+  lam   100 B_direct_linkage   rmse 0.819 / const 1.036 skill +0.375 ep 860
+  lam   100 E_physics_dCp      rmse 0.818 / const 1.036 skill +0.376 ep 520
+wrote C:\Users\Faraz\Enzyme_Inhibitor_Constant_Pred-\results\parts_loeo_ve\enzyme_fewshot.CA_I.json in 288s

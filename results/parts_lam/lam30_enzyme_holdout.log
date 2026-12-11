@@ -1,0 +1,31 @@
+Loading PLBD ITC data
+  table plbd_merged.parquet
+  rows 10,164  pairs 6,841  compounds 733  proteins 32
+  features: 504 informative Morgan bits (of 512) + 23 protein = 527
+  linkage terms live: proton exchange 2,701 rows, Zn site 8,556 rows
+  enzyme holdout target 'CA IX': 33 ITC rows over 26 compounds; few-shot keeps 10 compounds in train
+  split random_pair      train  9572 ( 8774 aux)  val  158  test  242
+  split cold_compound    train  9211 ( 8413 aux)  val  156  test  244
+  split buffer_holdout   train  7794 ( 6888 aux)  val  161  test  131
+  split T_holdout        train  9168 ( 8347 aux)  val  146  test  231
+  split T_holdout_2temp  train  9927 ( 8966 aux)  val  178  test   59
+  split pH_holdout       train  8874 ( 8007 aux)  val  153  test  178
+  split enzyme_holdout   train  9187 ( 8198 aux)  val  176  test   33
+  split enzyme_fewshot   train  9231 ( 8231 aux)  val  178  test   20
+  enzyme random effect ON: 18 enzymes, lam_enz=30
+
+=== enzyme_holdout (test 33 rows) ===
+      A_direct           enzyme_holdout  seed 0  pKd RMSE 0.621  dH RMSE  8.90  (val 0.9295 @ 270)
+      A_direct           enzyme_holdout  seed 1  pKd RMSE 0.530  dH RMSE 10.98  (val 0.9455 @ 270)
+      A_direct           enzyme_holdout  seed 2  pKd RMSE 0.579  dH RMSE 10.82  (val 0.8807 @ 330)
+    -> A_direct           pKd RMSE 0.577 +/- 0.037   dH RMSE 10.23 +/- 0.95   pKd skill vs const +0.089
+      B_direct_linkage   enzyme_holdout  seed 0  pKd RMSE 0.930  dH RMSE  8.95  (val 0.7299 @ 830)
+      B_direct_linkage   enzyme_holdout  seed 1  pKd RMSE 0.670  dH RMSE 10.66  (val 0.7278 @ 1050)
+      B_direct_linkage   enzyme_holdout  seed 2  pKd RMSE 1.185  dH RMSE 10.38  (val 0.9625 @ 20)
+    -> B_direct_linkage   pKd RMSE 0.928 +/- 0.210   dH RMSE 10.00 +/- 0.75   pKd skill vs const -1.471
+      E_physics_dCp      enzyme_holdout  seed 0  pKd RMSE 0.778  dH RMSE 10.63  (val 0.7461 @ 560)
+      E_physics_dCp      enzyme_holdout  seed 1  pKd RMSE 1.037  dH RMSE 10.78  (val 0.7825 @ 540)
+      E_physics_dCp      enzyme_holdout  seed 2  pKd RMSE 0.859  dH RMSE  9.81  (val 0.7105 @ 740)
+    -> E_physics_dCp      pKd RMSE 0.891 +/- 0.108   dH RMSE 10.41 +/- 0.42   pKd skill vs const -1.200
+
+wrote C:\Users\Faraz\Enzyme_Inhibitor_Constant_Pred-\results\parts_lam\lam30_enzyme_holdout.json  (386.3s)

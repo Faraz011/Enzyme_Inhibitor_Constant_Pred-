@@ -1,0 +1,11 @@
+enzyme_holdout donor 'CA XIII': train 8184 val 142 test 226
+  lam    10 A_direct           rmse 0.695 / const 0.758 skill +0.159 ep 540
+  lam    10 B_direct_linkage   rmse 1.486 / const 0.758 skill -2.838 ep 430
+  lam    10 E_physics_dCp      rmse 0.789 / const 0.758 skill -0.083 ep 480
+  lam    30 A_direct           rmse 0.659 / const 0.758 skill +0.246 ep 490
+  lam    30 B_direct_linkage   rmse 1.647 / const 0.758 skill -3.715 ep 430
+  lam    30 E_physics_dCp      rmse 0.734 / const 0.758 skill +0.064 ep 540
+  lam   100 A_direct           rmse 0.712 / const 0.758 skill +0.118 ep 380
+  lam   100 B_direct_linkage   rmse 1.369 / const 0.758 skill -2.259 ep 520
+  lam   100 E_physics_dCp      rmse 0.786 / const 0.758 skill -0.075 ep 320
+wrote C:\Users\Faraz\Enzyme_Inhibitor_Constant_Pred-\results\parts_loeo\enzyme_holdout.CA_XIII.json in 328s

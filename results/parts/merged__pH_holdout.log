@@ -1,0 +1,41 @@
+Loading PLBD ITC data
+  table plbd_merged.parquet
+  rows 10,164  pairs 6,841  compounds 733  proteins 32
+  features: 504 informative Morgan bits (of 512) + 23 protein = 527
+  linkage terms live: proton exchange 2,701 rows, Zn site 8,556 rows
+  split random_pair      train  9572 ( 8774 aux)  val  158  test  242
+  split cold_compound    train  9211 ( 8413 aux)  val  156  test  244
+  split buffer_holdout   train  7794 ( 6888 aux)  val  161  test  131
+  split T_holdout        train  9168 ( 8347 aux)  val  146  test  231
+  split T_holdout_2temp  train  9927 ( 8966 aux)  val  178  test   59
+  split pH_holdout       train  8874 ( 8007 aux)  val  153  test  178
+  reusing 30 configurations from results\itc_ladder.json (built on 1198 rows, with_struct=False)
+
+=== pH_holdout (test 178 rows) ===
+    reused A_direct           -> hidden=128 dropout=0.5 wd=0.01 lr=0.001
+      A_direct           pH_holdout      seed 0  pKd RMSE 1.489  dH RMSE 14.95  (val 0.8674 @ 1060)
+      A_direct           pH_holdout      seed 1  pKd RMSE 1.610  dH RMSE 14.82  (val 0.8622 @ 1150)
+      A_direct           pH_holdout      seed 2  pKd RMSE 1.365  dH RMSE 15.41  (val 1.0007 @ 110)
+    -> A_direct           pKd RMSE 1.488 +/- 0.100   dH RMSE 15.06 +/- 0.25   pKd skill vs const -0.169
+    reused B_direct_linkage   -> hidden=32 dropout=0.1 wd=0.0001 lr=0.003
+      B_direct_linkage   pH_holdout      seed 0  pKd RMSE 1.166  dH RMSE 15.58  (val 0.7239 @ 470)
+      B_direct_linkage   pH_holdout      seed 1  pKd RMSE 1.413  dH RMSE 13.37  (val 0.7850 @ 560)
+      B_direct_linkage   pH_holdout      seed 2  pKd RMSE 1.252  dH RMSE 14.35  (val 0.7306 @ 490)
+    -> B_direct_linkage   pKd RMSE 1.277 +/- 0.102   dH RMSE 14.43 +/- 0.90   pKd skill vs const +0.137
+    reused C_physics_fixed    -> hidden=64 dropout=0.4 wd=0.001 lr=0.003
+      C_physics_fixed    pH_holdout      seed 0  pKd RMSE 1.212  dH RMSE 17.09  (val 1.0980 @ 1250)
+      C_physics_fixed    pH_holdout      seed 1  pKd RMSE 1.145  dH RMSE 16.95  (val 1.1520 @ 640)
+      C_physics_fixed    pH_holdout      seed 2  pKd RMSE 1.145  dH RMSE 16.35  (val 1.1007 @ 1110)
+    -> C_physics_fixed    pKd RMSE 1.167 +/- 0.031   dH RMSE 16.80 +/- 0.32   pKd skill vs const +0.284
+    reused D_physics_learned  -> hidden=64 dropout=0.4 wd=0.001 lr=0.003
+      D_physics_learned  pH_holdout      seed 0  pKd RMSE 0.986  dH RMSE 13.98  (val 0.9493 @ 60)
+      D_physics_learned  pH_holdout      seed 1  pKd RMSE 1.376  dH RMSE 13.27  (val 0.8600 @ 910)
+      D_physics_learned  pH_holdout      seed 2  pKd RMSE 1.084  dH RMSE 14.14  (val 0.9165 @ 40)
+    -> D_physics_learned  pKd RMSE 1.149 +/- 0.166   dH RMSE 13.80 +/- 0.38   pKd skill vs const +0.292
+    reused E_physics_dCp      -> hidden=32 dropout=0.1 wd=0.0001 lr=0.003
+      E_physics_dCp      pH_holdout      seed 0  pKd RMSE 1.647  dH RMSE 14.71  (val 0.9740 @ 30)
+      E_physics_dCp      pH_holdout      seed 1  pKd RMSE 1.480  dH RMSE 13.93  (val 1.0146 @ 30)
+      E_physics_dCp      pH_holdout      seed 2  pKd RMSE 1.054  dH RMSE 14.22  (val 0.8091 @ 880)
+    -> E_physics_dCp      pKd RMSE 1.394 +/- 0.250   dH RMSE 14.29 +/- 0.32   pKd skill vs const -0.054
+
+wrote results\parts\merged__pH_holdout.json  (2073.9s)

@@ -1,0 +1,31 @@
+Loading PLBD ITC data
+  table plbd_merged.parquet
+  rows 10,164  pairs 6,841  compounds 733  proteins 32
+  features: 504 informative Morgan bits (of 512) + 23 protein = 527
+  linkage terms live: proton exchange 2,701 rows, Zn site 8,556 rows
+  enzyme holdout target 'CA IX': 33 ITC rows over 26 compounds; few-shot keeps 10 compounds in train
+  split random_pair      train  9572 ( 8774 aux)  val  158  test  242
+  split cold_compound    train  9211 ( 8413 aux)  val  156  test  244
+  split buffer_holdout   train  7794 ( 6888 aux)  val  161  test  131
+  split T_holdout        train  9168 ( 8347 aux)  val  146  test  231
+  split T_holdout_2temp  train  9927 ( 8966 aux)  val  178  test   59
+  split pH_holdout       train  8874 ( 8007 aux)  val  153  test  178
+  split enzyme_holdout   train  9187 ( 8198 aux)  val  176  test   33
+  split enzyme_fewshot   train  9231 ( 8231 aux)  val  178  test   20
+  enzyme random effect ON: 18 enzymes, lam_enz=100, warmup=300 epochs, stopping epoch selected on the table validation loss
+
+=== enzyme_fewshot (test 20 rows) ===
+      A_direct           enzyme_fewshot  seed 0  pKd RMSE 0.623  dH RMSE 13.71  (val 1.1357 @ 410)
+      A_direct           enzyme_fewshot  seed 1  pKd RMSE 0.678  dH RMSE 12.80  (val 1.0517 @ 320)
+      A_direct           enzyme_fewshot  seed 2  pKd RMSE 0.751  dH RMSE 11.56  (val 1.0310 @ 550)
+    -> A_direct           pKd RMSE 0.684 +/- 0.052   dH RMSE 12.69 +/- 0.88   pKd skill vs const +0.070
+      B_direct_linkage   enzyme_fewshot  seed 0  pKd RMSE 0.611  dH RMSE  7.72  (val 0.7062 @ 670)
+      B_direct_linkage   enzyme_fewshot  seed 1  pKd RMSE 0.558  dH RMSE  7.45  (val 0.7328 @ 670)
+      B_direct_linkage   enzyme_fewshot  seed 2  pKd RMSE 0.621  dH RMSE 10.36  (val 0.6868 @ 440)
+    -> B_direct_linkage   pKd RMSE 0.596 +/- 0.028   dH RMSE  8.51 +/- 1.31   pKd skill vs const +0.295
+      E_physics_dCp      enzyme_fewshot  seed 0  pKd RMSE 0.748  dH RMSE  7.66  (val 0.9735 @ 360)
+      E_physics_dCp      enzyme_fewshot  seed 1  pKd RMSE 0.778  dH RMSE  9.49  (val 1.0155 @ 300)
+      E_physics_dCp      enzyme_fewshot  seed 2  pKd RMSE 0.718  dH RMSE  8.15  (val 0.9985 @ 400)
+    -> E_physics_dCp      pKd RMSE 0.748 +/- 0.024   dH RMSE  8.43 +/- 0.78   pKd skill vs const -0.107
+
+wrote C:\Users\Faraz\Enzyme_Inhibitor_Constant_Pred-\results\parts_warm\w300_table_lam100_enzyme_fewshot.json  (575.1s)

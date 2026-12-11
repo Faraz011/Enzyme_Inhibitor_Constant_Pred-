@@ -1,0 +1,48 @@
+Loading PLBD ITC data
+  table plbd_merged_struct.parquet
+  rows 10,164  pairs 6,841  compounds 733  proteins 32
+  features: 504 informative Morgan bits (of 512) + 23 protein = 527
+  structural block: 16 columns (buried_sasa, buried_frac, buried_apolar, buried_polar, n_charged_within_12a, mask_desolv, n_water_bridging, mask_water, his64_ne2_zn_dist, his64_lig_dist, mask_his64, resolution, n_structures_for_pair, mask_ctrl, his64_present, his64_conf_in)
+    rows with any structure 397 of 10,164 (3.9%)
+    mask_desolv  live on 397 rows
+    mask_water   live on 397 rows
+    mask_his64   live on 253 rows
+    mask_ctrl    live on 375 rows
+  pair_x with structure: 543 (+16)
+  linkage terms live: proton exchange 2,701 rows, Zn site 8,556 rows
+  split random_pair      train  9572 ( 8774 aux)  val  158  test  242
+  split cold_compound    train  9211 ( 8413 aux)  val  156  test  244
+  split buffer_holdout   train  7794 ( 6888 aux)  val  161  test  131
+  split T_holdout        train  9168 ( 8347 aux)  val  146  test  231
+  split T_holdout_2temp  train  9927 ( 8966 aux)  val  178  test   59
+  split pH_holdout       train  8874 ( 8007 aux)  val  153  test  178
+  reusing 30 configurations from results\itc_ladder.json (built on 1198 rows, with_struct=False)
+
+=== random_pair (test 242 rows) ===
+    reused A_direct           -> hidden=64 dropout=0.2 wd=0.0001 lr=0.003
+      A_direct           random_pair     seed 0  pKd RMSE 0.742  dH RMSE 12.73  (val 0.9027 @ 720)
+      A_direct           random_pair     seed 1  pKd RMSE 0.769  dH RMSE 12.34  (val 0.8374 @ 770)
+      A_direct           random_pair     seed 2  pKd RMSE 0.745  dH RMSE 12.49  (val 0.7614 @ 770)
+    -> A_direct           pKd RMSE 0.752 +/- 0.012   dH RMSE 12.52 +/- 0.16   pKd skill vs const +0.341
+    reused B_direct_linkage   -> hidden=128 dropout=0.5 wd=0.01 lr=0.001
+      B_direct_linkage   random_pair     seed 0  pKd RMSE 0.675  dH RMSE  9.91  (val 0.8954 @ 380)
+      B_direct_linkage   random_pair     seed 1  pKd RMSE 0.676  dH RMSE  9.85  (val 1.0480 @ 210)
+      B_direct_linkage   random_pair     seed 2  pKd RMSE 0.703  dH RMSE 10.01  (val 0.8506 @ 1000)
+    -> B_direct_linkage   pKd RMSE 0.685 +/- 0.013   dH RMSE  9.93 +/- 0.07   pKd skill vs const +0.454
+    reused C_physics_fixed    -> hidden=32 dropout=0.1 wd=0.0001 lr=0.003
+      C_physics_fixed    random_pair     seed 0  pKd RMSE 0.790  dH RMSE 15.47  (val 1.2950 @ 880)
+      C_physics_fixed    random_pair     seed 1  pKd RMSE 0.809  dH RMSE 16.07  (val 1.4353 @ 510)
+      C_physics_fixed    random_pair     seed 2  pKd RMSE 0.796  dH RMSE 14.78  (val 1.2501 @ 1040)
+    -> C_physics_fixed    pKd RMSE 0.798 +/- 0.008   dH RMSE 15.44 +/- 0.53   pKd skill vs const +0.257
+    reused D_physics_learned  -> hidden=128 dropout=0.5 wd=0.01 lr=0.001
+      D_physics_learned  random_pair     seed 0  pKd RMSE 0.716  dH RMSE 12.43  (val 0.9879 @ 400)
+      D_physics_learned  random_pair     seed 1  pKd RMSE 0.714  dH RMSE 11.78  (val 0.9255 @ 870)
+      D_physics_learned  random_pair     seed 2  pKd RMSE 0.699  dH RMSE 12.54  (val 1.0218 @ 180)
+    -> D_physics_learned  pKd RMSE 0.710 +/- 0.007   dH RMSE 12.25 +/- 0.34   pKd skill vs const +0.413
+    reused E_physics_dCp      -> hidden=64 dropout=0.2 wd=0.0001 lr=0.003
+      E_physics_dCp      random_pair     seed 0  pKd RMSE 0.680  dH RMSE 11.03  (val 0.8654 @ 470)
+      E_physics_dCp      random_pair     seed 1  pKd RMSE 0.781  dH RMSE 12.07  (val 0.8601 @ 430)
+      E_physics_dCp      random_pair     seed 2  pKd RMSE 0.707  dH RMSE 11.14  (val 0.8309 @ 770)
+    -> E_physics_dCp      pKd RMSE 0.723 +/- 0.043   dH RMSE 11.41 +/- 0.47   pKd skill vs const +0.390
+
+wrote results\parts\struct__random_pair.json  (2419.1s)

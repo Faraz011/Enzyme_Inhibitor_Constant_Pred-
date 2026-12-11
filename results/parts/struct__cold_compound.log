@@ -1,0 +1,44 @@
+Loading PLBD ITC data
+  table plbd_merged_struct.parquet
+  rows 10,164  pairs 6,841  compounds 733  proteins 32
+  features: 504 informative Morgan bits (of 512) + 23 protein = 527
+  structural block: 16 columns (buried_sasa, buried_frac, buried_apolar, buried_polar, n_charged_within_12a, mask_desolv, n_water_bridging, mask_water, his64_ne2_zn_dist, his64_lig_dist, mask_his64, resolution, n_structures_for_pair, mask_ctrl, his64_present, his64_conf_in)
+    rows with any structure 397 of 10,164 (3.9%)
+    mask_desolv  live on 397 rows
+    mask_water   live on 397 rows
+    mask_his64   live on 253 rows
+    mask_ctrl    live on 375 rows
+  pair_x with structure: 543 (+16)
+  linkage terms live: proton exchange 2,701 rows, Zn site 8,556 rows
+  split random_pair      train  9572 ( 8774 aux)  val  158  test  242
+  split cold_compound    train  9211 ( 8413 aux)  val  156  test  244
+  split buffer_holdout   train  7794 ( 6888 aux)  val  161  test  131
+  split T_holdout        train  9168 ( 8347 aux)  val  146  test  231
+  split T_holdout_2temp  train  9927 ( 8966 aux)  val  178  test   59
+  split pH_holdout       train  8874 ( 8007 aux)  val  153  test  178
+  reusing 30 configurations from results\itc_ladder.json (built on 1198 rows, with_struct=False)
+
+=== cold_compound (test 244 rows) ===
+    reused A_direct           -> hidden=32 dropout=0.3 wd=0.001 lr=0.01
+      A_direct           cold_compound   seed 0  pKd RMSE 0.839  dH RMSE 13.11  (val 0.7553 @ 520)
+      A_direct           cold_compound   seed 1  pKd RMSE 0.813  dH RMSE 14.26  (val 0.7816 @ 390)
+      A_direct           cold_compound   seed 2  pKd RMSE 0.816  dH RMSE 16.07  (val 0.7801 @ 490)
+    -> A_direct           pKd RMSE 0.823 +/- 0.012   dH RMSE 14.48 +/- 1.22   pKd skill vs const +0.012
+    reused B_direct_linkage   -> hidden=32 dropout=0.3 wd=0.001 lr=0.01
+      B_direct_linkage   cold_compound   seed 0  pKd RMSE 0.864  dH RMSE 15.10  (val 0.5903 @ 1230)
+      B_direct_linkage   cold_compound   seed 1  pKd RMSE 0.802  dH RMSE 12.32  (val 0.5522 @ 1490)
+      B_direct_linkage   cold_compound   seed 2  pKd RMSE 0.755  dH RMSE 13.79  (val 0.6785 @ 340)
+    -> B_direct_linkage   pKd RMSE 0.807 +/- 0.045   dH RMSE 13.74 +/- 1.14   pKd skill vs const +0.047
+    reused C_physics_fixed    -> hidden=128 dropout=0.3 wd=0.001 lr=0.001
+      C_physics_fixed    cold_compound   seed 0  pKd RMSE 1.276  dH RMSE 16.42  (val 0.8415 @ 1260)
+      C_physics_fixed    cold_compound   seed 1  pKd RMSE 1.369  dH RMSE 19.27  (val 0.8905 @ 710)
+      C_physics_fixed    cold_compound   seed 2  pKd RMSE 1.206  dH RMSE 16.80  (val 0.8670 @ 1130)
+    -> C_physics_fixed    pKd RMSE 1.284 +/- 0.067   dH RMSE 17.50 +/- 1.26   pKd skill vs const -1.413
+    reused D_physics_learned  -> hidden=64 dropout=0.4 wd=0.001 lr=0.003
+      D_physics_learned  cold_compound   seed 0  pKd RMSE 0.770  dH RMSE 13.13  (val 0.6268 @ 620)
+      D_physics_learned  cold_compound   seed 1  pKd RMSE 0.811  dH RMSE 13.66  (val 0.6039 @ 890)
+      D_physics_learned  cold_compound   seed 2  pKd RMSE 0.760  dH RMSE 12.10  (val 0.5931 @ 1130)
+    -> D_physics_learned  pKd RMSE 0.780 +/- 0.022   dH RMSE 12.96 +/- 0.65   pKd skill vs const +0.111
+    reused E_physics_dCp      -> hidden=128 dropout=0.3 wd=0.001 lr=0.001
+      E_physics_dCp      cold_compound   seed 0  pKd RMSE 0.853  dH RMSE 12.26  (val 0.5809 @ 700)
+      E_physics_dCp      cold_compound   seed 1  pKd RMSE 0.877  dH RMSE 13.99  (val 0.5655 @ 1020)

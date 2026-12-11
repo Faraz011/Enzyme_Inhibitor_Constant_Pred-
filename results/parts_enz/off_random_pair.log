@@ -1,0 +1,30 @@
+Loading PLBD ITC data
+  table plbd_merged.parquet
+  rows 10,164  pairs 6,841  compounds 733  proteins 32
+  features: 504 informative Morgan bits (of 512) + 23 protein = 527
+  linkage terms live: proton exchange 2,701 rows, Zn site 8,556 rows
+  enzyme holdout target 'CA IX': 33 ITC rows over 26 compounds; few-shot keeps 10 compounds in train
+  split random_pair      train  9572 ( 8774 aux)  val  158  test  242
+  split cold_compound    train  9211 ( 8413 aux)  val  156  test  244
+  split buffer_holdout   train  7794 ( 6888 aux)  val  161  test  131
+  split T_holdout        train  9168 ( 8347 aux)  val  146  test  231
+  split T_holdout_2temp  train  9927 ( 8966 aux)  val  178  test   59
+  split pH_holdout       train  8874 ( 8007 aux)  val  153  test  178
+  split enzyme_holdout   train  9187 ( 8198 aux)  val  176  test   33
+  split enzyme_fewshot   train  9231 ( 8231 aux)  val  178  test   20
+
+=== random_pair (test 242 rows) ===
+      A_direct           random_pair     seed 0  pKd RMSE 0.844  dH RMSE 12.96  (val 0.8310 @ 760)
+      A_direct           random_pair     seed 1  pKd RMSE 0.705  dH RMSE 12.78  (val 0.9563 @ 440)
+      A_direct           random_pair     seed 2  pKd RMSE 0.718  dH RMSE 12.99  (val 0.7631 @ 930)
+    -> A_direct           pKd RMSE 0.756 +/- 0.063   dH RMSE 12.91 +/- 0.09   pKd skill vs const +0.330
+      B_direct_linkage   random_pair     seed 0  pKd RMSE 0.922  dH RMSE 10.75  (val 0.9343 @ 400)
+      B_direct_linkage   random_pair     seed 1  pKd RMSE 0.944  dH RMSE 10.09  (val 0.9584 @ 510)
+      B_direct_linkage   random_pair     seed 2  pKd RMSE 0.837  dH RMSE 10.40  (val 0.9948 @ 210)
+    -> B_direct_linkage   pKd RMSE 0.901 +/- 0.046   dH RMSE 10.42 +/- 0.27   pKd skill vs const +0.052
+      E_physics_dCp      random_pair     seed 0  pKd RMSE 0.696  dH RMSE 11.97  (val 0.8937 @ 670)
+      E_physics_dCp      random_pair     seed 1  pKd RMSE 0.700  dH RMSE 11.63  (val 0.8058 @ 800)
+      E_physics_dCp      random_pair     seed 2  pKd RMSE 0.713  dH RMSE 11.89  (val 0.8757 @ 550)
+    -> E_physics_dCp      pKd RMSE 0.703 +/- 0.007   dH RMSE 11.83 +/- 0.15   pKd skill vs const +0.424
+
+wrote C:\Users\Faraz\Enzyme_Inhibitor_Constant_Pred-\results\parts_enz\off_random_pair.json  (507.4s)

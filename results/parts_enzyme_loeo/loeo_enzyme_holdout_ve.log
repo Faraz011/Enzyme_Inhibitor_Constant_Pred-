@@ -1,0 +1,83 @@
+Loading PLBD ITC data
+  table plbd_merged.parquet
+  rows 10,164  pairs 6,841  compounds 733  proteins 32
+  features: 504 informative Morgan bits (of 512) + 23 protein = 527
+  linkage terms live: proton exchange 2,701 rows, Zn site 8,556 rows
+  enzyme holdout target 'CA IX': 33 ITC rows over 26 compounds; few-shot keeps 10 compounds in train
+  validation enzyme 'CA VII': 150 ITC rows over 106 compounds; the _ve variants move it out of train
+  split random_pair      train  9572 ( 8774 aux)  val  158  test  242
+  split cold_compound    train  9211 ( 8413 aux)  val  156  test  244
+  split buffer_holdout   train  7794 ( 6888 aux)  val  161  test  131
+  split T_holdout        train  9168 ( 8347 aux)  val  146  test  231
+  split T_holdout_2temp  train  9927 ( 8966 aux)  val  178  test   59
+  split pH_holdout       train  8874 ( 8007 aux)  val  153  test  178
+  split enzyme_holdout   train  9187 ( 8198 aux)  val  176  test   33
+  split enzyme_fewshot   train  9231 ( 8231 aux)  val  178  test   20
+  split enzyme_holdout_ve train  8280 ( 7419 aux)  val  304  test   33
+  split enzyme_fewshot_ve train  8439 ( 7512 aux)  val  251  test   20
+  lam_enz chosen by leave-one-enzyme-out over [10.0, 30.0, 100.0], 5 donors (carved cells, 15 fits per regime and rung)
+  enzyme random effect ON: 18 enzymes, lam_enz=10, warmup=300 epochs, stopping epoch selected on the zero validation loss
+
+=== enzyme_holdout_ve (test 33 rows) ===
+      CA II    lam     10  rmse 0.979 / const 0.784 = 1.250
+      CA II    lam     30  rmse 0.860 / const 0.784 = 1.097
+      CA II    lam    100  rmse 0.998 / const 0.784 = 1.274
+      CA XIII  lam     10  rmse 0.678 / const 0.800 = 0.847
+      CA XIII  lam     30  rmse 0.632 / const 0.800 = 0.790
+      CA XIII  lam    100  rmse 0.660 / const 0.800 = 0.825
+      CA XII   lam     10  rmse 0.787 / const 0.884 = 0.890
+      CA XII   lam     30  rmse 0.836 / const 0.884 = 0.945
+      CA XII   lam    100  rmse 0.813 / const 0.884 = 0.920
+      CA VII   lam     10  rmse 0.482 / const 0.742 = 0.650
+      CA VII   lam     30  rmse 0.585 / const 0.742 = 0.789
+      CA VII   lam    100  rmse 1.026 / const 0.742 = 1.383
+      CA I     lam     10  rmse 0.839 / const 1.087 = 0.772
+      CA I     lam     30  rmse 0.897 / const 1.087 = 0.826
+      CA I     lam    100  rmse 0.877 / const 1.087 = 0.807
+    LOEO A_direct / holdout: lam10 0.8818  lam30 0.8893  lam100 1.0417  -> lam_enz=10 (donors voted 3 of 5)
+      A_direct           enzyme_holdout_ve seed 0  pKd RMSE 0.637  dH RMSE 10.63  (val 1.1672 @ 330)
+      A_direct           enzyme_holdout_ve seed 1  pKd RMSE 0.891  dH RMSE 10.30  (val 1.2208 @ 310)
+      A_direct           enzyme_holdout_ve seed 2  pKd RMSE 0.527  dH RMSE 11.57  (val 1.2049 @ 560)
+    -> A_direct           pKd RMSE 0.685 +/- 0.152   dH RMSE 10.83 +/- 0.54   pKd skill vs const -0.367
+      CA II    lam     10  rmse 1.058 / const 0.784 = 1.350
+      CA II    lam     30  rmse 1.058 / const 0.784 = 1.350
+      CA II    lam    100  rmse 1.057 / const 0.784 = 1.349
+      CA XIII  lam     10  rmse 1.376 / const 0.800 = 1.720
+      CA XIII  lam     30  rmse 1.443 / const 0.800 = 1.804
+      CA XIII  lam    100  rmse 1.565 / const 0.800 = 1.956
+      CA XII   lam     10  rmse 0.888 / const 0.884 = 1.004
+      CA XII   lam     30  rmse 0.880 / const 0.884 = 0.995
+      CA XII   lam    100  rmse 0.882 / const 0.884 = 0.997
+      CA VII   lam     10  rmse 0.847 / const 0.742 = 1.142
+      CA VII   lam     30  rmse 0.682 / const 0.742 = 0.919
+      CA VII   lam    100  rmse 0.786 / const 0.742 = 1.059
+      CA I     lam     10  rmse 0.816 / const 1.087 = 0.751
+      CA I     lam     30  rmse 0.787 / const 1.087 = 0.725
+      CA I     lam    100  rmse 0.772 / const 1.087 = 0.711
+    LOEO B_direct_linkage / holdout: lam10 1.1932  lam30 1.1585  lam100 1.2144  -> lam_enz=30 (donors voted 2 of 5)
+      B_direct_linkage   enzyme_holdout_ve seed 0  pKd RMSE 0.560  dH RMSE  9.70  (val 0.9082 @ 660)
+      B_direct_linkage   enzyme_holdout_ve seed 1  pKd RMSE 0.612  dH RMSE 10.44  (val 0.8572 @ 470)
+      B_direct_linkage   enzyme_holdout_ve seed 2  pKd RMSE 0.625  dH RMSE  8.78  (val 0.9421 @ 580)
+    -> B_direct_linkage   pKd RMSE 0.599 +/- 0.028   dH RMSE  9.64 +/- 0.68   pKd skill vs const +0.002
+      CA II    lam     10  rmse 0.904 / const 0.784 = 1.154
+      CA II    lam     30  rmse 0.942 / const 0.784 = 1.203
+      CA II    lam    100  rmse 1.022 / const 0.784 = 1.304
+      CA XIII  lam     10  rmse 0.717 / const 0.800 = 0.896
+      CA XIII  lam     30  rmse 0.730 / const 0.800 = 0.912
+      CA XIII  lam    100  rmse 0.729 / const 0.800 = 0.911
+      CA XII   lam     10  rmse 0.834 / const 0.884 = 0.943
+      CA XII   lam     30  rmse 0.825 / const 0.884 = 0.934
+      CA XII   lam    100  rmse 0.837 / const 0.884 = 0.947
+      CA VII   lam     10  rmse 1.085 / const 0.742 = 1.462
+      CA VII   lam     30  rmse 0.976 / const 0.742 = 1.315
+      CA VII   lam    100  rmse 1.064 / const 0.742 = 1.434
+      CA I     lam     10  rmse 0.847 / const 1.087 = 0.780
+      CA I     lam     30  rmse 0.862 / const 1.087 = 0.793
+      CA I     lam    100  rmse 0.853 / const 1.087 = 0.785
+    LOEO E_physics_dCp / holdout: lam10 1.0470  lam30 1.0314  lam100 1.0763  -> lam_enz=30 (donors voted 2 of 5)
+      E_physics_dCp      enzyme_holdout_ve seed 0  pKd RMSE 0.799  dH RMSE 10.85  (val 1.4556 @ 800)
+      E_physics_dCp      enzyme_holdout_ve seed 1  pKd RMSE 0.913  dH RMSE 11.52  (val 1.4064 @ 350)
+      E_physics_dCp      enzyme_holdout_ve seed 2  pKd RMSE 0.743  dH RMSE 11.34  (val 1.2789 @ 450)
+    -> E_physics_dCp      pKd RMSE 0.818 +/- 0.071   dH RMSE 11.24 +/- 0.28   pKd skill vs const -0.875
+
+wrote C:\Users\Faraz\Enzyme_Inhibitor_Constant_Pred-\results\parts_enzyme_loeo\loeo_enzyme_holdout_ve.json  (1358.3s)

@@ -1,0 +1,12 @@
+validation enzyme carved in: 'CA II'
+enzyme_holdout donor 'CA I': train 7027 val 431 test 124
+  lam    10 A_direct           rmse 0.839 / const 1.087 skill +0.403 ep 490
+  lam    10 B_direct_linkage   rmse 0.816 / const 1.087 skill +0.436 ep 320
+  lam    10 E_physics_dCp      rmse 0.847 / const 1.087 skill +0.392 ep 580
+  lam    30 A_direct           rmse 0.897 / const 1.087 skill +0.318 ep 310
+  lam    30 B_direct_linkage   rmse 0.787 / const 1.087 skill +0.475 ep 610
+  lam    30 E_physics_dCp      rmse 0.862 / const 1.087 skill +0.371 ep 560
+  lam   100 A_direct           rmse 0.877 / const 1.087 skill +0.348 ep 310
+  lam   100 B_direct_linkage   rmse 0.772 / const 1.087 skill +0.495 ep 490
+  lam   100 E_physics_dCp      rmse 0.853 / const 1.087 skill +0.384 ep 320
+wrote C:\Users\Faraz\Enzyme_Inhibitor_Constant_Pred-\results\parts_loeo_ve\enzyme_holdout.CA_I.json in 302s

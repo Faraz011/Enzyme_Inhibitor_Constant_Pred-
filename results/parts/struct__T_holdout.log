@@ -1,0 +1,29 @@
+Loading PLBD ITC data
+  table plbd_merged_struct.parquet
+  rows 10,164  pairs 6,841  compounds 733  proteins 32
+  features: 504 informative Morgan bits (of 512) + 23 protein = 527
+  structural block: 16 columns (buried_sasa, buried_frac, buried_apolar, buried_polar, n_charged_within_12a, mask_desolv, n_water_bridging, mask_water, his64_ne2_zn_dist, his64_lig_dist, mask_his64, resolution, n_structures_for_pair, mask_ctrl, his64_present, his64_conf_in)
+    rows with any structure 397 of 10,164 (3.9%)
+    mask_desolv  live on 397 rows
+    mask_water   live on 397 rows
+    mask_his64   live on 253 rows
+    mask_ctrl    live on 375 rows
+  pair_x with structure: 543 (+16)
+  linkage terms live: proton exchange 2,701 rows, Zn site 8,556 rows
+  split random_pair      train  9572 ( 8774 aux)  val  158  test  242
+  split cold_compound    train  9211 ( 8413 aux)  val  156  test  244
+  split buffer_holdout   train  7794 ( 6888 aux)  val  161  test  131
+  split T_holdout        train  9168 ( 8347 aux)  val  146  test  231
+  split T_holdout_2temp  train  9927 ( 8966 aux)  val  178  test   59
+  split pH_holdout       train  8874 ( 8007 aux)  val  153  test  178
+  reusing 30 configurations from results\itc_ladder.json (built on 1198 rows, with_struct=False)
+
+=== T_holdout (test 231 rows) ===
+    reused A_direct           -> hidden=64 dropout=0.2 wd=0.0001 lr=0.003
+      A_direct           T_holdout       seed 0  pKd RMSE 0.624  dH RMSE 12.05  (val 1.1652 @ 1450)
+      A_direct           T_holdout       seed 1  pKd RMSE 0.712  dH RMSE 12.46  (val 1.2527 @ 750)
+      A_direct           T_holdout       seed 2  pKd RMSE 0.709  dH RMSE 12.76  (val 1.4755 @ 140)
+    -> A_direct           pKd RMSE 0.682 +/- 0.041   dH RMSE 12.42 +/- 0.29   pKd skill vs const +0.671
+    reused B_direct_linkage   -> hidden=128 dropout=0.5 wd=0.01 lr=0.001
+      B_direct_linkage   T_holdout       seed 0  pKd RMSE 0.728  dH RMSE 11.75  (val 0.9955 @ 340)
+      B_direct_linkage   T_holdout       seed 1  pKd RMSE 0.687  dH RMSE 11.94  (val 0.9641 @ 470)

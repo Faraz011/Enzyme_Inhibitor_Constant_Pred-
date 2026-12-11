@@ -1,0 +1,41 @@
+Loading PLBD ITC data
+  table plbd_merged.parquet
+  rows 10,164  pairs 6,841  compounds 733  proteins 32
+  features: 504 informative Morgan bits (of 512) + 23 protein = 527
+  linkage terms live: proton exchange 2,701 rows, Zn site 8,556 rows
+  split random_pair      train  9572 ( 8774 aux)  val  158  test  242
+  split cold_compound    train  9211 ( 8413 aux)  val  156  test  244
+  split buffer_holdout   train  7794 ( 6888 aux)  val  161  test  131
+  split T_holdout        train  9168 ( 8347 aux)  val  146  test  231
+  split T_holdout_2temp  train  9927 ( 8966 aux)  val  178  test   59
+  split pH_holdout       train  8874 ( 8007 aux)  val  153  test  178
+  reusing 30 configurations from results\itc_ladder.json (built on 1198 rows, with_struct=False)
+
+=== T_holdout_2temp (test 59 rows) ===
+    reused A_direct           -> hidden=64 dropout=0.2 wd=0.0001 lr=0.003
+      A_direct           T_holdout_2temp seed 0  pKd RMSE 0.495  dH RMSE 10.24  (val 0.8865 @ 1030)
+      A_direct           T_holdout_2temp seed 1  pKd RMSE 0.591  dH RMSE 10.65  (val 1.0184 @ 510)
+      A_direct           T_holdout_2temp seed 2  pKd RMSE 0.488  dH RMSE 10.14  (val 0.9350 @ 840)
+    -> A_direct           pKd RMSE 0.525 +/- 0.047   dH RMSE 10.34 +/- 0.22   pKd skill vs const +0.805
+    reused B_direct_linkage   -> hidden=32 dropout=0.1 wd=0.0001 lr=0.003
+      B_direct_linkage   T_holdout_2temp seed 0  pKd RMSE 0.494  dH RMSE  7.31  (val 0.6749 @ 1220)
+      B_direct_linkage   T_holdout_2temp seed 1  pKd RMSE 0.591  dH RMSE  8.09  (val 0.7977 @ 90)
+      B_direct_linkage   T_holdout_2temp seed 2  pKd RMSE 0.530  dH RMSE  7.70  (val 0.7087 @ 290)
+    -> B_direct_linkage   pKd RMSE 0.538 +/- 0.040   dH RMSE  7.70 +/- 0.32   pKd skill vs const +0.795
+    reused C_physics_fixed    -> hidden=128 dropout=0.5 wd=0.01 lr=0.001
+      C_physics_fixed    T_holdout_2temp seed 0  pKd RMSE 0.428  dH RMSE 12.77  (val 1.4063 @ 500)
+      C_physics_fixed    T_holdout_2temp seed 1  pKd RMSE 0.453  dH RMSE 12.52  (val 1.4030 @ 460)
+      C_physics_fixed    T_holdout_2temp seed 2  pKd RMSE 0.395  dH RMSE 13.16  (val 1.3700 @ 950)
+    -> C_physics_fixed    pKd RMSE 0.425 +/- 0.024   dH RMSE 12.82 +/- 0.27   pKd skill vs const +0.872
+    reused D_physics_learned  -> hidden=64 dropout=0.2 wd=0.0001 lr=0.003
+      D_physics_learned  T_holdout_2temp seed 0  pKd RMSE 0.430  dH RMSE 11.29  (val 0.9266 @ 390)
+      D_physics_learned  T_holdout_2temp seed 1  pKd RMSE 0.418  dH RMSE 11.45  (val 0.8248 @ 480)
+      D_physics_learned  T_holdout_2temp seed 2  pKd RMSE 0.417  dH RMSE 11.20  (val 0.7722 @ 1180)
+    -> D_physics_learned  pKd RMSE 0.422 +/- 0.006   dH RMSE 11.31 +/- 0.10   pKd skill vs const +0.875
+    reused E_physics_dCp      -> hidden=64 dropout=0.2 wd=0.0001 lr=0.003
+      E_physics_dCp      T_holdout_2temp seed 0  pKd RMSE 0.446  dH RMSE  8.93  (val 0.8474 @ 470)
+      E_physics_dCp      T_holdout_2temp seed 1  pKd RMSE 0.432  dH RMSE  8.73  (val 0.8287 @ 620)
+      E_physics_dCp      T_holdout_2temp seed 2  pKd RMSE 0.400  dH RMSE  8.51  (val 0.7893 @ 870)
+    -> E_physics_dCp      pKd RMSE 0.426 +/- 0.019   dH RMSE  8.73 +/- 0.17   pKd skill vs const +0.872
+
+wrote results\parts\merged__T_holdout_2temp.json  (1615.0s)
